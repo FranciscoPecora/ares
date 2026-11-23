@@ -1,0 +1,333 @@
+{
+  "properties": {
+    "publication_number": {
+      "title": "Publication Number",
+      "type": "string"
+    },
+    "publication_date": {
+      "format": "date",
+      "title": "Publication Date",
+      "type": "string"
+    },
+    "dispatch_date": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Dispatch Date"
+    },
+    "schema_era": {
+      "enum": [
+        "eforms",
+        "legacy"
+      ],
+      "title": "Schema Era",
+      "type": "string"
+    },
+    "language": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Language"
+    },
+    "title": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Title"
+    },
+    "title_en": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Title En"
+    },
+    "lot_titles": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Lot Titles",
+      "type": "array"
+    },
+    "description": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Description"
+    },
+    "cpv": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Cpv",
+      "type": "array"
+    },
+    "cpv_main": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Cpv Main",
+      "type": "array"
+    },
+    "legal_basis": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Legal Basis",
+      "type": "array"
+    },
+    "buyer_names": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Buyer Names",
+      "type": "array"
+    },
+    "buyer_countries": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Buyer Countries",
+      "type": "array"
+    },
+    "buyer_ids": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Buyer Ids",
+      "type": "array"
+    },
+    "buyer_legal_types": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Buyer Legal Types",
+      "type": "array"
+    },
+    "main_activities": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Main Activities",
+      "type": "array"
+    },
+    "notice_type": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Notice Type"
+    },
+    "notice_subtype": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Notice Subtype"
+    },
+    "form_type": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Form Type"
+    },
+    "procedure_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Procedure Id"
+    },
+    "procedure_type": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Procedure Type"
+    },
+    "total_value": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Total Value"
+    },
+    "total_value_cur": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Total Value Cur",
+      "type": "array"
+    },
+    "estimated_value": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Estimated Value"
+    },
+    "estimated_value_cur": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Estimated Value Cur",
+      "type": "array"
+    },
+    "winner_names": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Winner Names",
+      "type": "array"
+    },
+    "winner_countries": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Winner Countries",
+      "type": "array"
+    },
+    "winner_ids": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Winner Ids",
+      "type": "array"
+    },
+    "winner_decision_dates": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Winner Decision Dates",
+      "type": "array"
+    },
+    "submission_counts": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Submission Counts",
+      "type": "array"
+    },
+    "submission_codes": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Submission Codes",
+      "type": "array"
+    },
+    "routes": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Routes",
+      "type": "array"
+    },
+    "outside_35": {
+      "title": "Outside 35",
+      "type": "boolean"
+    },
+    "source_url": {
+      "title": "Source Url",
+      "type": "string"
+    },
+    "ingested_at": {
+      "format": "date-time",
+      "title": "Ingested At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "publication_number",
+    "publication_date",
+    "schema_era",
+    "outside_35",
+    "source_url",
+    "ingested_at"
+  ],
+  "title": "Notice",
+  "type": "object"
+}

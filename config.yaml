@@ -1,0 +1,26 @@
+# All dates, limits and thresholds live here. Model IDs get pinned here from week 2.
+scope:
+  start: 2024-01-01
+
+ted:
+  url: https://api.ted.europa.eu/v3/notices/search
+  user_agent: tenderscope-research/0.1
+  page_size: 250          # server maximum, measured 2026-11-24
+  result_cap: 15000       # server maximum for page x limit, measured 2026-11-24
+  delay_seconds: 1.5      # a burst of ~14 unpaced requests got HTTP 429
+  timeout_seconds: 90
+  max_retries: 6
+  refetch_days: 7         # daily run re-fetches this trailing window
+
+# A notice enters the local pool if any route matches it.
+# `seed: true` routes are the build plan's seed set. Others only widen collection.
+routes:
+  cpv35:      {seed: true,  cpv: ["35"]}
+  cpv506:     {seed: true,  cpv: ["506"]}
+  cpv734:     {seed: true,  cpv: ["734"]}
+  cpv7522:    {seed: true,  cpv: ["7522"]}
+  directive:  {seed: true,  legal_basis: "32009L0081"}
+  activity:   {seed: false, main_activity: "defence"}
+  # Codes whose official label names military or weapons use, outside the plan's families.
+  cpv_extra:  {seed: false, cpv: ["452162", "45111310", "45222200", "5084", "51550000",
+                                  "72231000", "75211300", "806", "90523100"]}

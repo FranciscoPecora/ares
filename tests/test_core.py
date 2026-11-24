@@ -133,3 +133,15 @@ def test_refetch_keeps_first_ingested_at(tmp_path, monkeypatch):
     first = df["ingested_at"].min()
     ingest.run("pool", True, client(FakeTed(1)), CFG, D(2026, 9, 20))
     assert pl.read_parquet(files)["ingested_at"].min() == first
+
+
+def test_open_month_is_superseded_not_duplicated(tmp_path, monkeypatch):
+    monkeypatch.setattr(ingest, "DATA", tmp_path)
+    cfg = {**CFG, "scope": {"start": D(2026, 9, 1)}}
+    ingest.run("pool", False, client(FakeTed(1)), cfg, D(2026, 9, 5))
+    first = pl.read_parquet(tmp_path / "ted/pool/month/*.parquet")["ingested_at"].min()
+    ingest.run("pool", False, client(FakeTed(1)), cfg, D(2026, 9, 8))
+    files = list((tmp_path / "ted/pool/month").glob("*.parquet"))
+    df = pl.read_parquet(files)
+    assert len(files) == 1 and len(df) == 7
+    assert (df["ingested_at"] == first).sum() == 4

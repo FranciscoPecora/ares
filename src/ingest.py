@@ -86,8 +86,12 @@ def run(scope: str, daily: bool, client: Client, cfg: dict, today: dt.date) -> i
             continue
         now = dt.datetime.now(dt.UTC)
         notices = [parse(r, cfg["routes"], now) for r in client.window(a, b, where)]
-        keep_first_ingest(path, notices)
+        older = [f for f in path.parent.glob(f"{a:%Y-%m-%d}_*.parquet") if f != path]
+        for f in [path, *older]:
+            keep_first_ingest(f, notices)
         write(path, notices)
+        for f in older:  # a still-open month, now superseded by a longer window
+            f.unlink()
         total += len(notices)
         log({"at": now, "scope": scope, "daily": daily, "from": a, "to": b, "n": len(notices)})
         print(f"{a} .. {b}  {len(notices):>6}", flush=True)

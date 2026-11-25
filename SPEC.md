@@ -121,3 +121,10 @@ embeddings, SetFit, LLM rubric. Ship the cheapest that hits target.
 - A6. Labels are made blind to CPV, legal basis and route.
 - A7. `cannot_tell` labels are excluded from scoring and their count per stratum is reported.
 - A8. eForms notices only.
+- A9 (2026-11-26). **Second measure: outside every defence-labelled code.** H_all uses the same
+  estimator as H, but "outside" means no code on the notice starts with any prefix in
+  `defence_codes` (config.yaml): division 35, the 506, 734 and 7522 families, and the
+  `cpv_extra` codes whose official label names military or weapons use. H answers "what does a
+  CPV 35 search miss"; H_all answers "what would no defence-code search find". H stays the
+  headline, because H1 is stated on it. H_all is reported beside it with its own 95% interval
+  and no target. The code list is fixed here, before any label; strata stay as in A1.

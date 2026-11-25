@@ -25,6 +25,10 @@ routes:
   cpv_extra:  {seed: false, cpv: ["452162", "45111310", "45222200", "5084", "51550000",
                                   "72231000", "75211300", "806", "90523100"]}
 
+# A9: a notice is outside defence codes if none of its codes starts with any of these.
+defence_codes: ["35", "506", "734", "7522", "452162", "45111310", "45222200", "5084",
+                "51550000", "72231000", "75211300", "806", "90523100"]
+
 embed:
   model: BAAI/bge-m3
   max_tokens: 256

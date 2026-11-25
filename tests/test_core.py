@@ -145,3 +145,13 @@ def test_open_month_is_superseded_not_duplicated(tmp_path, monkeypatch):
     df = pl.read_parquet(files)
     assert len(files) == 1 and len(df) == 7
     assert (df["ingested_at"] == first).sum() == 4
+
+
+def test_outside_all_defence_codes():
+    from src.config import outside
+
+    dc = CFG["defence_codes"]
+    assert outside(["45000000"], dc) and outside(["50000000", "79713000"], dc)
+    for c in ["35811200", "50630000", "73410000", "75221000", "50841000", "80660000"]:
+        assert not outside(["45000000", c], dc)
+    assert set(dc) >= {p for r in CFG["routes"].values() if "cpv" in r for p in r["cpv"]}

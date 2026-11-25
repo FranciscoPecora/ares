@@ -6,7 +6,8 @@ share**: no notice has been labelled yet, and a route match is not relevance.
 - 100568 notices, 2024-01-02 to 2026-11-23. By schema: eforms 99513, legacy 1055.
 - Notices the server returned that match no route locally: 0.
 - Seed routes, eForms only, buyer list not yet applied: 52335 notices, 15839 with no
-  division-35 code (30.3%).
+  division-35 code (30.3%), 9769 with no defence-labelled code
+  (18.7%, SPEC A9).
 
 ## Routes (eForms, overlapping)
 

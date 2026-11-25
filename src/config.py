@@ -34,3 +34,8 @@ def match_routes(routes: dict, cpv: list[str], legal: list[str], activity: list[
         or r.get("legal_basis") in legal
         or r.get("main_activity") in activity
     ]
+
+
+def outside(cpv: list[str], prefixes: list[str]) -> bool:
+    """True if no code on the notice starts with any prefix."""
+    return not any(c.startswith(p) for c in cpv for p in prefixes)

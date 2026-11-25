@@ -32,6 +32,10 @@ def main() -> None:
     seed = [k for k, r in cfg["routes"].items() if r["seed"]]
     s = q(f"""select count(*), count(*) filter (outside_35) from n
         where schema_era = 'eforms' and list_has_any(routes, {seed})""")[0]
+    dc = cfg["defence_codes"]
+    s_all = q(f"""select count(*) filter (len(list_filter(cpv, lambda c:
+        list_bool_or([starts_with(c, p) for p in {dc}]))) = 0) from n
+        where schema_era = 'eforms' and list_has_any(routes, {seed})""")[0][0]
     codes = q("""select cpv_main[1], count(*) from n where schema_era = 'eforms' and outside_35
         and list_contains(routes, 'directive') group by 1 order by 2 desc, 1 limit 15""")
     buyers = q("""select buyer_names[1], buyer_countries[1], count(*) from n
@@ -46,7 +50,8 @@ share**: no notice has been labelled yet, and a route match is not relevance.
 - {total} notices, {d0} to {d1}. By schema: {", ".join(f"{a} {b}" for a, b in era)}.
 - Notices the server returned that match no route locally: {stray}.
 - Seed routes, eForms only, buyer list not yet applied: {s[0]} notices, {s[1]} with no
-  division-35 code ({100 * s[1] / max(1, s[0]):.1f}%).
+  division-35 code ({100 * s[1] / max(1, s[0]):.1f}%), {s_all} with no defence-labelled code
+  ({100 * s_all / max(1, s[0]):.1f}%, SPEC A9).
 
 ## Routes (eForms, overlapping)
 

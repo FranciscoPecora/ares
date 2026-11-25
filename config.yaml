@@ -24,3 +24,13 @@ routes:
   # Codes whose official label names military or weapons use, outside the plan's families.
   cpv_extra:  {seed: false, cpv: ["452162", "45111310", "45222200", "5084", "51550000",
                                   "72231000", "75211300", "806", "90523100"]}
+
+embed:
+  model: BAAI/bge-m3
+  max_tokens: 256
+  batch_size: 32
+  max_chars: 1500
+
+expansion: {size: 20000, centroids: 256, seed: 20261125}
+
+gold: {seed_inside: 150, seed_outside: 150, expansion: 300, test: 200, practice: 30, seed: 20261125}

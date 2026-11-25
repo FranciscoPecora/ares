@@ -105,3 +105,19 @@ embeddings, SetFit, LLM rubric. Ship the cheapest that hits target.
 - Writes are atomic and a closed window is never re-fetched, so a run can be resumed.
 - No e-mail, phone or contact-person fields are requested. Supplier names can be sole traders,
   so publication is limited to what TED itself publishes.
+
+## Amendments
+
+**2026-11-25, week 2, before any label.**
+
+- A1. Non-seed means no CPV 35 code, so the expansion is always outside 35. The strata in
+  section 3 are therefore three: seed inside 35, seed outside 35, expansion.
+- A2. The 300 seed labels are drawn 150 inside and 150 outside. N_s weights undo this.
+- A3. Expansion distance: highest cosine between the notice and any of 256 k-means centroids of
+  the eForms seed embeddings (seeded, config.yaml).
+- A4. Embedded text is title, lot titles and description in the original language. TED's English
+  notice title contains the CPV label, and is excluded so a classifier cannot learn the code.
+- A5. At most one gold notice per procedure, so a procedure cannot straddle the date split.
+- A6. Labels are made blind to CPV, legal basis and route.
+- A7. `cannot_tell` labels are excluded from scoring and their count per stratum is reported.
+- A8. eForms notices only.

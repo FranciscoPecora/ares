@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Tenderscope labels: __NAME__</title>
+<style>
+body{font:16px/1.5 system-ui;max-width:800px;margin:0 auto;padding:16px;background:#14171c;color:#e6e8eb}
+h1{font-size:20px;margin:8px 0}a{color:#8ab4f8}.m{color:#a3a9b3}button{font:inherit;padding:8px 14px;margin:4px 4px 4px 0;
+background:#262b33;color:inherit;border:1px solid #414852;border-radius:6px;cursor:pointer}
+button.on{background:#2f6fde;border-color:#2f6fde}#d{white-space:pre-wrap}#note{width:100%;box-sizing:border-box;font:inherit;
+background:#1c2027;color:inherit;border:1px solid #414852;padding:8px}
+</style>
+<div class=m id=p></div><h1 id=t></h1><div class=m id=b></div><p id=l></p><p id=d></p>
+<a id=u target=_blank rel="noopener noreferrer">Open on TED (do not read the CPV section)</a>
+<p id=btn></p><input id=note placeholder="note (optional)">
+<p><button id=prev>&larr; back</button><button id=next>next &rarr;</button><button id=todo>next unlabelled</button>
+<button id=exp>Export JSON</button> <label>import <input type=file id=imp accept=".json"></label></p><p class=m id=warn></p>
+<script>
+const R=__ROWS__,KEY="tenderscope-__NAME__",L={1:"defence_core",2:"dual_use",3:"not_defence",0:"cannot_tell"};
+const $=i=>document.getElementById(i);let S={},i=0;
+try{S=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){$("warn").textContent="Browser storage failed: export often."}}
+function show(){const r=R[i],s=S[r.publication_number]||{};
+$("p").textContent=`${i+1} / ${R.length}, labelled ${R.filter(x=>(S[x.publication_number]||{}).label).length}, language ${r.language||"?"}`;
+$("t").textContent=r.title||"(no title)";$("b").textContent=(r.buyer_names||[]).join("; ")+" ("+(r.buyer_countries||[]).join(", ")+")";
+$("l").textContent=(r.lot_titles||[]).filter(x=>x!==r.title).slice(0,15).map(x=>"Lot: "+x).join("\n");
+$("d").textContent=r.description||"";$("u").href=r.source_url;$("note").value=s.note||"";$("btn").replaceChildren();
+for(const k of[1,2,3,0]){const b=document.createElement("button");b.textContent=k+" "+L[k];if(s.label===L[k])b.className="on";
+b.onclick=()=>set(k);$("btn").append(b)}scrollTo(0,0)}
+function set(k){const id=R[i].publication_number;S[id]={label:L[k],note:$("note").value,at:new Date().toISOString()};save();go(1)}
+function go(n){i=Math.max(0,Math.min(R.length-1,i+n));show()}
+$("note").onchange=()=>{const id=R[i].publication_number;S[id]={...S[id],note:$("note").value};save()};
+$("prev").onclick=()=>go(-1);$("next").onclick=()=>go(1);
+$("todo").onclick=()=>{const j=R.findIndex(x=>!(S[x.publication_number]||{}).label);if(j>=0){i=j;show()}};
+$("exp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)]));
+a.download="labels-__NAME__.json";a.click()};
+$("imp").onchange=async e=>{try{const o=JSON.parse(await e.target.files[0].text());S={...S,...o};save();show()}catch(x){alert("Not a label file")}};
+addEventListener("keydown",e=>{if(e.target.tagName==="INPUT"||e.metaKey||e.ctrlKey)return;
+if(e.key in L)set(e.key);else if(e.key==="ArrowLeft")go(-1);else if(e.key==="ArrowRight")go(1)});show();
+</script></html>

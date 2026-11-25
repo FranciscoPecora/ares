@@ -1,4 +1,4 @@
-.PHONY: all lint test schema data data-daily data-full report checks
+.PHONY: buyers buyers-accept embed practice gold all lint test schema data data-daily data-full report checks
 UV ?= uv
 
 # End to end: pool, report. `data` takes a while on first run and resumes.
@@ -31,3 +31,16 @@ report:
 
 checks:
 	$(UV) run python -m src.checks
+
+# Week 2, in order: buyers, (review by hand), buyers-accept, data-full, embed, gold.
+buyers:
+	$(UV) run python -m src.buyers
+buyers-accept:
+	$(UV) run python -m src.buyers accept
+embed:
+	$(UV) run python -m src.embed
+practice:
+	$(UV) run python -m src.gold practice
+	open data/label/practice.html
+gold:
+	$(UV) run python -m src.gold sample

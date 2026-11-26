@@ -17,6 +17,7 @@ SHOWN = [
     "publication_date",
     "language",
     "title",
+    "title_en",
     "lot_titles",
     "description",
     "buyer_names",

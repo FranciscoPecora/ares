@@ -35,6 +35,7 @@ NEIGHBOUR = {
 
 def labels(split: str) -> pl.DataFrame:
     raw = json.loads((ROOT / f"gold/labels-{split}.json").read_text())
+    raw = raw.get("answers", raw)  # files saved by the label page wrap answers
     s = pl.read_csv(SAMPLE).filter(pl.col("split") == split)
     rows = [
         {"publication_number": k, "label": v.get("label"), "caps": v.get("caps") or []}

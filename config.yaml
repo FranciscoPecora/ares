@@ -118,6 +118,7 @@ analytics: {value_cap_eur: 5.0e9}   # A17
 llm:
   bulk_model: claude-haiku-5-5
   verify_model: claude-sonnet-5-5
+  translate_model: claude-opus-5-5  # reading aid only (A20), never a label
   effort: low
   max_tokens: 2048
   max_chars: 4000

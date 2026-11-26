@@ -150,6 +150,10 @@ def run(since: dt.date, http: httpx.Client | None = None, cfg: dict | None = Non
     return len(rows)
 
 
+class BlockedError(RuntimeError):
+    pass
+
+
 def month(ym: str, http: httpx.Client | None = None, cfg: dict | None = None) -> int:
     """Monthly archive: a ZIP of Atom pages. Raw ZIP is kept in data/placsp/raw, only parsed."""
     cfg = cfg or load()["placsp"]
@@ -171,10 +175,20 @@ def month(ym: str, http: httpx.Client | None = None, cfg: dict | None = None) ->
                         break
                     r.raise_for_status()
                     mode = "ab" if r.status_code == 206 else "wb"
+                    chunks = r.iter_bytes(1 << 20)
+                    first = next(chunks, b"")
+                    if mode == "wb" and not first.startswith(b"PK"):
+                        # e.g. the firewall's HTML error page, sent with status 200:
+                        # never let it overwrite a partial download
+                        raise BlockedError(first[:120].decode("utf-8", "replace"))
                     with tmp.open(mode) as f:
-                        for chunk in r.iter_bytes(1 << 20):
+                        f.write(first)
+                        for chunk in chunks:
                             f.write(chunk)
                 break
+            except BlockedError as e:
+                print(f"{ym}: attempt {attempt + 1} blocked ({e}); waiting")
+                time.sleep(900)
             except (httpx.TransportError, httpx.HTTPStatusError) as e:
                 print(f"{ym}: attempt {attempt + 1} stopped at {have} bytes ({e!r}); resuming")
                 time.sleep(min(60, 5 * 2**attempt))

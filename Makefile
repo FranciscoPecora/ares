@@ -1,4 +1,4 @@
-.PHONY: spain analytics suppliers-cities suppliers-pairs suppliers-link suppliers-score search-pool search-score tags freshness site buyers buyers-accept embed practice gold all lint test schema data data-daily data-full report checks
+.PHONY: classify-dev classify-test share spain analytics suppliers-cities suppliers-pairs suppliers-link suppliers-score search-pool search-score tags freshness site buyers buyers-accept embed practice gold all lint test schema data data-daily data-full report checks
 UV ?= uv
 
 # End to end: pool, report. `data` takes a while on first run and resumes.
@@ -68,3 +68,11 @@ freshness:
 	$(UV) run python -m src.freshness
 site:
 	$(UV) run python -m src.site
+
+# Week 3, after labels: tune on train, score test once, then the headline.
+classify-dev:
+	$(UV) run python -m src.classify dev
+classify-test:
+	$(UV) run python -m src.classify test
+share:
+	$(UV) run python -m src.classify share

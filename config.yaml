@@ -38,3 +38,78 @@ embed:
 expansion: {size: 20000, centroids: 256, seed: 20261125}
 
 gold: {seed_inside: 150, seed_outside: 150, expansion: 300, test: 200, practice: 30, seed: 20261125}
+
+# A10 / A11: fixed before any label. A term ending in * is a word prefix; otherwise a whole word.
+keywords:
+  defence: [
+    # en
+    "military", "defence", "defense", "armed forces", "army", "navy", "air force", "weapon*",
+    "ammunition", "munition*", "ballistic*", "armoured", "armored", "missile*", "artillery",
+    "firearm*", "warship*", "frigate*", "combat",
+    # de
+    "bundeswehr*", "militär*", "verteidigung*", "streitkräfte*", "waffe*", "munition*",
+    "panzer*", "rüstung*", "wehrtechn*", "baainbw",
+    # fr
+    "militaire*", "défense", "armée*", "armement*", "arme", "armes", "blindé*", "forces armées",
+    # es / pt / it
+    "militar*", "defensa", "ejército*", "fuerzas armadas", "armamento*", "munición*",
+    "municiones", "defesa", "exército*", "forças armadas", "munição*", "munições",
+    "militare*", "difesa", "esercito*", "forze armate", "armamento*", "munizion*",
+    # pl / cs / sk / sl / hr
+    "wojsk*", "obronn*", "zbrojn*", "amunic*", "uzbrojen*", "broni", "vojensk*", "armád*",
+    "munice", "obrany", "obrana", "munícia", "vojaš*", "obramb*", "strelivo", "orožj*",
+    "vojn*", "streljiv*", "oružj*",
+    # hu / ro / bg / el
+    "honvéd*", "katonai", "lőszer*", "fegyver*", "apărare*", "armata", "armatei", "muniți*",
+    "военн*", "отбран*", "боеприпас*", "оръж*", "στρατ*", "αμυντ*", "πυρομαχ*",
+    # nl / sv / da / fi
+    "defensie", "militair*", "krijgsmacht", "munitie", "wapen*", "försvar*", "vapen",
+    "forsvar*", "militær*", "våben", "puolustusvoim*", "sotilas*", "ampuma*",
+    # lt / lv / et
+    "karin*", "gynyb*", "šaudmen*", "ginkl*", "militār*", "aizsardzīb*", "munīcij*",
+    "kaitseväe*", "sõjaväe*", "laskemoon*",
+  ]
+  capability:
+    land_platforms: ["armoured vehicle*", "armored vehicle*", "tank", "tanks", "military vehicle*",
+      "truck*", "lkw", "camion*", "pojazd*", "infantry fighting", "howitzer*", "radpanzer*",
+      "vehículo*", "veículo*", "veicol*", "véhicule*"]
+    air_platforms: ["aircraft", "helicopter*", "hubschrauber*", "helicóptero*", "hélicoptère*",
+      "elicotter*", "śmigłow*", "airframe*", "flugzeug*", "avion*", "aeronave*", "samolot*",
+      "fighter jet*", "transport aircraft"]
+    naval: ["ship*", "vessel*", "boat*", "submarine*", "frigate*", "corvette*", "naval",
+      "schiff*", "boot*", "u-boot*", "buque*", "navio*", "nave", "navire*", "okręt*", "statek"]
+    missiles_munitions: ["missile*", "munition*", "ammunition", "rocket*", "shell*", "cartridge*",
+      "explosive*", "torpedo*", "rakete*", "misil*", "míssil*", "missil*", "amunic*",
+      "pocisk*", "granat*", "patron*", "sprengstoff*"]
+    c4isr_electronics: ["radar*", "radio*", "communication*", "sensor*", "c4isr", "c2",
+      "command and control", "surveillance", "satcom", "electronic warfare", "night vision",
+      "thermal imag*", "funk*", "fernmelde*", "comunicaci*", "comunicaç*", "łączności"]
+    cyber_software: ["software", "cyber*", "it system*", "licen*", "cloud", "network security",
+      "data centre", "data center", "oprogramowan*", "informatic*"]
+    space: ["satellite*", "space", "satellit*", "satélite*", "satelit*", "earth observation",
+      "launcher*", "weltraum*", "espacial", "spatial"]
+    uncrewed_counter_uas: ["drone*", "uav*", "uas", "c-uas", "counter-uas", "unmanned",
+      "uncrewed", "dron*", "drohne*", "bezzałog*", "rpas", "loitering"]
+    soldier_cbrn: ["uniform*", "helmet*", "body armour", "body armor", "boots", "clothing",
+      "protective equipment", "cbrn", "nbc", "gas mask*", "bekleidung*", "uniforme*",
+      "vestuario", "fardamento*", "umundurowan*", "kamizel*", "schutzweste*", "chaleco*"]
+    mro_logistics: ["maintenance", "repair*", "spare part*", "overhaul*", "logistic*", "fuel",
+      "transport services", "wartung*", "instandsetzung*", "ersatzteil*", "mantenimiento",
+      "reparaci*", "manutenção", "reparaç*", "remont*", "naprawa*", "serwis*", "manutenzione"]
+    infrastructure: ["construction", "building*", "barracks", "base", "hangar*", "renovation",
+      "works", "infrastructure", "kaserne*", "bau*", "cuartel*", "obras", "quartel*", "budow*",
+      "koszar*", "caserma*", "lavori", "travaux"]
+    rnd_studies: ["research", "study", "studies", "development", "prototype*", "r&d",
+      "forschung*", "studie*", "investigación", "estudio*", "investigação", "estudo*",
+      "badan*", "ricerca", "recherche", "étude*"]
+
+search: {rrf_k: 60, pool_depth: 30, top_k: 10}
+suppliers: {pairs: 300, threshold: 0.5, seed: 20261126}
+freshness: {hours: 24, reference: "12:00", tz: Europe/Brussels}
+
+placsp:
+  url: https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom
+  user_agent: tenderscope-research/0.1
+  delay_seconds: 1.0
+  max_pages: 2000
+analytics: {value_cap_eur: 5.0e9}   # A17

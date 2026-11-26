@@ -1,0 +1,43 @@
+# A12: written 2026-11-26 before any search system was run on them. Never edited afterwards.
+# `need` tells the judge what counts as relevant (grade 2); partial matches are grade 1.
+queries:
+  - {id: en01, lang: en, q: "counter-drone systems", need: "Systems to detect, track or defeat small drones."}
+  - {id: en02, lang: en, q: "155 mm artillery ammunition", need: "Artillery shells, charges or fuzes of 155 mm calibre."}
+  - {id: en03, lang: en, q: "military helicopter maintenance", need: "Maintenance, repair or overhaul of military helicopters."}
+  - {id: en04, lang: en, q: "night vision goggles", need: "Night vision or thermal goggles and monoculars for troops."}
+  - {id: en05, lang: en, q: "armoured vehicle spare parts", need: "Spare parts or components for armoured or tactical military vehicles."}
+  - {id: en06, lang: en, q: "tactical radios", need: "Military or security tactical radio sets and their accessories."}
+  - {id: en07, lang: en, q: "barracks renovation", need: "Construction or renovation works on military barracks or bases."}
+  - {id: en08, lang: en, q: "ballistic protective vests", need: "Body armour, ballistic or stab-protective vests."}
+  - {id: en09, lang: en, q: "naval vessel refit", need: "Refit, docking or modernisation of navy ships or submarines."}
+  - {id: en10, lang: en, q: "military uniforms and combat clothing", need: "Uniforms, combat clothing or boots for armed forces."}
+  - {id: en11, lang: en, q: "air defence radar", need: "Radars for air surveillance or air defence."}
+  - {id: en12, lang: en, q: "small arms and rifles", need: "Pistols, rifles, machine guns or their parts for armed forces or police."}
+  - {id: en13, lang: en, q: "CBRN protection equipment", need: "Protective suits, masks, detectors or decontamination for chemical, biological, radiological or nuclear threats."}
+  - {id: en14, lang: en, q: "military training simulators", need: "Simulators or simulation systems for military training."}
+  - {id: en15, lang: en, q: "explosive ordnance disposal", need: "EOD robots, equipment or services for clearing explosives or mines."}
+  - {id: es01, lang: es, q: "sistemas antidrones", need: "Systems to detect, track or defeat small drones."}
+  - {id: es02, lang: es, q: "munición de artillería", need: "Artillery shells, charges or fuzes."}
+  - {id: es03, lang: es, q: "mantenimiento de helicópteros militares", need: "Maintenance, repair or overhaul of military helicopters."}
+  - {id: es04, lang: es, q: "gafas de visión nocturna", need: "Night vision or thermal goggles and monoculars for troops."}
+  - {id: es05, lang: es, q: "repuestos para vehículos blindados", need: "Spare parts or components for armoured or tactical military vehicles."}
+  - {id: es06, lang: es, q: "radios tácticas", need: "Military or security tactical radio sets and their accessories."}
+  - {id: es07, lang: es, q: "obras en cuarteles", need: "Construction or renovation works on military barracks or bases."}
+  - {id: es08, lang: es, q: "chalecos antibalas", need: "Body armour, ballistic or stab-protective vests."}
+  - {id: es09, lang: es, q: "carena y modernización de buques de la armada", need: "Refit, docking or modernisation of navy ships or submarines."}
+  - {id: es10, lang: es, q: "uniformes militares", need: "Uniforms, combat clothing or boots for armed forces."}
+  - {id: es11, lang: es, q: "radar de defensa aérea", need: "Radars for air surveillance or air defence."}
+  - {id: es12, lang: es, q: "fusiles y armas ligeras", need: "Pistols, rifles, machine guns or their parts for armed forces or police."}
+  - {id: es13, lang: es, q: "equipos de protección NBQ", need: "Protective suits, masks, detectors or decontamination for CBRN threats."}
+  - {id: es14, lang: es, q: "simuladores de entrenamiento militar", need: "Simulators or simulation systems for military training."}
+  - {id: es15, lang: es, q: "desactivación de explosivos", need: "EOD robots, equipment or services for clearing explosives or mines."}
+  - {id: pt01, lang: pt, q: "sistemas anti-drone", need: "Systems to detect, track or defeat small drones."}
+  - {id: pt02, lang: pt, q: "munições de artilharia", need: "Artillery shells, charges or fuzes."}
+  - {id: pt03, lang: pt, q: "manutenção de helicópteros militares", need: "Maintenance, repair or overhaul of military helicopters."}
+  - {id: pt04, lang: pt, q: "óculos de visão noturna", need: "Night vision or thermal goggles and monoculars for troops."}
+  - {id: pt05, lang: pt, q: "peças para viaturas blindadas", need: "Spare parts or components for armoured or tactical military vehicles."}
+  - {id: pt06, lang: pt, q: "rádios táticos", need: "Military or security tactical radio sets and their accessories."}
+  - {id: pt07, lang: pt, q: "coletes balísticos", need: "Body armour, ballistic or stab-protective vests."}
+  - {id: pt08, lang: pt, q: "fardamento militar", need: "Uniforms, combat clothing or boots for armed forces."}
+  - {id: pt09, lang: pt, q: "radar de defesa aérea", need: "Radars for air surveillance or air defence."}
+  - {id: pt10, lang: pt, q: "simuladores de treino militar", need: "Simulators or simulation systems for military training."}

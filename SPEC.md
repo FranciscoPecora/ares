@@ -128,3 +128,52 @@ embeddings, SetFit, LLM rubric. Ship the cheapest that hits target.
   CPV 35 search miss"; H_all answers "what would no defence-code search find". H stays the
   headline, because H1 is stated on it. H_all is reported beside it with its own 95% interval
   and no target. The code list is fixed here, before any label; strata stay as in A1.
+
+**2026-11-26, weeks 3 to 6 fixed in advance, before any label and before any search run.**
+
+- A10. **B1 keyword baseline.** A notice is positive if its embedded text (A4) matches any term
+  in `keywords.defence` (config.yaml), case-insensitive, whole-word prefix. The list covers the
+  official TED languages and is fixed here. B0 and B1 are scored on the same test split as
+  every other system.
+- A11. **Capability tags.** The 12 classes are the plan's. During labelling, every notice
+  labelled defence_core or dual_use also gets one or more capability tags. The tagger is scored
+  on the test-split notices that carry tags; if they number fewer than 200, n is reported next
+  to micro-F1 and the shortfall stays in the README. Baseline: one keyword list per class in
+  `keywords.capability`, fixed here.
+- A12. **Retrieval.** The 40 queries in `eval/queries.yaml` (15 EN, 15 ES, 10 PT) are written
+  before any system is run on them and never edited after. Search corpus: eForms pool notices
+  plus the expansion. Judging pool: union of the top 30 of each system (B-search, dense,
+  hybrid), shown in random order with system hidden. Grades: 2 relevant, 1 partly, 0 not.
+  nDCG@10 uses the grades; recall@10 counts grade 2 only. B-search is BM25 on TED's English
+  title. Hybrid is BM25 over the original-language and English text plus bge-m3 cosine,
+  merged by reciprocal rank fusion with k = 60. **H2** is the share of ES and PT queries with
+  a grade-2 German- or Polish-language notice in the top 10, among ES/PT queries whose judging
+  pool holds at least one; the number of queries excluded this way is reported.
+- A13. **Supplier resolution.** Records: winner name, country and identifier on eForms pool
+  notices. Candidate pairs share a country. 300 pairs are drawn, 100 from each third of
+  name-similarity (Jaro-Winkler on normalised names), so both classes appear, and labelled
+  same or different blind to every system. Baseline: exact match on lower-cased name. System:
+  same identifier means same, else Splink on name, country and city, trained without labels
+  (EM). The match threshold is 0.5 probability, fixed here, so all 300 pairs are test.
+- A14. **Analytics** (descriptive, no target), by buyer country, capability and quarter:
+  value sums use EUR notices only, and the share left out is reported. HHI is over awarded EUR
+  value per supplier cluster (A13). Single-bid rate is the share of lot results reporting
+  exactly 1 received tender. Days to award is from the first competition notice of a procedure
+  to its first winner decision date. Cross-border share is awards whose winner country differs
+  from every buyer country, among awards with both known.
+- A15. **Freshness.** A notice is fresh if its first `ingested_at` is within 24 h of 12:00
+  Europe/Brussels on its publication date. Measured from the first day the daily job runs.
+- A16. **Spain.** PLACSP Atom entries go to their own table. They never enter H, H_all or any
+  TED metric.
+- A17. **Value outliers.** Disclosed: added after the first analytics run showed a Greek total of
+  about EUR 1 trillion, caused by single award notices reporting values like EUR 1.07 trillion
+  (decimal-separator errors). Award values above `analytics.value_cap_eur` (EUR 5 bn per
+  notice) are left out of every value sum and HHI, and their count is reported per group. This
+  touches descriptive tables only, never H, H_all or a target.
+- A18 (before any pair is drawn). **Supplier records, made concrete.** TED returns winner names,
+  countries, identifiers and cities as separate lists, so records come from single-winner
+  notices only. City is TED's `winner-city`, fetched for those notices. "Thirds of
+  name-similarity" means terciles of Jaro-Winkler among candidate pairs (same country, sharing
+  a name token of 4+ characters held by at most 200 records in that country). The identifier is
+  a Splink comparison rather than a hard rule, because some notices list identifiers that do not
+  belong to the winner; this replaces "same identifier means same" in A13.

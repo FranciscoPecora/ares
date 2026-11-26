@@ -9,11 +9,12 @@ background:#1c2027;color:inherit;border:1px solid #414852;padding:8px}
 </style>
 <div class=m id=p></div><h1 id=t></h1><div class=m id=b></div><p id=l></p><p id=d></p>
 <a id=u target=_blank rel="noopener noreferrer">Open on TED (do not read the CPV section)</a>
-<p id=btn></p><input id=note placeholder="note (optional)">
+<p id=btn></p><p id=caps></p><input id=note placeholder="note (optional)">
 <p><button id=prev>&larr; back</button><button id=next>next &rarr;</button><button id=todo>next unlabelled</button>
 <button id=exp>Export JSON</button> <label>import <input type=file id=imp accept=".json"></label></p><p class=m id=warn></p>
 <script>
 const R=__ROWS__,KEY="tenderscope-__NAME__",L={1:"defence_core",2:"dual_use",3:"not_defence",0:"cannot_tell"};
+const C=["land_platforms","air_platforms","naval","missiles_munitions","c4isr_electronics","cyber_software","space","uncrewed_counter_uas","soldier_cbrn","mro_logistics","infrastructure","rnd_studies"];
 const $=i=>document.getElementById(i);let S={},i=0;
 try{S=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){$("warn").textContent="Browser storage failed: export often."}}
@@ -23,8 +24,14 @@ $("t").textContent=r.title||"(no title)";$("b").textContent=(r.buyer_names||[]).
 $("l").textContent=(r.lot_titles||[]).filter(x=>x!==r.title).slice(0,15).map(x=>"Lot: "+x).join("\n");
 $("d").textContent=r.description||"";$("u").href=r.source_url;$("note").value=s.note||"";$("btn").replaceChildren();
 for(const k of[1,2,3,0]){const b=document.createElement("button");b.textContent=k+" "+L[k];if(s.label===L[k])b.className="on";
-b.onclick=()=>set(k);$("btn").append(b)}scrollTo(0,0)}
-function set(k){const id=R[i].publication_number;S[id]={label:L[k],note:$("note").value,at:new Date().toISOString()};save();go(1)}
+b.onclick=()=>set(k);$("btn").append(b)}caps();scrollTo(0,0)}
+function caps(){const id=R[i].publication_number,s=S[id]||{};$("caps").replaceChildren();
+if(s.label!=="defence_core"&&s.label!=="dual_use")return;const h=document.createElement("div");h.className="m";
+h.textContent="Capabilities (all that apply), then press next:";$("caps").append(h);
+for(const c of C){const b=document.createElement("button");b.textContent=c.replaceAll("_"," ");if((s.caps||[]).includes(c))b.className="on";
+b.onclick=()=>{const t=new Set(S[id].caps||[]);t.has(c)?t.delete(c):t.add(c);S[id]={...S[id],caps:[...t]};save();caps()};$("caps").append(b)}}
+function set(k){const id=R[i].publication_number;S[id]={...S[id],label:L[k],note:$("note").value,at:new Date().toISOString()};save();
+if(k==1||k==2){caps();show()}else go(1)}
 function go(n){i=Math.max(0,Math.min(R.length-1,i+n));show()}
 $("note").onchange=()=>{const id=R[i].publication_number;S[id]={...S[id],note:$("note").value};save()};
 $("prev").onclick=()=>go(-1);$("next").onclick=()=>go(1);

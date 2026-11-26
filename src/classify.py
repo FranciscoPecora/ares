@@ -1,0 +1,257 @@
+"""Week 3: classifiers compared, hidden-demand estimate (SPEC section 3, A1, A2, A7, A9).
+
+  python -m src.classify dev     cross-validated scores on train only (tune here)
+  python -m src.classify test    score the test split ONCE per release -> eval/results.csv
+  python -m src.classify share   H and H_all with stratified bootstrap 95% intervals
+
+Labels: gold/labels-train.json and gold/labels-test.json, exported from the label pages.
+Positive = defence_core or dual_use. cannot_tell is dropped and counted (A7).
+"""
+
+import argparse
+import datetime as dt
+import json
+import subprocess
+
+import numpy as np
+import polars as pl
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import StratifiedKFold, cross_val_predict
+
+from src import baselines, embed
+from src.buyers import reviewed
+from src.config import DATA, ROOT, load, outside
+from src.gold import SAMPLE, corpus, mark_seed
+
+RESULTS = ROOT / "eval/results.csv"
+POSITIVE = {"defence_core", "dual_use"}
+MIN_STRATUM = 15  # SPEC 3: fewer classifier-positive test items -> merge with neighbour
+NEIGHBOUR = {
+    "seed_inside": "seed_outside",
+    "seed_outside": "expansion",
+    "expansion": "seed_outside",
+}
+
+
+def labels(split: str) -> pl.DataFrame:
+    raw = json.loads((ROOT / f"gold/labels-{split}.json").read_text())
+    s = pl.read_csv(SAMPLE).filter(pl.col("split") == split)
+    rows = [
+        {"publication_number": k, "label": v.get("label"), "caps": v.get("caps") or []}
+        for k, v in raw.items()
+    ]
+    df = s.join(pl.DataFrame(rows), on="publication_number", how="left")
+    missing = df.filter(pl.col("label").is_null()).height
+    if missing:
+        raise SystemExit(f"{missing} {split} notices are not labelled yet")
+    return df
+
+
+def vectors(ids: list[str]) -> np.ndarray:
+    want = {p: i for i, p in enumerate(ids)}
+    v = np.zeros((len(ids), 1024), np.float32)
+    for f in sorted((DATA / "embed").glob("*.npz")):
+        z = np.load(f)
+        for p, row in zip(z["ids"], z["v"], strict=True):
+            if (i := want.get(str(p))) is not None:
+                v[i] = row
+    return v
+
+
+def features(ids: list[str], full: pl.DataFrame) -> pl.DataFrame:
+    cfg = load()
+    d = full.filter(pl.col("publication_number").is_in(ids))
+    d = d.with_columns(text=pl.Series(embed.texts(d, cfg["embed"])))
+    return pl.DataFrame({"publication_number": ids}).join(d, on="publication_number", how="left")
+
+
+def logreg(c: float = 1.0) -> LogisticRegression:
+    return LogisticRegression(C=c, max_iter=2000, class_weight="balanced")
+
+
+def llm_preds(ids: list[str]) -> list[bool | None]:
+    model = load()["llm"]["bulk_model"]
+    d = DATA / "llm/relevance" / model
+    out = []
+    for p in ids:
+        f = d / f"{p}.json"
+        r = json.loads(f.read_text())["result"] if f.exists() else None
+        out.append(None if r is None else r["label"] in POSITIVE)
+    return out
+
+
+def prf(pred: np.ndarray, gold: np.ndarray) -> tuple[float, float]:
+    tp = (pred & gold).sum()
+    return (tp / pred.sum() if pred.sum() else np.nan, tp / gold.sum() if gold.sum() else np.nan)
+
+
+def boot_prf(pred: np.ndarray, gold: np.ndarray, n: int = 2000, seed: int = 0) -> dict:
+    rng = np.random.default_rng(seed)
+    p, r = prf(pred, gold)
+    ps, rs = [], []
+    for _ in range(n):
+        ix = rng.integers(0, len(gold), len(gold))
+        a, b = prf(pred[ix], gold[ix])
+        ps.append(a)
+        rs.append(b)
+    q = lambda x: [float(np.nanquantile(x, 0.025)), float(np.nanquantile(x, 0.975))]  # noqa: E731
+    return {"precision": float(p), "precision_ci": q(ps), "recall": float(r), "recall_ci": q(rs)}
+
+
+def systems(train: pl.DataFrame, rows: pl.DataFrame, full: pl.DataFrame) -> dict[str, np.ndarray]:
+    """Predictions of every system on `rows`. Fit only on `train`."""
+    xt = features(train["publication_number"].to_list(), full)
+    xr = features(rows["publication_number"].to_list(), full)
+    yt = train["label"].is_in(list(POSITIVE)).to_numpy()
+    clf = logreg().fit(vectors(train["publication_number"].to_list()), yt)
+    out = {
+        "B0_cpv35": np.array([baselines.b0(c) for c in xr["cpv"].to_list()]),
+        "B1_keywords": np.array([baselines.b1(t) for t in xr["text"].to_list()]),
+        "logreg_bge_m3": clf.predict(vectors(rows["publication_number"].to_list())).astype(bool),
+    }
+    llm = llm_preds(rows["publication_number"].to_list())
+    if all(x is not None for x in llm):
+        out["llm_rubric"] = np.array(llm, bool)
+    _ = xt
+    return out
+
+
+def scored(df: pl.DataFrame) -> pl.DataFrame:
+    n = df.group_by("stratum").agg((pl.col("label") == "cannot_tell").sum().alias("cannot_tell"))
+    print("cannot_tell per stratum (A7):", dict(n.iter_rows()))
+    return df.filter(pl.col("label") != "cannot_tell")
+
+
+def dev() -> None:
+    full = corpus("full")
+    tr = scored(labels("train"))
+    y = tr["label"].is_in(list(POSITIVE)).to_numpy()
+    x = vectors(tr["publication_number"].to_list())
+    cv = StratifiedKFold(5, shuffle=True, random_state=0)
+    for c in (0.1, 0.3, 1.0, 3.0, 10.0):
+        pred = cross_val_predict(logreg(c), x, y, cv=cv).astype(bool)
+        print(f"logreg C={c}: precision {prf(pred, y)[0]:.3f} recall {prf(pred, y)[1]:.3f}")
+    xr = features(tr["publication_number"].to_list(), full)
+    for name, pred in {
+        "B0_cpv35": np.array([baselines.b0(c) for c in xr["cpv"].to_list()]),
+        "B1_keywords": np.array([baselines.b1(t) for t in xr["text"].to_list()]),
+    }.items():
+        print(f"{name}: precision {prf(pred, y)[0]:.3f} recall {prf(pred, y)[1]:.3f}")
+
+
+def git_sha() -> str:
+    r = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True)
+    return r.stdout.strip()
+
+
+def test() -> None:
+    full = corpus("full")
+    tr, te = scored(labels("train")), scored(labels("test"))
+    gold = te["label"].is_in(list(POSITIVE)).to_numpy()
+    cfg = load()
+    rows = []
+    for name, pred in systems(tr, te, full).items():
+        m = boot_prf(pred, gold)
+        rows.append(
+            {
+                "run_at": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
+                "commit": git_sha(),
+                "system": name,
+                "n_test": len(gold),
+                **{k: json.dumps(v) if isinstance(v, list) else v for k, v in m.items()},
+                "llm_model": cfg["llm"]["bulk_model"] if name == "llm_rubric" else "",
+            }
+        )
+        print(name, m)
+    df = pl.DataFrame(rows)
+    if RESULTS.exists():
+        df = pl.concat([pl.read_csv(RESULTS, infer_schema_length=0), df.cast(pl.String)])
+    df.write_csv(RESULTS)
+
+
+def estimate(
+    n_pos: dict, n_pos_out: dict, test: dict, bootstrap: int = 2000, seed: int = 0
+) -> dict:
+    """Stratified precision-corrected share.
+
+    n_pos[s]:     classifier-positive count in the population of stratum s
+    n_pos_out[s]: of those, how many are 'outside' for this measure
+    test[s]:      boolean array, gold relevance of test items predicted positive in s
+    """
+    test = {s: np.asarray(v, bool) for s, v in test.items()}
+    merged = {}
+    for s in list(test):
+        if s in test and len(test[s]) < MIN_STRATUM and len(test) > 1:
+            t = NEIGHBOUR[s] if NEIGHBOUR[s] in test else next(k for k in test if k != s)
+            test[t] = np.concatenate([test[t], test.pop(s)])
+            merged[s] = t
+    prec_of = lambda tt, s: tt[merged.get(s, s)].mean()  # noqa: E731
+
+    def share(tt: dict) -> float:
+        num = sum(n_pos_out[s] * prec_of(tt, s) for s in n_pos)
+        den = sum(n_pos[s] * prec_of(tt, s) for s in n_pos)
+        return num / den
+
+    point = share(test)
+    rng = np.random.default_rng(seed)
+    boots = [
+        share({s: v[rng.integers(0, len(v), len(v))] for s, v in test.items()})
+        for _ in range(bootstrap)
+    ]
+    return {
+        "share": float(point),
+        "ci95": [float(np.quantile(boots, 0.025)), float(np.quantile(boots, 0.975))],
+        "merged": merged,
+        "precision": {s: float(v.mean()) for s, v in test.items()},
+    }
+
+
+def share_cmd(system: str = "logreg_bge_m3") -> None:
+    cfg = load()
+    full = mark_seed(corpus("full"), cfg["routes"], reviewed())
+    exp = set(pl.read_parquet(DATA / "expansion.parquet")["publication_number"])
+    pop = full.filter(pl.col("seed") | pl.col("publication_number").is_in(exp)).with_columns(
+        stratum=pl.when(~pl.col("seed"))
+        .then(pl.lit("expansion"))
+        .when(pl.col("outside_35"))
+        .then(pl.lit("seed_outside"))
+        .otherwise(pl.lit("seed_inside")),
+        outside_all=pl.col("cpv").map_elements(
+            lambda c: outside(c, cfg["defence_codes"]), return_dtype=pl.Boolean
+        ),
+    )
+    tr, te = scored(labels("train")), scored(labels("test"))
+    pred_pop = systems(tr, pop, full)[system]
+    pred_te = systems(tr, te, full)[system]
+    pop = pop.with_columns(pred=pl.Series(pred_pop))
+    pos = pop.filter("pred")
+    n_pos = dict(pos.group_by("stratum").len().iter_rows())
+    n_out35 = {s: (n if s != "seed_inside" else 0) for s, n in n_pos.items()}
+    n_outall = dict(pos.filter("outside_all").group_by("stratum").len().iter_rows())
+    gold = te["label"].is_in(list(POSITIVE)).to_numpy()
+    st = te["stratum"].to_numpy()
+    test = {s: gold[(st == s) & pred_te] for s in n_pos}
+    res = {
+        "system": system,
+        "H": estimate(n_pos, n_out35, test),
+        "H_all": estimate(n_pos, {s: n_outall.get(s, 0) for s in n_pos}, test),
+        "n_pos": n_pos,
+        "recall_by_stratum": {
+            s: float(pred_te[(st == s) & gold].mean()) if ((st == s) & gold).any() else None
+            for s in n_pos
+        },
+    }
+    (ROOT / "eval/hidden_demand.json").write_text(json.dumps(res, indent=1) + "\n")
+    pos.select("publication_number").write_parquet(DATA / "positives.parquet")
+    print(json.dumps(res, indent=1))
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("step", choices=["dev", "test", "share"])
+    ap.add_argument("--system", default="logreg_bge_m3")
+    a = ap.parse_args()
+    if a.step == "share":
+        share_cmd(a.system)
+    else:
+        {"dev": dev, "test": test}[a.step]()

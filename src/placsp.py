@@ -162,10 +162,25 @@ def month(ym: str, http: httpx.Client | None = None, cfg: dict | None = None) ->
         http = http or httpx.Client(headers={"User-Agent": cfg["user_agent"]}, timeout=300)
         url = cfg["url"].replace(".atom", f"_{ym}.zip")
         tmp = raw.with_suffix(".part")
-        with http.stream("GET", url) as r, tmp.open("wb") as f:
-            r.raise_for_status()
-            for chunk in r.iter_bytes(1 << 20):
-                f.write(chunk)
+        for attempt in range(cfg.get("max_retries", 20)):
+            have = tmp.stat().st_size if tmp.exists() else 0
+            headers = {"Range": f"bytes={have}-"} if have else {}
+            try:
+                with http.stream("GET", url, headers=headers) as r:
+                    if r.status_code == 416:  # nothing left to send
+                        break
+                    r.raise_for_status()
+                    mode = "ab" if r.status_code == 206 else "wb"
+                    with tmp.open(mode) as f:
+                        for chunk in r.iter_bytes(1 << 20):
+                            f.write(chunk)
+                break
+            except (httpx.TransportError, httpx.HTTPStatusError) as e:
+                print(f"{ym}: attempt {attempt + 1} stopped at {have} bytes ({e!r}); resuming")
+                time.sleep(min(60, 5 * 2**attempt))
+        else:
+            raise RuntimeError(f"{ym}: download did not finish")
+        zipfile.ZipFile(tmp).testzip()  # a truncated file fails here, before it is kept
         tmp.replace(raw)
     rows: dict[tuple, dict] = {}
     with zipfile.ZipFile(raw) as z:

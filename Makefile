@@ -1,4 +1,4 @@
-.PHONY: buyers buyers-accept embed practice gold all lint test schema data data-daily data-full report checks
+.PHONY: spain analytics suppliers-cities suppliers-pairs suppliers-link suppliers-score search-pool search-score tags freshness site buyers buyers-accept embed practice gold all lint test schema data data-daily data-full report checks
 UV ?= uv
 
 # End to end: pool, report. `data` takes a while on first run and resumes.
@@ -44,3 +44,27 @@ practice:
 	open data/label/practice.html
 gold:
 	$(UV) run python -m src.gold sample
+
+# Weeks 3 to 6.
+spain:
+	$(UV) run python -m src.placsp --days 2
+analytics:
+	$(UV) run python -m src.analytics
+suppliers-cities:
+	$(UV) run python -m src.suppliers cities
+suppliers-pairs:
+	$(UV) run python -m src.suppliers pairs
+	open data/label/suppliers.html
+suppliers-link:
+	$(UV) run python -m src.suppliers link
+suppliers-score:
+	$(UV) run python -m src.suppliers score
+search-pool:
+	$(UV) run python -m src.search pool
+	open data/label/retrieval.html
+search-score:
+	$(UV) run python -m src.search score
+freshness:
+	$(UV) run python -m src.freshness
+site:
+	$(UV) run python -m src.site

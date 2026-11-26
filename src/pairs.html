@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Tenderscope supplier pairs</title>
+<style>
+body{font:16px/1.5 system-ui;max-width:800px;margin:0 auto;padding:16px;background:#14171c;color:#e6e8eb}
+.m{color:#a3a9b3}table{width:100%;border-collapse:collapse;margin:12px 0}td,th{padding:8px;border-bottom:1px solid #303640;
+text-align:left;vertical-align:top;overflow-wrap:anywhere}th{width:22%;color:#a3a9b3;font-weight:normal}
+button{font:inherit;padding:8px 14px;margin:4px 4px 4px 0;background:#262b33;color:inherit;border:1px solid #414852;
+border-radius:6px;cursor:pointer}button.on{background:#2f6fde;border-color:#2f6fde}
+</style>
+<p class=m id=p></p>
+<p>Are these the same company (same legal entity or the same group acting under one name)?</p>
+<table><tr><th></th><th>A</th><th>B</th></tr><tr><th>Name</th><td id=an></td><td id=bn></td></tr>
+<tr><th>Country</th><td id=ac></td><td id=bc></td></tr><tr><th>City</th><td id=at></td><td id=bt></td></tr>
+<tr><th>Identifier</th><td id=ai></td><td id=bi></td></tr></table>
+<p id=btn></p>
+<p><button id=prev>&larr; back</button><button id=next>next &rarr;</button><button id=todo>next unlabelled</button>
+<button id=exp>Export JSON</button> <label>import <input type=file id=imp accept=".json"></label></p><p class=m id=warn></p>
+<script>
+const R=__ROWS__,KEY="tenderscope-pairs",L={s:"same",d:"different",0:"cannot_tell"};
+const $=i=>document.getElementById(i);let S={},i=0;
+try{S=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){$("warn").textContent="Browser storage failed: export often."}}
+function show(){const r=R[i],s=S[r.pair_id]||{};
+$("p").textContent=`${i+1} / ${R.length}, labelled ${R.filter(x=>(S[x.pair_id]||{}).label).length}. Keys: s same, d different, 0 cannot tell`;
+for(const k of["a","b"]){$(k+"n").textContent=r[k+"_name"]||"";$(k+"c").textContent=r[k+"_country"]||"";
+$(k+"t").textContent=r[k+"_city"]||"";$(k+"i").textContent=r[k+"_id"]||""}
+$("btn").replaceChildren();for(const k of["s","d","0"]){const b=document.createElement("button");b.textContent=k+" "+L[k];
+if(s.label===L[k])b.className="on";b.onclick=()=>set(k);$("btn").append(b)}}
+function set(k){S[R[i].pair_id]={label:L[k],at:new Date().toISOString()};save();go(1)}
+function go(n){i=Math.max(0,Math.min(R.length-1,i+n));show()}
+$("prev").onclick=()=>go(-1);$("next").onclick=()=>go(1);
+$("todo").onclick=()=>{const j=R.findIndex(x=>!(S[x.pair_id]||{}).label);if(j>=0){i=j;show()}};
+$("exp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)]));
+a.download="labels-pairs.json";a.click()};
+$("imp").onchange=async e=>{try{S={...S,...JSON.parse(await e.target.files[0].text())};save();show()}catch(x){alert("Not a label file")}};
+addEventListener("keydown",e=>{if(e.metaKey||e.ctrlKey)return;if(e.key in L)set(e.key);
+else if(e.key==="ArrowLeft")go(-1);else if(e.key==="ArrowRight")go(1)});show();
+</script></html>

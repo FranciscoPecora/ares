@@ -103,7 +103,7 @@ keywords:
       "forschung*", "studie*", "investigación", "estudio*", "investigação", "estudo*",
       "badan*", "ricerca", "recherche", "étude*"]
 
-search: {rrf_k: 60, pool_depth: 30, top_k: 10}
+search: {rrf_k: 60, pool_depth: 20, top_k: 10}
 suppliers: {pairs: 300, threshold: 0.5, seed: 20261126}
 freshness: {hours: 24, reference: "12:00", tz: Europe/Brussels}
 

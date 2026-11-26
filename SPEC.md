@@ -177,3 +177,8 @@ embeddings, SetFit, LLM rubric. Ship the cheapest that hits target.
   a name token of 4+ characters held by at most 200 records in that country). The identifier is
   a Splink comparison rather than a hard rule, because some notices list identifiers that do not
   belong to the winner; this replaces "same identifier means same" in A13.
+- A19 (before the judging pool is drawn; no retrieval result seen). **Pool depth 20.** The
+  judging pool is the union of each system's top 20, not top 30, to fit the judging into the
+  time available. nDCG@10 and the H2 top-10 test only need the top 10 judged; recall@10 and H2
+  eligibility now count grade-2 notices found within each system's top 20, which can only
+  make H2 eligibility stricter (fewer eligible queries), never inflate a hit rate.

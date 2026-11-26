@@ -182,3 +182,11 @@ embeddings, SetFit, LLM rubric. Ship the cheapest that hits target.
   time available. nDCG@10 and the H2 top-10 test only need the top 10 judged; recall@10 and H2
   eligibility now count grade-2 notices found within each system's top 20, which can only
   make H2 eligibility stricter (fewer eligible queries), never inflate a hit rate.
+- A20 (before any gold notice is labelled). **English reading aid.** The labeller does not read
+  most corpus languages, and TED's English title alone is too thin to label from. Label pages
+  show a full English translation of title, lots and description, made by
+  `llm.translate_model` (claude-opus-5-5, not the rubric classifier's model) with a prompt that
+  forbids judging or summarising; the original text stays one click away. It is applied to
+  every split alike, so train and test are labelled under the same conditions. Disclosed
+  limitation: the translation is model output, so gold labels are not fully independent of
+  an LLM's reading of the text, which may slightly favour the LLM rubric system.

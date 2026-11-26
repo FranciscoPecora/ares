@@ -40,10 +40,13 @@ buyers-accept:
 embed:
 	$(UV) run python -m src.embed
 practice:
+	$(UV) run python -m src.translate practice
 	$(UV) run python -m src.gold practice
 	open data/label/practice.html
 gold:
 	$(UV) run python -m src.gold sample
+	$(UV) run python -m src.translate sample
+	$(UV) run python -m src.gold pages
 
 # Weeks 3 to 6.
 spain:

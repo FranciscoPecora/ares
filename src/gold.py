@@ -93,7 +93,13 @@ def split(df: pl.DataFrame, n_test: int) -> pl.DataFrame:
 
 
 def page(df: pl.DataFrame, out: Path, name: str) -> None:
-    rows = json.dumps(df.select(SHOWN).to_dicts(), default=str, ensure_ascii=False)
+    from src.translate import cached  # English reading aid (A20), when translated
+
+    recs = df.select(SHOWN).to_dicts()
+    en = cached([r["publication_number"] for r in recs])
+    for r in recs:
+        r["en"] = en.get(r["publication_number"])
+    rows = json.dumps(recs, default=str, ensure_ascii=False)
     html = (ROOT / "src" / "label.html").read_text()
     out.parent.mkdir(parents=True, exist_ok=True)
     # "<" is escaped so notice text can never close the script element.
@@ -166,12 +172,20 @@ def sample(cfg: dict) -> None:
     )
     picked.select("publication_number", "publication_date", "stratum", "split").write_csv(SAMPLE)
     print({k: len(d) for k, d in strata.items()})
+    pages(cfg)
+
+
+def pages(cfg: dict) -> None:
+    """(Re)build the gold label pages from the frozen sample, with translations if cached."""
+    picked = pl.read_csv(SAMPLE, columns=["publication_number", "split"])
+    full = corpus("full").join(picked, on="publication_number")
     for s in ("train", "test"):
-        d = picked.filter(pl.col("split") == s)
-        page(d.sample(fraction=1, shuffle=True, seed=g["seed"]), DATA / f"label/{s}.html", s)
+        d = full.filter(pl.col("split") == s).sort("publication_number")
+        seed = cfg["gold"]["seed"]
+        page(d.sample(fraction=1, shuffle=True, seed=seed), DATA / f"label/{s}.html", s)
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("what", choices=["practice", "sample"])
+    ap.add_argument("what", choices=["practice", "sample", "pages"])
     globals()[ap.parse_args().what](load())

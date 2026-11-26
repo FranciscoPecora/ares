@@ -1,0 +1,10 @@
+{
+ "candidates": 202677,
+ "tercile_cuts": [
+  0.6187283777466105,
+  0.7012692612951998
+ ],
+ "records": 17443,
+ "sha256": "3fd35ac577c77ff2d01a6d5b2c94d830c38adf527248494208af47c4ebe550b1",
+ "note": "The CSV holds supplier names (some may be sole traders), so it stays local; this hash freezes it."
+}

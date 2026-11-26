@@ -113,3 +113,11 @@ placsp:
   delay_seconds: 1.0
   max_pages: 2000
 analytics: {value_cap_eur: 5.0e9}   # A17
+
+# Plan: Haiku-class for bulk passes, Sonnet-class for hard cases and verification.
+llm:
+  bulk_model: claude-haiku-5-5
+  verify_model: claude-sonnet-5-5
+  effort: low
+  max_tokens: 2048
+  max_chars: 4000

@@ -21,10 +21,10 @@ class Client:
             timeout=cfg["timeout_seconds"], headers={"User-Agent": cfg["user_agent"]}
         )
 
-    def page(self, query: str, page: int) -> dict:
+    def page(self, query: str, page: int, fields: list[str] | None = None) -> dict:
         body = {
             "query": query,
-            "fields": FIELDS,
+            "fields": fields or FIELDS,
             "limit": self.cfg["page_size"],
             "page": page,
             "paginationMode": "PAGE_NUMBER",

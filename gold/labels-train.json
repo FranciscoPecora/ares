@@ -829,10 +829,12 @@
   "594835-2024": {
    "label": "dual_use",
    "caps": [
-    "c4isr_electronics"
+    "c4isr_electronics",
+    "space"
    ],
    "note": "",
-   "at": "2026-11-27T19:20:11.816Z"
+   "at": "2026-11-27T19:20:11.816Z",
+   "caps_fix": "space added at labeller request 2026-11-27"
   },
   "22541-2025": {
    "label": "defence_core",
@@ -1508,10 +1510,12 @@
   "76447-2025": {
    "label": "defence_core",
    "caps": [
-    "c4isr_electronics"
+    "c4isr_electronics",
+    "space"
    ],
    "note": "",
-   "at": "2026-11-27T19:57:17.415Z"
+   "at": "2026-11-27T19:57:17.415Z",
+   "caps_fix": "space added at labeller request 2026-11-27"
   },
   "448829-2024": {
    "label": "not_defence",

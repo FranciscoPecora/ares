@@ -190,3 +190,16 @@ embeddings, SetFit, LLM rubric. Ship the cheapest that hits target.
   every split alike, so train and test are labelled under the same conditions. Disclosed
   limitation: the translation is model output, so gold labels are not fully independent of
   an LLM's reading of the text, which may slightly favour the LLM rubric system.
+- A21 (before any supplier pair is labelled). **Supplier pair labels by Claude, audited.**
+  To fit the deadline, the 300 pairs are labelled by `llm.pairs_model` (claude-opus-5-5),
+  which sees only the two records (name, country, city, identifier) and the same rules the
+  label page gives, never Splink's or the baseline's output. The human audits a random 60
+  (20 per similarity tercile, seed `suppliers.seed`), marking each answer right, wrong or
+  unsure. Rule fixed now: if at least 57 of the 60 are right (95%), the Claude labels are the
+  test labels, with audit corrections applied; otherwise the human labels all 300. The audit
+  agreement is reported next to every supplier F1. Added after seeing only the label counts
+  (Claude: 21 same, 278 different, 1 cannot_tell; no system scored): every pair Claude marks
+  same or cannot_tell is also audited and corrected, because F1 rests on the few same pairs.
+  The 95% rule applies to the random 60 only, which keeps that agreement rate unbiased. Disclosed limitation: the supplier test
+  labels are AI labels with a human audit, not independent human labels. H1 and H2 are
+  unaffected.

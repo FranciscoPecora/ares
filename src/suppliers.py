@@ -244,13 +244,20 @@ def pairs() -> None:
     out.write_csv(PAIRS)
     meta = {"candidates": len(cand), "tercile_cuts": [float(lo), float(hi)], "records": len(df)}
     (ROOT / "gold/supplier_pairs.meta.json").write_text(json.dumps(meta, indent=1) + "\n")
+    print(f"{len(out)} pairs from {len(cand)} candidates, {len(df)} records")
+    pairs_page()
+
+
+def pairs_page() -> None:
+    """(Re)build the label page from the frozen pairs file."""
+    out = pl.read_csv(PAIRS, infer_schema_length=0).with_columns(pl.col("pair_id").cast(pl.Int64))
     shown = out.rename({"a_ident": "a_id", "b_ident": "b_id"}).drop("a", "b", "band")
     rows = json.dumps(shown.to_dicts(), ensure_ascii=False)
     safe = rows.replace("<", "\\u003c").replace("\u2028", " ").replace("\u2029", " ")
     page = DATA / "label/suppliers.html"
     page.parent.mkdir(parents=True, exist_ok=True)
     page.write_text((ROOT / "src/pairs.html").read_text().replace("__ROWS__", safe))
-    print(f"{len(out)} pairs from {len(cand)} candidates, {len(df)} records -> {page}")
+    print(f"{len(out)} pairs -> {page}")
 
 
 def link() -> None:
@@ -319,6 +326,7 @@ def f1(pred: list[bool], gold: list[bool]) -> dict:
 
 def score() -> None:
     labels = json.loads(LABELS.read_text())
+    labels = labels.get("answers", labels)  # files saved by the label page wrap answers
     p = pl.read_csv(PAIRS, infer_schema_length=0).with_columns(
         pl.col("a", "b", "pair_id").cast(pl.Int64)
     )
@@ -354,5 +362,7 @@ def score() -> None:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("step", choices=["cities", "pairs", "link", "score"])
-    {"cities": cities, "pairs": pairs, "link": link, "score": score}[ap.parse_args().step]()
+    ap.add_argument("step", choices=["cities", "pairs", "page", "link", "score"])
+    {"cities": cities, "pairs": pairs, "page": pairs_page, "link": link, "score": score}[
+        ap.parse_args().step
+    ]()

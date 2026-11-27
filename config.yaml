@@ -119,6 +119,7 @@ llm:
   bulk_model: claude-haiku-5-5
   verify_model: claude-sonnet-5-5
   translate_model: claude-opus-5-5  # reading aid only (A20), never a label
+  pairs_model: claude-opus-5-5  # supplier pair labels, human-audited (A21)
   effort: low
   max_tokens: 2048
   max_chars: 4000

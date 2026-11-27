@@ -1,0 +1,219 @@
+{
+ "version": 1,
+ "kind": "practice",
+ "saved": "2026-11-27T09:09:43.753Z",
+ "answers": {
+  "532772-2026": {
+   "label": "defence_core",
+   "caps": [
+    "mro_logistics"
+   ],
+   "note": "",
+   "at": "2026-11-26T15:33:00.542Z"
+  },
+  "460450-2026": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "Buying pest control services for the ministry of armed forces>",
+   "at": "2026-11-26T16:10:17.097Z"
+  },
+  "801066-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-26T16:15:59.106Z"
+  },
+  "456772-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-26T16:22:24.342Z"
+  },
+  "607947-2026": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-26T22:23:37.867Z"
+  },
+  "228267-2025": {
+   "label": "dual_use",
+   "caps": [
+    "land_platforms"
+   ],
+   "note": "",
+   "at": "2026-11-26T22:23:44.809Z"
+  },
+  "73699-2024": {
+   "label": "defence_core",
+   "caps": [
+    "land_platforms"
+   ],
+   "note": "",
+   "at": "2026-11-26T22:24:40.111Z"
+  },
+  "458966-2026": {
+   "label": "dual_use",
+   "caps": [
+    "soldier_cbrn"
+   ],
+   "note": "",
+   "at": "2026-11-27T09:00:10.148Z"
+  },
+  "507397-2026": {
+   "label": "dual_use",
+   "caps": [
+    "mro_logistics"
+   ],
+   "note": "",
+   "at": "2026-11-27T08:59:57.884Z"
+  },
+  "251095-2025": {
+   "label": "dual_use",
+   "caps": [
+    "mro_logistics"
+   ],
+   "note": "",
+   "at": "2026-11-27T09:01:41.136Z"
+  },
+  "531092-2026": {
+   "label": "dual_use",
+   "caps": [
+    "c4isr_electronics"
+   ],
+   "note": "",
+   "at": "2026-11-27T09:01:58.128Z"
+  },
+  "741140-2026": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T09:02:27.585Z"
+  },
+  "337074-2024": {
+   "label": "defence_core",
+   "caps": [
+    "uncrewed_counter_uas"
+   ],
+   "note": "",
+   "at": "2026-11-27T09:02:33.316Z"
+  },
+  "39676-2026": {
+   "label": "dual_use",
+   "caps": [
+    "land_platforms"
+   ],
+   "note": "",
+   "at": "2026-11-27T09:02:44.888Z"
+  },
+  "254050-2025": {
+   "label": "dual_use",
+   "caps": [
+    "mro_logistics"
+   ],
+   "note": "",
+   "at": "2026-11-27T09:03:11.704Z"
+  },
+  "280060-2026": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T09:05:09.043Z"
+  },
+  "43038-2026": {
+   "label": "defence_core",
+   "caps": [
+    "infrastructure"
+   ],
+   "note": "",
+   "at": "2026-11-27T09:05:48.094Z"
+  },
+  "555317-2026": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T09:06:00.752Z"
+  },
+  "514843-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T09:06:25.122Z"
+  },
+  "663907-2025": {
+   "label": "dual_use",
+   "caps": [
+    "c4isr_electronics"
+   ],
+   "note": "",
+   "at": "2026-11-27T09:06:42.297Z"
+  },
+  "84967-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T09:06:55.689Z"
+  },
+  "521986-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T09:07:11.164Z"
+  },
+  "687717-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T09:07:15.756Z"
+  },
+  "742912-2025": {
+   "label": "dual_use",
+   "caps": [
+    "rnd_studies"
+   ],
+   "note": "",
+   "at": "2026-11-27T09:08:00.735Z"
+  },
+  "147189-2026": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T09:08:12.035Z"
+  },
+  "133373-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T09:08:39.923Z"
+  },
+  "373949-2026": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T09:08:45.974Z"
+  },
+  "696696-2026": {
+   "label": "defence_core",
+   "caps": [
+    "infrastructure"
+   ],
+   "note": "",
+   "at": "2026-11-27T09:09:08.903Z"
+  },
+  "775486-2025": {
+   "label": "dual_use",
+   "caps": [
+    "cyber_software"
+   ],
+   "note": "",
+   "at": "2026-11-27T09:09:19.520Z"
+  },
+  "463020-2025": {
+   "label": "dual_use",
+   "caps": [
+    "infrastructure"
+   ],
+   "note": "",
+   "at": "2026-11-27T09:09:38.602Z"
+  }
+ }
+}

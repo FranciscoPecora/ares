@@ -66,7 +66,8 @@ def features(ids: list[str], full: pl.DataFrame) -> pl.DataFrame:
     return pl.DataFrame({"publication_number": ids}).join(d, on="publication_number", how="left")
 
 
-def logreg(c: float = 1.0) -> LogisticRegression:
+def logreg(c: float | None = None) -> LogisticRegression:
+    c = load()["classifier"]["C"] if c is None else c
     return LogisticRegression(C=c, max_iter=2000, class_weight="balanced")
 
 
@@ -108,7 +109,8 @@ def systems(train: pl.DataFrame, rows: pl.DataFrame, full: pl.DataFrame) -> dict
     out = {
         "B0_cpv35": np.array([baselines.b0(c) for c in xr["cpv"].to_list()]),
         "B1_keywords": np.array([baselines.b1(t) for t in xr["text"].to_list()]),
-        "logreg_bge_m3": clf.predict(vectors(rows["publication_number"].to_list())).astype(bool),
+        "logreg_bge_m3": clf.predict_proba(vectors(rows["publication_number"].to_list()))[:, 1]
+        >= load()["classifier"]["threshold"],
     }
     llm = llm_preds(rows["publication_number"].to_list())
     if all(x is not None for x in llm):

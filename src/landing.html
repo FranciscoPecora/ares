@@ -1,0 +1,115 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ares Project</title>
+<meta name="description" content="How much of Europe's defence procurement is invisible to the official defence code? A data-science project on 2.5 million EU tender notices.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0f13;--surface:#141920;--surface2:#1a2029;--line:#262e39;--text:#e9edf1;--muted:#98a3b0;--accent:#d08a3c;--accent2:#7fb0ff;--ok:#5cc28a;--warn:#e7a24a}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f7f6f3;--surface:#ffffff;--surface2:#f1efea;--line:#e2ded6;--text:#16191d;--muted:#5d6672;--accent:#a65f14;--accent2:#2f66c4;--ok:#23824f;--warn:#a5620c}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent2)}h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.01em;line-height:1.15;margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:18px;letter-spacing:.08em;text-transform:uppercase;color:var(--text);text-decoration:none}
+.logo span{color:var(--accent)}nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:15px}nav a:hover{color:var(--text)}
+.hero{padding:56px 0 40px}.eyebrow{color:var(--accent);font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
+.hero h1{font-size:clamp(34px,5.6vw,60px);max-width:16ch}.hero h1 em{font-style:normal;color:var(--accent)}
+.lede{font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:62ch;margin:22px 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}.btn{display:inline-block;padding:12px 18px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--text);background:var(--surface)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#120c05}.btn:hover{filter:brightness(1.08)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:44px 0 0}
+.stat{background:var(--surface);padding:18px 18px 16px}.stat b{display:block;font-family:"Space Grotesk",sans-serif;font-size:26px}.stat span{color:var(--muted);font-size:14px}
+section{padding:56px 0;border-top:1px solid var(--line)}section h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:10px}.sub{color:var(--muted);max-width:64ch;margin:0 0 28px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card .k{color:var(--muted);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.card .big{font-family:"Space Grotesk",sans-serif;font-size:44px;font-weight:700;margin:8px 0 2px;color:var(--accent)}
+.card .big.pending{font-size:22px;color:var(--muted);margin:14px 0 8px}.card p{margin:8px 0 0;color:var(--muted);font-size:15px}
+.card h3{font-size:19px;margin-top:6px}
+.search{display:flex;gap:10px;margin-top:8px}.search input{flex:1;min-width:0;font:inherit;padding:13px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chips a{font-size:14px;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px}.chips a:hover{color:var(--text)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;counter-reset:s}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;position:relative}
+.step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--surface2);color:var(--accent);font-weight:700;margin-bottom:10px}
+.step h3{font-size:17px}.step p{color:var(--muted);font-size:14px;margin:6px 0 0}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.skills .card h3{font-size:18px}
+.miss{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start}.miss .big{font-size:40px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+@media (max-width:860px){.stats{grid-template-columns:repeat(2,1fr)}.cards,.skills{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.miss{grid-template-columns:1fr}}
+@media (max-width:520px){nav a:not(.keep){display:none}.steps{grid-template-columns:1fr}.hero{padding-top:28px}}
+</style>
+<div class=wrap>
+<header class=top><a class=logo href="#">Ares<span> Project</span></a>
+<nav><a href="#findings">Findings</a><a href="#method">Method</a><a href="#skills">What I built</a><a class=keep href="explore.html">Explore</a></nav></header>
+
+<div class=hero>
+<div class=eyebrow>Data science on European defence procurement</div>
+<h1>{{HEADLINE}}</h1>
+<p class=lede>Analysts follow Europe's defence spending by filtering EU tenders on one code: CPV division 35,
+"security, fire-fighting, police and defence equipment". I measured how much defence buying that filter misses,
+across every tender published on the EU's procurement journal since 2024, in all its languages.</p>
+<div class=cta><a class="btn primary" href="#findings">See the findings</a><a class=btn href="explore.html">Explore the notices</a>{{REPO_BUTTON}}</div>
+<div class=stats>
+<div class=stat><b>{{N_NOTICES}}</b><span>EU tender notices analysed</span></div>
+<div class=stat><b>{{N_LANG}}</b><span>languages, searched as one</span></div>
+<div class=stat><b>{{N_LABELLED}}</b><span>{{N_LABELLED_TEXT}}</span></div>
+<div class=stat><b>{{N_SPAIN}}</b><span>Spanish defence tenders outside the EU journal's reach</span></div>
+</div>
+</div>
+
+<section id=findings>
+<h2>Findings</h2>
+<p class=sub>Two questions were written down, with targets, before any data was labelled. A third finding came from Spain's national tender platform.</p>
+<div class=cards>
+<div class=card><div class=k>Hidden demand</div>{{H1_CARD}}</div>
+<div class=card><div class=k>Cross-language search</div>{{H2_CARD}}</div>
+<div class=card><div class=k>Spain's blind spot</div><div class=big>{{SPAIN_BELOW}}</div><h3>below the EU threshold</h3>
+<p>Spanish defence-ministry tenders too small to require EU publication; only {{SPAIN_TED}} link to an EU notice.
+Most of Spain's defence buying never reaches the EU journal at all.</p></div>
+</div>
+</section>
+
+<section id=try>
+<h2>Try the search</h2>
+<p class=sub>Every record links to the original notice. Search the English titles, capability tags and summaries.</p>
+<form class=search action="explore.html" method=get><input name=q type=search placeholder="e.g. ammunition, drones, radar" aria-label="Search notices"><button class="btn primary" type=submit>Search</button></form>
+<div class=chips><a href="explore.html?q=ammunition">ammunition</a><a href="explore.html?q=drone">drone</a><a href="explore.html?q=radar">radar</a><a href="explore.html?q=helicopter">helicopter</a><a href="explore.html?q=body+armour">body armour</a></div>
+</section>
+
+<section id=method>
+<h2>How it works</h2>
+<p class=sub>The method was fixed in a written specification first; every later change is logged as a dated amendment.</p>
+<div class=steps>
+<div class=step><h3>Collect</h3><p>{{N_NOTICES}} notices from the EU's TED API, downloaded day by day and checked for gaps.</p></div>
+<div class=step><h3>Seed</h3><p>Notices with a defence code, under the defence directive, or from 231 reviewed defence buyers.</p></div>
+<div class=step><h3>Expand</h3><p>Multilingual embeddings find 20,000 lookalike notices that no code or buyer list flags.</p></div>
+<div class=step><h3>Label</h3><p>600 notices labelled by hand to a written guideline, blind to every model. The test split is scored once.</p></div>
+<div class=step><h3>Estimate</h3><p>A stratified share, corrected for classifier precision, with bootstrap 95% intervals.</p></div>
+</div>
+</section>
+
+<section id=skills>
+<h2>What I built</h2>
+<p class=sub>An end-to-end pipeline, from raw public data to a measured, reproducible answer.</p>
+<div class=skills>
+<div class=card><h3>Data engineering</h3><p>Resumable ingestion of 2.5 million records from two public APIs, Parquet and DuckDB storage, and a daily GitHub Actions job measured for freshness.</p></div>
+<div class=card><h3>Machine learning &amp; NLP</h3><p>Multilingual embeddings (bge-m3) on a laptop GPU, a classifier compared against keyword and LLM baselines, and hybrid BM25 + dense search.</p></div>
+<div class=card><h3>Statistics</h3><p>A pre-registered specification, a stratified precision-corrected estimator, bootstrap confidence intervals, and a held-out test set used once.</p></div>
+<div class=card><h3>LLM engineering</h3><p>Claude for structured classification, capability tagging and translation: cached, logged, audited by a human, and kept out of the ground truth.</p></div>
+<div class=card><h3>Entity resolution</h3><p>Probabilistic record linkage (Splink) of supplier names across European countries, legal forms and identifier formats.</p></div>
+<div class=card><h3>Honest reporting</h3><p>Every miss is written up with its cause. Targets are reported as met or missed, never moved after the fact.</p></div>
+</div>
+</section>
+
+<section id=misses>
+<h2>What didn't work</h2>
+<p class=sub>Reported as plainly as what did.</p>
+<div class="card miss"><div><div class=k>Supplier matching</div><div class=big>{{SUP_F1}}</div><p>F1, target 0.90</p></div>
+<div><h3>Branch offices and mismatched IDs</h3><p>Matching the same company across notices worked twice as well as exact names ({{SUP_BASE}}), but missed the target.
+Big firms win contracts from several offices, and company numbers come in incompatible national formats. Both causes are written up, with fixes for a next version.</p></div></div>
+</section>
+
+<footer>{{FOOTER}}<br>Public data from TED (the EU's procurement journal) and PLACSP (Spain's national platform). Only derived fields are published; every record links to its source. No personal data.</footer>
+</div>
+</html>

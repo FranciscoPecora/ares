@@ -7,6 +7,8 @@ Ministerio de Defensa in PLACSP's organisation tree; branch = the level just bel
 Descriptive only: never enters H, H_all or a TED metric.
 """
 
+import json
+
 import duckdb
 
 from src.config import DATA, ROOT, load
@@ -71,6 +73,18 @@ def main() -> None:
     for name, rel in t.items():
         rel.write_parquet(str(OUT / f"{name}.parquet"))
     n, d = con.sql("select count(*), sum(defence::int) from folders").fetchall()[0]
+    below, ted, off = con.sql(
+        """select avg(coalesce(not over_threshold, false)::int), avg((ted_uuid is not null)::int),
+                  sum((ted_uuid is null)::int) from folders where defence"""
+    ).fetchall()[0]
+    summary = {
+        "folders": n,
+        "defence": d,
+        "defence_below_threshold": below,
+        "defence_linked_to_ted": ted,
+        "defence_not_on_ted": off,
+    }
+    (OUT / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
     DOC.write_text(
         "# Spain: national procurement platform (PLACSP)\n\n"
         "Descriptive, own table (SPEC A16): never part of H, H_all or a TED metric. Unit is the "

@@ -1,4 +1,4 @@
-# Tenderscope: specification
+# Ares Project: specification
 
 Question: **what share of defence-relevant European procurement notices sit outside CPV
 division 35?**

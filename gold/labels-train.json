@@ -1,0 +1,2611 @@
+{
+ "version": 1,
+ "kind": "train",
+ "saved": "2026-11-27T21:41:17.083Z",
+ "answers": {
+  "392428-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T17:57:41.270Z"
+  },
+  "780654-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T17:57:53.328Z"
+  },
+  "222225-2025": {
+   "label": "dual_use",
+   "caps": [
+    "land_platforms"
+   ],
+   "note": "",
+   "at": "2026-11-27T17:58:21.894Z"
+  },
+  "356699-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T17:58:44.882Z"
+  },
+  "13174-2024": {
+   "label": "defence_core",
+   "caps": [
+    "mro_logistics"
+   ],
+   "note": "",
+   "at": "2026-11-27T18:07:28.155Z"
+  },
+  "209472-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:07:49.264Z"
+  },
+  "542604-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:31:14.320Z"
+  },
+  "291996-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:20:57.571Z"
+  },
+  "640008-2025": {
+   "label": "defence_core",
+   "caps": [
+    "soldier_cbrn"
+   ],
+   "note": "",
+   "at": "2026-11-27T18:29:32.538Z"
+  },
+  "197476-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:21:43.909Z"
+  },
+  "159359-2024": {
+   "label": "defence_core",
+   "caps": [
+    "infrastructure"
+   ],
+   "note": "",
+   "at": "2026-11-27T18:21:56.797Z"
+  },
+  "107077-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:22:19.472Z"
+  },
+  "452087-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:22:24.930Z"
+  },
+  "722591-2025": {
+   "label": "defence_core",
+   "caps": [
+    "rnd_studies"
+   ],
+   "note": "",
+   "at": "2026-11-27T18:28:51.510Z"
+  },
+  "223157-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:22:42.247Z"
+  },
+  "184458-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:22:52.658Z"
+  },
+  "117803-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:23:04.213Z"
+  },
+  "454691-2025": {
+   "label": "defence_core",
+   "caps": [
+    "infrastructure"
+   ],
+   "note": "idk, its mobile bridges for the military, so defense but not sure what letter.",
+   "at": "2026-11-27T18:23:09.982Z"
+  },
+  "501727-2024": {
+   "label": "dual_use",
+   "caps": [
+    "mro_logistics"
+   ],
+   "note": "",
+   "at": "2026-11-27T18:24:24.017Z"
+  },
+  "826498-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:24:56.306Z"
+  },
+  "427754-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:25:35.411Z"
+  },
+  "650390-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:26:11.802Z"
+  },
+  "3121-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:26:22.777Z"
+  },
+  "840918-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:26:57.753Z"
+  },
+  "535879-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:27:55.358Z"
+  },
+  "598362-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:32:29.348Z"
+  },
+  "375815-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:32:35.608Z"
+  },
+  "438108-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:33:01.928Z"
+  },
+  "207363-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:33:16.828Z"
+  },
+  "146288-2025": {
+   "label": "defence_core",
+   "caps": [
+    "infrastructure"
+   ],
+   "note": "",
+   "at": "2026-11-27T18:33:49.489Z"
+  },
+  "32647-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:34:13.702Z"
+  },
+  "440705-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:34:42.941Z"
+  },
+  "138010-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:34:51.498Z"
+  },
+  "304140-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:35:00.419Z"
+  },
+  "184105-2025": {
+   "label": "defence_core",
+   "caps": [
+    "soldier_cbrn"
+   ],
+   "note": "",
+   "at": "2026-11-27T18:35:05.444Z"
+  },
+  "360473-2025": {
+   "label": "defence_core",
+   "caps": [],
+   "note": "guarding",
+   "at": "2026-11-27T18:37:04.956Z"
+  },
+  "609431-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:39:09.907Z"
+  },
+  "666590-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:39:27.145Z"
+  },
+  "99829-2025": {
+   "label": "defence_core",
+   "caps": [
+    "mro_logistics"
+   ],
+   "note": "",
+   "at": "2026-11-27T18:39:55.268Z"
+  },
+  "423608-2024": {
+   "label": "defence_core",
+   "caps": [
+    "mro_logistics"
+   ],
+   "note": "",
+   "at": "2026-11-27T18:40:26.124Z"
+  },
+  "68499-2025": {
+   "label": "defence_core",
+   "caps": [
+    "rnd_studies"
+   ],
+   "note": "",
+   "at": "2026-11-27T18:40:47.449Z"
+  },
+  "688199-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:41:07.262Z"
+  },
+  "2625-2025": {
+   "label": "dual_use",
+   "caps": [
+    "c4isr_electronics"
+   ],
+   "note": "",
+   "at": "2026-11-27T18:41:20.737Z"
+  },
+  "175756-2025": {
+   "label": "defence_core",
+   "caps": [
+    "mro_logistics"
+   ],
+   "note": "",
+   "at": "2026-11-27T18:41:29.860Z"
+  },
+  "699638-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:41:52.441Z"
+  },
+  "726891-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:42:02.279Z"
+  },
+  "513395-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:42:08.854Z"
+  },
+  "225669-2024": {
+   "label": "dual_use",
+   "caps": [
+    "land_platforms"
+   ],
+   "note": "",
+   "at": "2026-11-27T18:42:33.803Z"
+  },
+  "248197-2024": {
+   "label": "defence_core",
+   "caps": [
+    "mro_logistics"
+   ],
+   "note": "",
+   "at": "2026-11-27T18:42:47.204Z"
+  },
+  "443785-2025": {
+   "label": "dual_use",
+   "caps": [
+    "c4isr_electronics"
+   ],
+   "note": "",
+   "at": "2026-11-27T18:42:59.327Z"
+  },
+  "157330-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:43:12.400Z"
+  },
+  "274885-2025": {
+   "label": "dual_use",
+   "caps": [
+    "c4isr_electronics"
+   ],
+   "note": "",
+   "at": "2026-11-27T18:43:45.621Z"
+  },
+  "703311-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:43:56.067Z"
+  },
+  "186644-2025": {
+   "label": "dual_use",
+   "caps": [
+    "land_platforms"
+   ],
+   "note": "",
+   "at": "2026-11-27T18:44:02.909Z"
+  },
+  "370691-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:44:26.727Z"
+  },
+  "334260-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:44:44.304Z"
+  },
+  "760757-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:45:11.279Z"
+  },
+  "596357-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:45:18.446Z"
+  },
+  "727893-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:45:25.693Z"
+  },
+  "592128-2024": {
+   "label": "dual_use",
+   "caps": [
+    "land_platforms"
+   ],
+   "note": "",
+   "at": "2026-11-27T18:45:35.942Z"
+  },
+  "101308-2025": {
+   "label": "defence_core",
+   "caps": [],
+   "note": "consultant",
+   "at": "2026-11-27T18:46:23.564Z"
+  },
+  "201639-2025": {
+   "label": "dual_use",
+   "caps": [
+    "c4isr_electronics"
+   ],
+   "note": "",
+   "at": "2026-11-27T18:47:14.563Z"
+  },
+  "236509-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:47:32.032Z"
+  },
+  "109330-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:47:47.746Z"
+  },
+  "275751-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:48:08.672Z"
+  },
+  "464484-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:48:17.741Z"
+  },
+  "798212-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:48:30.771Z"
+  },
+  "823005-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:48:54.409Z"
+  },
+  "452034-2025": {
+   "label": "defence_core",
+   "caps": [
+    "rnd_studies",
+    "mro_logistics"
+   ],
+   "note": "",
+   "at": "2026-11-27T18:49:30.660Z"
+  },
+  "198002-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:49:54.909Z"
+  },
+  "142131-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:50:03.028Z"
+  },
+  "439302-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:51:52.781Z"
+  },
+  "144933-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:52:00.085Z"
+  },
+  "653815-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:52:06.125Z"
+  },
+  "200182-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:52:15.993Z"
+  },
+  "139168-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:52:26.690Z"
+  },
+  "778395-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:52:31.275Z"
+  },
+  "556588-2025": {
+   "label": "defence_core",
+   "caps": [
+    "mro_logistics"
+   ],
+   "note": "",
+   "at": "2026-11-27T18:52:42.698Z"
+  },
+  "446394-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:53:08.187Z"
+  },
+  "839721-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:53:28.124Z"
+  },
+  "235325-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:53:58.098Z"
+  },
+  "715543-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:54:22.623Z"
+  },
+  "484946-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:54:44.972Z"
+  },
+  "642283-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:57:57.267Z"
+  },
+  "707256-2025": {
+   "label": "dual_use",
+   "caps": [
+    "c4isr_electronics",
+    "soldier_cbrn"
+   ],
+   "note": "",
+   "at": "2026-11-27T18:58:27.462Z"
+  },
+  "512369-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:58:44.583Z"
+  },
+  "327624-2025": {
+   "note": "food ration",
+   "label": "not_defence",
+   "caps": [],
+   "at": "2026-11-27T18:59:37.647Z"
+  },
+  "350751-2025": {
+   "label": "defence_core",
+   "caps": [
+    "mro_logistics"
+   ],
+   "note": "",
+   "at": "2026-11-27T18:59:47.798Z"
+  },
+  "399189-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T18:59:55.914Z"
+  },
+  "597325-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:00:32.555Z"
+  },
+  "224652-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:00:41.602Z"
+  },
+  "588808-2024": {
+   "label": "defence_core",
+   "caps": [
+    "missiles_munitions"
+   ],
+   "note": "",
+   "at": "2026-11-27T19:01:03.068Z"
+  },
+  "590040-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:01:14.884Z"
+  },
+  "276411-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:01:28.879Z"
+  },
+  "691642-2025": {
+   "label": "defence_core",
+   "caps": [
+    "mro_logistics"
+   ],
+   "note": "",
+   "at": "2026-11-27T19:01:37.781Z"
+  },
+  "32091-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:01:48.552Z"
+  },
+  "607035-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:02:11.418Z"
+  },
+  "744907-2024": {
+   "label": "dual_use",
+   "caps": [
+    "infrastructure"
+   ],
+   "note": "",
+   "at": "2026-11-27T19:02:42.462Z"
+  },
+  "563313-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:06:45.051Z"
+  },
+  "409679-2024": {
+   "label": "defence_core",
+   "caps": [
+    "soldier_cbrn"
+   ],
+   "note": "",
+   "at": "2026-11-27T19:08:34.966Z"
+  },
+  "586093-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:08:51.035Z"
+  },
+  "200689-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:08:56.605Z"
+  },
+  "293845-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:09:57.676Z"
+  },
+  "55064-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:10:05.845Z"
+  },
+  "22384-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:10:40.708Z"
+  },
+  "58993-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:11:04.114Z"
+  },
+  "739057-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:11:10.788Z"
+  },
+  "739294-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:13:09.178Z"
+  },
+  "615963-2024": {
+   "label": "defence_core",
+   "caps": [
+    "cyber_software"
+   ],
+   "note": "",
+   "at": "2026-11-27T19:13:14.321Z"
+  },
+  "146621-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:13:56.510Z"
+  },
+  "212338-2024": {
+   "label": "defence_core",
+   "caps": [],
+   "note": "medical",
+   "at": "2026-11-27T19:14:17.491Z"
+  },
+  "200749-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:15:32.809Z"
+  },
+  "530315-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:15:44.618Z"
+  },
+  "769303-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:16:07.569Z"
+  },
+  "777356-2024": {
+   "label": "dual_use",
+   "caps": [
+    "mro_logistics"
+   ],
+   "note": "",
+   "at": "2026-11-27T19:16:24.335Z"
+  },
+  "336151-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:16:37.704Z"
+  },
+  "638783-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:16:49.794Z"
+  },
+  "621987-2024": {
+   "label": "defence_core",
+   "caps": [
+    "c4isr_electronics",
+    "mro_logistics"
+   ],
+   "note": "",
+   "at": "2026-11-27T19:17:01.820Z"
+  },
+  "790230-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:17:25.796Z"
+  },
+  "15780-2024": {
+   "label": "defence_core",
+   "caps": [
+    "soldier_cbrn"
+   ],
+   "note": "",
+   "at": "2026-11-27T19:17:30.385Z"
+  },
+  "149684-2024": {
+   "label": "defence_core",
+   "caps": [
+    "mro_logistics"
+   ],
+   "note": "",
+   "at": "2026-11-27T19:17:55.265Z"
+  },
+  "331494-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:18:05.099Z"
+  },
+  "630769-2025": {
+   "label": "defence_core",
+   "caps": [],
+   "note": "food for military",
+   "at": "2026-11-27T19:18:18.249Z"
+  },
+  "443859-2025": {
+   "label": "defence_core",
+   "caps": [
+    "cyber_software"
+   ],
+   "note": "",
+   "at": "2026-11-27T19:19:03.523Z"
+  },
+  "108933-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:20:02.065Z"
+  },
+  "594835-2024": {
+   "label": "dual_use",
+   "caps": [
+    "c4isr_electronics"
+   ],
+   "note": "",
+   "at": "2026-11-27T19:20:11.816Z"
+  },
+  "22541-2025": {
+   "label": "defence_core",
+   "caps": [
+    "c4isr_electronics"
+   ],
+   "note": "",
+   "at": "2026-11-27T19:21:08.862Z"
+  },
+  "552294-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:21:21.898Z"
+  },
+  "425725-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:21:27.975Z"
+  },
+  "49927-2025": {
+   "label": "defence_core",
+   "caps": [
+    "land_platforms"
+   ],
+   "note": "",
+   "at": "2026-11-27T19:21:39.864Z"
+  },
+  "834453-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:21:57.842Z"
+  },
+  "653407-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:22:19.560Z"
+  },
+  "353215-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:22:23.933Z"
+  },
+  "324591-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:22:27.043Z"
+  },
+  "782345-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:22:31.066Z"
+  },
+  "667767-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:22:38.782Z"
+  },
+  "237915-2024": {
+   "label": "defence_core",
+   "caps": [],
+   "note": "charter of bus",
+   "at": "2026-11-27T19:22:57.535Z"
+  },
+  "456412-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:23:15.855Z"
+  },
+  "423112-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:23:45.270Z"
+  },
+  "666815-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:24:25.914Z"
+  },
+  "583570-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:24:42.750Z"
+  },
+  "528811-2025": {
+   "label": "defence_core",
+   "caps": [],
+   "note": "again, charter service of bus",
+   "at": "2026-11-27T19:24:52.501Z"
+  },
+  "347469-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:26:15.395Z"
+  },
+  "738466-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:26:20.731Z"
+  },
+  "727875-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:26:47.490Z"
+  },
+  "447677-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:26:51.065Z"
+  },
+  "424923-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:26:56.360Z"
+  },
+  "535625-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:27:00.911Z"
+  },
+  "690257-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:27:49.564Z"
+  },
+  "653240-2024": {
+   "label": "defence_core",
+   "caps": [
+    "c4isr_electronics"
+   ],
+   "note": "",
+   "at": "2026-11-27T19:28:01.760Z"
+  },
+  "750316-2025": {
+   "label": "defence_core",
+   "caps": [],
+   "note": "again same agency, charter bus",
+   "at": "2026-11-27T19:28:12.825Z"
+  },
+  "690444-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:28:37.859Z"
+  },
+  "138296-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:28:42.801Z"
+  },
+  "568674-2025": {
+   "label": "defence_core",
+   "caps": [
+    "mro_logistics",
+    "infrastructure"
+   ],
+   "note": "",
+   "at": "2026-11-27T19:28:51.706Z"
+  },
+  "275907-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:29:05.359Z"
+  },
+  "140029-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:29:08.628Z"
+  },
+  "215568-2025": {
+   "label": "defence_core",
+   "caps": [],
+   "note": "property protection services",
+   "at": "2026-11-27T19:29:24.331Z"
+  },
+  "68834-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:29:47.425Z"
+  },
+  "42969-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:29:50.502Z"
+  },
+  "509319-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:30:13.643Z"
+  },
+  "761248-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:30:25.506Z"
+  },
+  "557103-2024": {
+   "label": "defence_core",
+   "caps": [
+    "mro_logistics"
+   ],
+   "note": "",
+   "at": "2026-11-27T19:30:36.700Z"
+  },
+  "509054-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:34:01.084Z"
+  },
+  "386403-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:34:06.494Z"
+  },
+  "447956-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:34:10.234Z"
+  },
+  "41842-2025": {
+   "label": "dual_use",
+   "caps": [
+    "cyber_software"
+   ],
+   "note": "",
+   "at": "2026-11-27T19:35:42.268Z"
+  },
+  "275734-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:36:03.932Z"
+  },
+  "157892-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:36:07.283Z"
+  },
+  "246650-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:36:21.906Z"
+  },
+  "602347-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:36:27.219Z"
+  },
+  "398455-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:36:30.981Z"
+  },
+  "614236-2024": {
+   "label": "defence_core",
+   "caps": [
+    "soldier_cbrn"
+   ],
+   "note": "",
+   "at": "2026-11-27T19:37:10.703Z"
+  },
+  "742640-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:37:21.177Z"
+  },
+  "777982-2024": {
+   "label": "defence_core",
+   "caps": [
+    "mro_logistics"
+   ],
+   "note": "",
+   "at": "2026-11-27T19:37:28.359Z"
+  },
+  "42450-2025": {
+   "label": "dual_use",
+   "caps": [
+    "uncrewed_counter_uas"
+   ],
+   "note": "",
+   "at": "2026-11-27T19:37:48.952Z"
+  },
+  "281266-2025": {
+   "label": "dual_use",
+   "caps": [
+    "missiles_munitions"
+   ],
+   "note": "",
+   "at": "2026-11-27T19:38:46.697Z"
+  },
+  "723933-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:39:07.899Z"
+  },
+  "684892-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:39:13.839Z"
+  },
+  "471423-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:40:23.846Z"
+  },
+  "393248-2025": {
+   "label": "defence_core",
+   "caps": [
+    "rnd_studies"
+   ],
+   "note": "",
+   "at": "2026-11-27T19:40:29.061Z"
+  },
+  "419173-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:41:15.777Z"
+  },
+  "566239-2025": {
+   "label": "dual_use",
+   "caps": [
+    "missiles_munitions"
+   ],
+   "note": "",
+   "at": "2026-11-27T19:41:21.635Z"
+  },
+  "674923-2025": {
+   "label": "dual_use",
+   "caps": [
+    "mro_logistics"
+   ],
+   "note": "",
+   "at": "2026-11-27T19:42:47.511Z"
+  },
+  "770934-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:43:02.760Z"
+  },
+  "425044-2024": {
+   "label": "defence_core",
+   "caps": [],
+   "note": "transportation service",
+   "at": "2026-11-27T19:43:16.355Z"
+  },
+  "382898-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:45:42.757Z"
+  },
+  "431546-2024": {
+   "label": "defence_core",
+   "caps": [
+    "air_platforms"
+   ],
+   "note": "",
+   "at": "2026-11-27T19:46:05.059Z"
+  },
+  "215130-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:46:16.748Z"
+  },
+  "274655-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:46:21.070Z"
+  },
+  "202952-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:46:45.101Z"
+  },
+  "744390-2024": {
+   "label": "defence_core",
+   "caps": [],
+   "note": "same thing AGAIN, charter bus",
+   "at": "2026-11-27T19:46:49.822Z"
+  },
+  "358865-2025": {
+   "label": "dual_use",
+   "caps": [
+    "land_platforms"
+   ],
+   "note": "",
+   "at": "2026-11-27T19:47:17.342Z"
+  },
+  "574151-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:47:25.867Z"
+  },
+  "296020-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:47:31.938Z"
+  },
+  "142355-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:47:36.144Z"
+  },
+  "27317-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:47:38.833Z"
+  },
+  "503938-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:47:43.219Z"
+  },
+  "366112-2024": {
+   "label": "defence_core",
+   "caps": [
+    "naval"
+   ],
+   "note": "",
+   "at": "2026-11-27T19:47:59.777Z"
+  },
+  "467007-2025": {
+   "label": "dual_use",
+   "caps": [
+    "soldier_cbrn"
+   ],
+   "note": "",
+   "at": "2026-11-27T19:48:18.615Z"
+  },
+  "604046-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:48:27.357Z"
+  },
+  "816198-2025": {
+   "note": "again charter ",
+   "label": "defence_core",
+   "caps": [
+    "mro_logistics"
+   ],
+   "at": "2026-11-27T21:40:21.524Z"
+  },
+  "122533-2025": {
+   "label": "dual_use",
+   "caps": [
+    "land_platforms"
+   ],
+   "note": "",
+   "at": "2026-11-27T19:48:47.911Z"
+  },
+  "648088-2025": {
+   "label": "defence_core",
+   "caps": [
+    "missiles_munitions"
+   ],
+   "note": "",
+   "at": "2026-11-27T19:48:57.761Z"
+  },
+  "621686-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:49:09.431Z"
+  },
+  "263622-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:49:16.723Z"
+  },
+  "152849-2025": {
+   "label": "defence_core",
+   "caps": [
+    "uncrewed_counter_uas"
+   ],
+   "note": "",
+   "at": "2026-11-27T19:49:44.148Z"
+  },
+  "319335-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:49:54.071Z"
+  },
+  "773449-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:49:58.982Z"
+  },
+  "93798-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:50:03.661Z"
+  },
+  "289073-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:50:09.444Z"
+  },
+  "194166-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:50:27.965Z"
+  },
+  "514452-2024": {
+   "label": "defence_core",
+   "caps": [
+    "land_platforms"
+   ],
+   "note": "",
+   "at": "2026-11-27T19:50:49.639Z"
+  },
+  "815467-2025": {
+   "label": "defence_core",
+   "caps": [],
+   "note": "charter bus again",
+   "at": "2026-11-27T19:50:56.991Z"
+  },
+  "355878-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:51:20.138Z"
+  },
+  "634047-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:51:24.090Z"
+  },
+  "727755-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:51:26.796Z"
+  },
+  "428437-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:51:32.479Z"
+  },
+  "139030-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:51:42.081Z"
+  },
+  "540006-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:51:53.270Z"
+  },
+  "370229-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:51:57.554Z"
+  },
+  "474122-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:51:59.952Z"
+  },
+  "759941-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:52:04.012Z"
+  },
+  "624761-2025": {
+   "label": "cannot_tell",
+   "caps": [],
+   "note": "food for military but named",
+   "at": "2026-11-27T19:52:14.736Z"
+  },
+  "201242-2025": {
+   "label": "dual_use",
+   "caps": [
+    "soldier_cbrn"
+   ],
+   "note": "",
+   "at": "2026-11-27T19:52:42.105Z"
+  },
+  "244067-2024": {
+   "note": "training for the defense university",
+   "label": "defence_core",
+   "caps": [
+    "rnd_studies"
+   ],
+   "at": "2026-11-27T21:40:55.093Z"
+  },
+  "557957-2025": {
+   "label": "defence_core",
+   "caps": [
+    "land_platforms"
+   ],
+   "note": "",
+   "at": "2026-11-27T19:53:26.687Z"
+  },
+  "603523-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:53:39.206Z"
+  },
+  "433543-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:53:42.663Z"
+  },
+  "35767-2024": {
+   "label": "dual_use",
+   "caps": [
+    "c4isr_electronics"
+   ],
+   "note": "",
+   "at": "2026-11-27T19:57:06.178Z"
+  },
+  "76447-2025": {
+   "label": "defence_core",
+   "caps": [
+    "c4isr_electronics"
+   ],
+   "note": "",
+   "at": "2026-11-27T19:57:17.415Z"
+  },
+  "448829-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:57:33.155Z"
+  },
+  "143007-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:57:40.193Z"
+  },
+  "670884-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:57:50.212Z"
+  },
+  "730363-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:58:15.839Z"
+  },
+  "655996-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:58:19.745Z"
+  },
+  "436606-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:58:37.357Z"
+  },
+  "529968-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:58:41.512Z"
+  },
+  "240712-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:58:49.146Z"
+  },
+  "589997-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:58:55.095Z"
+  },
+  "319327-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:59:03.609Z"
+  },
+  "258045-2025": {
+   "label": "defence_core",
+   "caps": [
+    "soldier_cbrn"
+   ],
+   "note": "",
+   "at": "2026-11-27T19:59:16.641Z"
+  },
+  "161940-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T19:59:30.060Z"
+  },
+  "831059-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:00:30.494Z"
+  },
+  "763839-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:00:51.828Z"
+  },
+  "37712-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:00:56.418Z"
+  },
+  "41056-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:00:59.461Z"
+  },
+  "142038-2025": {
+   "label": "dual_use",
+   "caps": [
+    "soldier_cbrn"
+   ],
+   "note": "",
+   "at": "2026-11-27T20:01:23.831Z"
+  },
+  "310187-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:01:41.762Z"
+  },
+  "20522-2025": {
+   "label": "defence_core",
+   "caps": [
+    "infrastructure"
+   ],
+   "note": "",
+   "at": "2026-11-27T20:02:14.217Z"
+  },
+  "509702-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:02:44.583Z"
+  },
+  "633625-2025": {
+   "label": "dual_use",
+   "caps": [
+    "c4isr_electronics"
+   ],
+   "note": "",
+   "at": "2026-11-27T20:04:19.478Z"
+  },
+  "498490-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:04:26.287Z"
+  },
+  "747774-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:04:54.532Z"
+  },
+  "660779-2025": {
+   "label": "dual_use",
+   "caps": [
+    "soldier_cbrn"
+   ],
+   "note": "",
+   "at": "2026-11-27T20:05:02.451Z"
+  },
+  "312243-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:05:09.471Z"
+  },
+  "689363-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:05:11.621Z"
+  },
+  "46528-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:05:21.230Z"
+  },
+  "384828-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:05:24.763Z"
+  },
+  "422298-2024": {
+   "label": "defence_core",
+   "caps": [
+    "mro_logistics"
+   ],
+   "note": "",
+   "at": "2026-11-27T20:05:29.520Z"
+  },
+  "256956-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:06:05.184Z"
+  },
+  "448955-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:06:40.956Z"
+  },
+  "248027-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:06:42.991Z"
+  },
+  "747371-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:06:45.847Z"
+  },
+  "633116-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:07:02.824Z"
+  },
+  "583328-2024": {
+   "label": "dual_use",
+   "caps": [
+    "c4isr_electronics"
+   ],
+   "note": "",
+   "at": "2026-11-27T20:07:45.678Z"
+  },
+  "479858-2024": {
+   "label": "dual_use",
+   "caps": [
+    "infrastructure"
+   ],
+   "note": "",
+   "at": "2026-11-27T20:07:56.733Z"
+  },
+  "657541-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:08:11.202Z"
+  },
+  "285867-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:08:17.185Z"
+  },
+  "596900-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:08:21.784Z"
+  },
+  "71021-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:08:24.576Z"
+  },
+  "466098-2025": {
+   "label": "dual_use",
+   "caps": [
+    "soldier_cbrn"
+   ],
+   "note": "",
+   "at": "2026-11-27T20:08:29.608Z"
+  },
+  "609749-2024": {
+   "label": "dual_use",
+   "caps": [
+    "c4isr_electronics"
+   ],
+   "note": "",
+   "at": "2026-11-27T20:08:40.326Z"
+  },
+  "508903-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:08:46.519Z"
+  },
+  "42564-2025": {
+   "label": "dual_use",
+   "caps": [
+    "soldier_cbrn"
+   ],
+   "note": "",
+   "at": "2026-11-27T20:08:51.224Z"
+  },
+  "672059-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:09:10.822Z"
+  },
+  "410820-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:09:13.873Z"
+  },
+  "340792-2024": {
+   "label": "dual_use",
+   "caps": [
+    "c4isr_electronics"
+   ],
+   "note": "",
+   "at": "2026-11-27T20:09:22.892Z"
+  },
+  "706302-2024": {
+   "label": "defence_core",
+   "caps": [
+    "mro_logistics"
+   ],
+   "note": "",
+   "at": "2026-11-27T20:09:59.979Z"
+  },
+  "271459-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:10:11.346Z"
+  },
+  "687103-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:10:20.527Z"
+  },
+  "812432-2025": {
+   "label": "dual_use",
+   "caps": [],
+   "note": "charter bus",
+   "at": "2026-11-27T20:10:26.948Z"
+  },
+  "691821-2024": {
+   "label": "dual_use",
+   "caps": [
+    "mro_logistics"
+   ],
+   "note": "",
+   "at": "2026-11-27T20:10:48.342Z"
+  },
+  "679077-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:10:57.092Z"
+  },
+  "74229-2025": {
+   "label": "dual_use",
+   "caps": [
+    "soldier_cbrn"
+   ],
+   "note": "",
+   "at": "2026-11-27T20:11:02.733Z"
+  },
+  "812418-2025": {
+   "label": "defence_core",
+   "caps": [
+    "c4isr_electronics"
+   ],
+   "note": "",
+   "at": "2026-11-27T20:11:22.366Z"
+  },
+  "24926-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:11:31.778Z"
+  },
+  "289917-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:11:34.294Z"
+  },
+  "587639-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:11:41.273Z"
+  },
+  "655795-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:11:46.045Z"
+  },
+  "521836-2024": {
+   "label": "dual_use",
+   "caps": [
+    "cyber_software"
+   ],
+   "note": "",
+   "at": "2026-11-27T20:16:43.518Z"
+  },
+  "647961-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:16:51.997Z"
+  },
+  "615238-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:16:58.834Z"
+  },
+  "487555-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:17:04.975Z"
+  },
+  "719373-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:17:08.543Z"
+  },
+  "751921-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:17:11.509Z"
+  },
+  "342943-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:17:19.201Z"
+  },
+  "32050-2024": {
+   "label": "dual_use",
+   "caps": [],
+   "note": "transport service",
+   "at": "2026-11-27T20:17:40.631Z"
+  },
+  "497937-2025": {
+   "label": "defence_core",
+   "caps": [
+    "air_platforms"
+   ],
+   "note": "",
+   "at": "2026-11-27T20:17:58.582Z"
+  },
+  "290592-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:18:09.239Z"
+  },
+  "789866-2025": {
+   "label": "defence_core",
+   "caps": [
+    "c4isr_electronics"
+   ],
+   "note": "",
+   "at": "2026-11-27T20:18:21.442Z"
+  },
+  "682297-2025": {
+   "label": "dual_use",
+   "caps": [
+    "cyber_software"
+   ],
+   "note": "",
+   "at": "2026-11-27T20:19:13.002Z"
+  },
+  "351496-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:19:22.226Z"
+  },
+  "13352-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:19:27.685Z"
+  },
+  "5759-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:19:33.938Z"
+  },
+  "107622-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:19:37.168Z"
+  },
+  "749275-2025": {
+   "label": "defence_core",
+   "caps": [
+    "land_platforms"
+   ],
+   "note": "",
+   "at": "2026-11-27T20:19:43.212Z"
+  },
+  "674061-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:20:31.302Z"
+  },
+  "473900-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:20:35.881Z"
+  },
+  "119159-2024": {
+   "label": "dual_use",
+   "caps": [
+    "soldier_cbrn"
+   ],
+   "note": "",
+   "at": "2026-11-27T20:21:42.880Z"
+  },
+  "119396-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:22:08.105Z"
+  },
+  "801811-2025": {
+   "label": "defence_core",
+   "caps": [
+    "soldier_cbrn"
+   ],
+   "note": "",
+   "at": "2026-11-27T20:22:15.603Z"
+  },
+  "102818-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:22:49.449Z"
+  },
+  "65486-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:22:58.353Z"
+  },
+  "497026-2025": {
+   "label": "defence_core",
+   "caps": [
+    "infrastructure"
+   ],
+   "note": "",
+   "at": "2026-11-27T20:23:07.397Z"
+  },
+  "96195-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:23:15.343Z"
+  },
+  "771625-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:23:20.672Z"
+  },
+  "613710-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:23:23.482Z"
+  },
+  "587718-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:23:30.934Z"
+  },
+  "677233-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:23:43.564Z"
+  },
+  "807540-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:24:59.307Z"
+  },
+  "4456-2025": {
+   "label": "defence_core",
+   "caps": [
+    "soldier_cbrn"
+   ],
+   "note": "",
+   "at": "2026-11-27T20:25:04.217Z"
+  },
+  "469959-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:25:12.803Z"
+  },
+  "432358-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:25:33.882Z"
+  },
+  "693749-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:26:21.320Z"
+  },
+  "105253-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:26:29.359Z"
+  },
+  "153651-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:26:35.931Z"
+  },
+  "694620-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:26:43.670Z"
+  },
+  "374342-2025": {
+   "label": "defence_core",
+   "caps": [
+    "soldier_cbrn"
+   ],
+   "note": "",
+   "at": "2026-11-27T20:26:57.821Z"
+  },
+  "380665-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:27:15.369Z"
+  },
+  "150263-2025": {
+   "label": "defence_core",
+   "caps": [
+    "mro_logistics"
+   ],
+   "note": "",
+   "at": "2026-11-27T20:29:13.308Z"
+  },
+  "336426-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:29:25.335Z"
+  },
+  "469354-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:29:47.306Z"
+  },
+  "174599-2025": {
+   "label": "defence_core",
+   "caps": [
+    "mro_logistics"
+   ],
+   "note": "",
+   "at": "2026-11-27T20:31:07.087Z"
+  },
+  "622186-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:31:17.277Z"
+  },
+  "556419-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:31:23.310Z"
+  },
+  "303416-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:31:30.476Z"
+  },
+  "324747-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:31:40.656Z"
+  },
+  "786136-2024": {
+   "label": "defence_core",
+   "caps": [
+    "infrastructure"
+   ],
+   "note": "",
+   "at": "2026-11-27T20:31:46.744Z"
+  },
+  "113166-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:32:10.349Z"
+  },
+  "499633-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:32:17.902Z"
+  },
+  "85559-2025": {
+   "label": "defence_core",
+   "caps": [],
+   "note": "leasing",
+   "at": "2026-11-27T20:34:02.137Z"
+  },
+  "454846-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:34:22.433Z"
+  },
+  "617108-2025": {
+   "label": "defence_core",
+   "caps": [
+    "land_platforms"
+   ],
+   "note": "",
+   "at": "2026-11-27T20:34:54.281Z"
+  },
+  "171269-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:35:08.915Z"
+  },
+  "530525-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:36:21.356Z"
+  },
+  "43089-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:36:24.169Z"
+  },
+  "633323-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:36:47.747Z"
+  },
+  "718684-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:37:08.551Z"
+  },
+  "182931-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:37:51.750Z"
+  },
+  "301547-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:50:19.823Z"
+  },
+  "202149-2024": {
+   "label": "defence_core",
+   "caps": [
+    "soldier_cbrn"
+   ],
+   "note": "",
+   "at": "2026-11-27T20:50:47.615Z"
+  },
+  "333096-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:57:47.638Z"
+  },
+  "8227-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:57:50.744Z"
+  },
+  "148515-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:57:53.766Z"
+  },
+  "480684-2024": {
+   "label": "defence_core",
+   "caps": [
+    "mro_logistics"
+   ],
+   "note": "",
+   "at": "2026-11-27T20:58:00.251Z"
+  },
+  "552702-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:58:08.035Z"
+  },
+  "572130-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:58:11.636Z"
+  },
+  "777145-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T20:58:13.981Z"
+  },
+  "575590-2025": {
+   "label": "defence_core",
+   "caps": [
+    "infrastructure"
+   ],
+   "note": "",
+   "at": "2026-11-27T20:58:24.345Z"
+  },
+  "678451-2024": {
+   "label": "defence_core",
+   "caps": [
+    "air_platforms"
+   ],
+   "note": "",
+   "at": "2026-11-27T20:58:34.876Z"
+  },
+  "76535-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T21:08:05.589Z"
+  },
+  "768679-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T21:08:27.826Z"
+  },
+  "450429-2025": {
+   "note": "waste from military ",
+   "label": "cannot_tell",
+   "caps": [],
+   "at": "2026-11-27T21:08:50.908Z"
+  },
+  "378316-2025": {
+   "label": "defence_core",
+   "caps": [],
+   "note": "charter bus",
+   "at": "2026-11-27T21:08:55.627Z"
+  },
+  "272883-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T21:09:19.348Z"
+  },
+  "569873-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T21:09:22.393Z"
+  },
+  "81731-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T21:09:27.083Z"
+  },
+  "550632-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T21:15:19.435Z"
+  },
+  "759800-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T21:15:22.224Z"
+  },
+  "190923-2024": {
+   "label": "defence_core",
+   "caps": [
+    "mro_logistics"
+   ],
+   "note": "",
+   "at": "2026-11-27T21:15:29.255Z"
+  },
+  "361383-2025": {
+   "label": "defence_core",
+   "caps": [
+    "mro_logistics"
+   ],
+   "note": "",
+   "at": "2026-11-27T21:16:41.985Z"
+  },
+  "20683-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T21:17:00.219Z"
+  },
+  "557703-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T21:25:47.466Z"
+  },
+  "605995-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T21:25:52.978Z"
+  },
+  "715644-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T21:26:35.854Z"
+  },
+  "10293-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T21:26:41.039Z"
+  },
+  "204405-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T21:26:43.347Z"
+  },
+  "387397-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T21:26:52.966Z"
+  },
+  "740632-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T21:27:00.722Z"
+  },
+  "263723-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T21:27:07.562Z"
+  },
+  "240886-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T21:27:17.604Z"
+  },
+  "239909-2025": {
+   "label": "defence_core",
+   "caps": [
+    "cyber_software"
+   ],
+   "note": "",
+   "at": "2026-11-27T21:27:25.044Z"
+  },
+  "368295-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T21:34:28.272Z"
+  },
+  "30648-2024": {
+   "label": "defence_core",
+   "caps": [
+    "mro_logistics"
+   ],
+   "note": "",
+   "at": "2026-11-27T21:34:33.424Z"
+  },
+  "240733-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T21:34:42.947Z"
+  },
+  "627836-2024": {
+   "label": "defence_core",
+   "caps": [
+    "mro_logistics"
+   ],
+   "note": "",
+   "at": "2026-11-27T21:34:49.294Z"
+  },
+  "457298-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T21:35:01.926Z"
+  },
+  "806310-2025": {
+   "label": "dual_use",
+   "caps": [
+    "soldier_cbrn"
+   ],
+   "note": "",
+   "at": "2026-11-27T21:35:12.288Z"
+  },
+  "310113-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T21:35:22.171Z"
+  },
+  "263697-2025": {
+   "label": "defence_core",
+   "caps": [
+    "missiles_munitions"
+   ],
+   "note": "ammunition and long guns as well, didnt know which else to choose",
+   "at": "2026-11-27T21:37:18.749Z"
+  },
+  "90052-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T21:38:00.506Z"
+  },
+  "576671-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T21:38:04.795Z"
+  },
+  "614548-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T21:38:11.034Z"
+  },
+  "327549-2024": {
+   "note": "not defence, but the location + service makes it hard to not make a correlation to defence",
+   "label": "not_defence",
+   "caps": [],
+   "at": "2026-11-27T21:41:10.924Z"
+  },
+  "589988-2025": {
+   "label": "defence_core",
+   "caps": [
+    "missiles_munitions"
+   ],
+   "note": "",
+   "at": "2026-11-27T21:39:27.700Z"
+  },
+  "565109-2024": {
+   "label": "defence_core",
+   "caps": [
+    "rnd_studies"
+   ],
+   "note": "",
+   "at": "2026-11-27T21:39:42.800Z"
+  },
+  "464215-2024": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T21:39:50.497Z"
+  },
+  "300970-2025": {
+   "label": "not_defence",
+   "caps": [],
+   "note": "",
+   "at": "2026-11-27T21:40:05.978Z"
+  }
+ }
+}

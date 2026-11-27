@@ -1,6 +1,7 @@
 """bge-m3 embeddings (CLS, normalised, float16), one .npz per corpus file. Resumable."""
 
 import argparse
+import hashlib
 import time
 
 import numpy as np
@@ -49,18 +50,49 @@ def main() -> None:
         print(f"{m.device} {v.shape} {dt:.1f}s {len(df) / dt:.1f}/s")
         return
     m = None
-    for f in sorted((DATA / "ted/full/day").glob("*.parquet")):
-        out = DATA / "embed" / (f.stem + ".npz")
-        if out.exists():
+    files = sorted((DATA / "ted/full/day").glob("*.parquet"))
+    todo = [f for f in files if not (DATA / "embed" / (f.stem + ".npz")).exists()]
+    # Identical text gets the vector already computed for it: a procedure's notices often
+    # repeat title, lots and description word for word. Only repeated hashes are kept.
+    need: set[bytes] = set()
+    for f in todo:
+        need.update(digest(t) for t in texts(read(f), cfg))
+    memo: dict[bytes, np.ndarray] = {}
+    for f in files:
+        if f in todo:
             continue
-        df = pl.read_parquet(f).filter(pl.col("schema_era") == "eforms")
-        m = m or (model(cfg) if len(df) else None)
-        v = encode(m, texts(df, cfg), cfg) if len(df) else np.zeros((0, 1024), np.float16)
+        z = np.load(DATA / "embed" / (f.stem + ".npz"))
+        df = read(f)
+        for t, row in zip(texts(df, cfg), z["v"], strict=True):
+            h = digest(t)
+            if h in need and h not in memo:
+                memo[h] = row
+    print(f"{len(todo)} days to embed; {len(memo):,} texts already embedded", flush=True)
+    for f in todo:
+        out = DATA / "embed" / (f.stem + ".npz")
+        df = read(f)
+        tx = texts(df, cfg)
+        hs = [digest(t) for t in tx]
+        new = list(dict.fromkeys(h for h in hs if h not in memo))
+        if new:
+            m = m or model(cfg)
+            first = {h: i for i, h in reversed(list(enumerate(hs)))}
+            for h, row in zip(new, encode(m, [tx[first[h]] for h in new], cfg), strict=True):
+                memo[h] = row
+        v = np.stack([memo[h] for h in hs]) if hs else np.zeros((0, 1024), np.float16)
         out.parent.mkdir(exist_ok=True)
         tmp = out.with_suffix(".tmp.npz")
         np.savez(tmp, ids=df["publication_number"].to_numpy().astype(str), v=v)
         tmp.replace(out)
-        print(f.stem, len(df), flush=True)
+        print(f.stem, len(df), f"new {len(new)}", flush=True)
+
+
+def read(f) -> pl.DataFrame:
+    return pl.read_parquet(f).filter(pl.col("schema_era") == "eforms")
+
+
+def digest(t: str) -> bytes:
+    return hashlib.blake2b(t.encode(), digest_size=12).digest()
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-.PHONY: classify-dev classify-test share spain analytics suppliers-cities suppliers-pairs suppliers-link suppliers-score search-pool search-score tags freshness site buyers buyers-accept embed practice gold all lint test schema data data-daily data-full report checks
+.PHONY: results results-doc classify-dev classify-test share spain analytics suppliers-cities suppliers-pairs suppliers-link suppliers-score search-pool search-score tags freshness site buyers buyers-accept embed practice gold all lint test schema data data-daily data-full report checks
 UV ?= uv
 
 # End to end: pool, report. `data` takes a while on first run and resumes.
@@ -79,3 +79,20 @@ classify-test:
 	$(UV) run python -m src.classify test
 share:
 	$(UV) run python -m src.classify share
+
+# After the 600 labels and the retrieval judgements: everything that turns labels into results.
+# Labels go to gold/labels-train.json, gold/labels-test.json, gold/retrieval_labels.json.
+results:
+	$(UV) run python -m src.gold ids
+	$(UV) run python -m src.llm relevance --ids data/ids/test.txt
+	$(UV) run python -m src.llm tags --ids data/ids/test.txt
+	$(UV) run python -m src.classify test
+	$(UV) run python -m src.classify share
+	$(UV) run python -m src.classify caps
+	$(UV) run python -m src.search score
+	$(UV) run python -m src.spain
+	$(UV) run python -m src.analytics
+	$(UV) run python -m src.site
+	$(UV) run python -m src.results
+results-doc:
+	$(UV) run python -m src.results

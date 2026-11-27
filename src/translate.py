@@ -120,10 +120,14 @@ def run(ids: list[str]) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("what", choices=["practice", "sample"])
+    ap.add_argument("what", choices=["practice", "sample", "pool"])
     a = ap.parse_args()
     if a.what == "practice":
         ids = json.loads(PRACTICE.read_text())
+    elif a.what == "pool":
+        from src.search import POOL
+
+        ids = pl.read_csv(POOL, infer_schema_length=0)["publication_number"].unique().to_list()
     else:
         ids = pl.read_csv(SAMPLE)["publication_number"].to_list()
     run(ids)

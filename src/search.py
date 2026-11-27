@@ -217,6 +217,12 @@ def score() -> None:
     )
     print(summary)
     print(h2)
+    out = {
+        "per_system_lang": summary.to_dicts(),
+        "h2": h2.to_dicts(),
+        "es_pt_excluded": 25 - df.filter(pl.col("h2_eligible"))["query_id"].n_unique(),
+    }
+    (ROOT / "eval/retrieval.json").write_text(json.dumps(out, indent=1) + "\n")
     print(
         f"ES/PT queries excluded from H2 (no German or Polish grade-2 notice): "
         f"{25 - df.filter(pl.col('h2_eligible'))['query_id'].n_unique()}"

@@ -185,7 +185,18 @@ def pages(cfg: dict) -> None:
         page(d.sample(fraction=1, shuffle=True, seed=seed), DATA / f"label/{s}.html", s)
 
 
+def ids(cfg: dict) -> None:
+    """One id file per split, for the LLM systems (python -m src.llm ... --ids FILE)."""
+    d = DATA / "ids"
+    d.mkdir(exist_ok=True)
+    picked = pl.read_csv(SAMPLE)
+    for s in ("train", "test"):
+        p = picked.filter(pl.col("split") == s)["publication_number"].to_list()
+        (d / f"{s}.txt").write_text("\n".join(p) + "\n")
+    _ = cfg
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("what", choices=["practice", "sample", "pages"])
+    ap.add_argument("what", choices=["practice", "sample", "pages", "ids"])
     globals()[ap.parse_args().what](load())

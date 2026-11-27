@@ -247,12 +247,50 @@ def share_cmd(system: str = "logreg_bge_m3") -> None:
     print(json.dumps(res, indent=1))
 
 
+def caps_cmd() -> None:
+    """Capability micro-F1 (SPEC 5) on test notices labelled core or dual, 12 classes."""
+    full = corpus("full")
+    te = scored(labels("test")).filter(pl.col("label").is_in(list(POSITIVE)))
+    ids = te["publication_number"].to_list()
+    gold = [set(c) for c in te["caps"].to_list()]
+    x = features(ids, full)
+    preds = {"B_keywords": [set(baselines.capabilities(t)) for t in x["text"].to_list()]}
+    d = DATA / "llm/tags" / load()["llm"]["bulk_model"]
+    got = [d / f"{p}.json" for p in ids]
+    if all(f.exists() for f in got):
+        preds["llm_tags"] = [
+            set((json.loads(f.read_text())["result"] or {}).get("capabilities", [])) for f in got
+        ]
+
+    def micro(pr: list[set], gd: list[set]) -> float:
+        tp = sum(len(a & b) for a, b in zip(pr, gd, strict=True))
+        fp = sum(len(a - b) for a, b in zip(pr, gd, strict=True))
+        fn = sum(len(b - a) for a, b in zip(pr, gd, strict=True))
+        return 2 * tp / (2 * tp + fp + fn) if tp else 0.0
+
+    rng = np.random.default_rng(0)
+    res = {"n": len(ids)}
+    for name, pr in preds.items():
+        boots = []
+        for _ in range(2000):
+            ix = rng.integers(0, len(ids), len(ids))
+            boots.append(micro([pr[i] for i in ix], [gold[i] for i in ix]))
+        res[name] = {
+            "micro_f1": micro(pr, gold),
+            "ci95": [float(np.quantile(boots, 0.025)), float(np.quantile(boots, 0.975))],
+        }
+    (ROOT / "eval/capabilities.json").write_text(json.dumps(res, indent=1) + "\n")
+    print(json.dumps(res, indent=1))
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("step", choices=["dev", "test", "share"])
+    ap.add_argument("step", choices=["dev", "test", "share", "caps"])
     ap.add_argument("--system", default="logreg_bge_m3")
     a = ap.parse_args()
     if a.step == "share":
         share_cmd(a.system)
+    elif a.step == "caps":
+        caps_cmd()
     else:
         {"dev": dev, "test": test}[a.step]()

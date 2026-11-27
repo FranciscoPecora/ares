@@ -118,7 +118,7 @@
 
   function TenderMap(canvas, opts) {
     const ctx = canvas.getContext("2d");
-    const o = Object.assign({ lens: false, lensR: 120, brass: "#c9a24a", ember: "#e2552e",
+    const o = Object.assign({ lens: false, lensR: 120, brass: "#c9a24a", ember: "#3ff2a2",
       line: "rgba(235,228,211,.13)", pad: 0.04, box: null, seed: 11 }, opts || {});
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (still) o.lens = false; // no searchlight without motion: show every square
@@ -173,7 +173,9 @@
         ctx.stroke();
         ctx.restore();
       }
-      const R2 = o.lensR * o.lensR, sz = Math.max(1.3, Math.min(2.6, box.w / 520));
+      const R2 = o.lensR * o.lensR;
+      // Few squares (a narrow search) are drawn larger so they stay visible.
+      const sz = Math.max(1.3, Math.min(2.6, box.w / 520)) * (list.length < 300 ? 2.4 : list.length < 1500 ? 1.5 : 1);
       for (const d of list) {
         const x = box.x + d.u * box.w + (still ? 0 : Math.sin(t * 1.4 + d.ph) * 0.5);
         const y = box.y + d.v * box.h + (still ? 0 : Math.cos(t * 1.2 + d.ph) * 0.5);

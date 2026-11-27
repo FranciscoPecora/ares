@@ -78,13 +78,12 @@ def render(f: dict, cfg: dict) -> str:
         )
     else:
         headline = (
-            "How much of Europe's defence buying is <em>invisible</em> to the code "
-            "analysts use to find it?"
+            "How many of Europe's defence tenders sit <em>outside CPV 35</em>?"
         )
         h1 = (
             '<div class="fig pending">pending<br>due 30 Nov</div><div class="what"><b>Share of '
-            "defence-relevant notices outside CPV 35</b>600 notices are being labelled by hand; "
-            "the share comes with a 95% interval, corrected for classifier precision.</div>"
+            "defence-relevant notices with no CPV 35 code</b>600 notices labelled by hand; the "
+            "estimate is corrected for classifier precision in each stratum.</div>"
         )
     r = f["ret"]
     hy = r and next((x for x in r["h2"] if x["system"] == "hybrid"), None)
@@ -96,9 +95,9 @@ def render(f: dict, cfg: dict) -> str:
         )
     else:
         h2 = (
-            '<div class="fig pending">pending<br>due 30 Nov</div><div class="what"><b>Does a '
-            "Spanish query find the German or Polish tender for the same thing?</b>40 frozen "
-            "queries; 1,572 query-notice pairs are being judged by hand.</div>"
+            '<div class="fig pending">pending<br>due 30 Nov</div><div class="what"><b>Spanish or '
+            "Portuguese query, German or Polish match in the top 10</b>40 queries; 1,572 results "
+            "judged by hand.</div>"
         )
     sp = f["spain"] or {}
     sup = f["sup"] or {}

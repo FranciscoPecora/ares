@@ -357,6 +357,11 @@ def score() -> None:
         point["f1_ci95"] = [float(np.quantile(boots, 0.025)), float(np.quantile(boots, 0.975))]
         res[name] = point
     res["n"] = len(gold)
+    audit = ROOT / "eval/supplier_audit.json"
+    if audit.exists():
+        res["labels"] = "claude-opus-5-5, human-audited (A21)"
+        res["audit"] = json.loads(audit.read_text())
+    (ROOT / "eval/supplier_scores.json").write_text(json.dumps(res, indent=1) + "\n")
     print(json.dumps(res, indent=1))
 
 

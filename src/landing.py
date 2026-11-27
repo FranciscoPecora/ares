@@ -57,9 +57,9 @@ def render(f: dict, cfg: dict) -> str:
             f"{pct(hi)}, corrected for classifier precision.</p>"
         )
     else:
-        headline = "How much of Europe's defence buying is <em>invisible</em> to the defence code?"
+        headline = "How much of Europe's defence buying is <em>invisible</em> to its own code?"
         h1 = (
-            '<div class="big pending">Result due 30 November</div><h3>Share outside the defence '
+            '<div class="big pending">Result due<br>30 November</div><h3>Share outside the defence '
             "code</h3><p>600 notices are being labelled by hand. The share comes with a 95% "
             "interval, corrected for classifier precision. Target: at least 20%.</p>"
         )
@@ -73,7 +73,7 @@ def render(f: dict, cfg: dict) -> str:
         )
     else:
         h2 = (
-            '<div class="big pending">Result due 30 November</div><h3>One search, 24 languages'
+            '<div class="big pending">Result due<br>30 November</div><h3>One search, 24 languages'
             "</h3><p>Does a Spanish query find the German or Polish tender for the same thing? "
             "40 queries are being judged by hand. Target: 75% found in the top 10.</p>"
         )
@@ -88,28 +88,32 @@ def render(f: dict, cfg: dict) -> str:
             e(author) if author else "",
             f'<a href="{e(repo)}">Source code</a>' if repo else "",
             f'<a href="{e(repo)}/blob/main/SPEC.md">Specification</a>' if repo else "",
-            '<a href="explore.html">Explore the notices</a>',
         ]
         if x
     )
-    labelled = f"{f['labelled']:,}" if f["labelled"] else "600"
+    if h:
+        fig3 = (pct(h["H"]["share"]), "outside CPV 35")
+    else:
+        fig3 = (f"{sp.get('defence_not_on_ted', 0):,}", "Spanish defence tenders off TED")
     vals = {
         "HEADLINE": headline,
         "H1_CARD": h1,
         "H2_CARD": h2,
         "N_NOTICES": f"{f['n']:,}",
         "N_LANG": str(f["langs"]),
-        "N_LABELLED": labelled,
-        "N_LABELLED_TEXT": "notices hand-labelled as ground truth"
-        if f["labelled"]
-        else "notices being hand-labelled as ground truth",
-        "N_SPAIN": f"{sp.get('defence_not_on_ted', 0):,}",
+        "FIG3_NUM": fig3[0],
+        "FIG3_TXT": fig3[1],
+        "PER_DOT": "",
+        "MAP_SCOPE": e(f.get("map_scope", "seed notices")),
         "SPAIN_BELOW": pct(sp.get("defence_below_threshold", 0)),
+        "N_SPAIN_DEF": f"{sp.get('defence', 0):,}",
         "SPAIN_TED": pct(sp.get("defence_linked_to_ted", 0)),
         "SUP_F1": f"{sup['splink']['f1']:.2f}" if sup else "pending",
-        "SUP_BASE": f"F1 {sup['exact_lower']['f1']:.2f}" if sup else "",
-        "REPO_BUTTON": f'<a class=btn href="{e(repo)}">Source code</a>' if repo else "",
-        "FOOTER": foot,
+        "SUP_BASE": f"{sup['exact_lower']['f1']:.2f}" if sup else "",
+        "REPO_BUTTON": f'<a class="btn ghost" href="{e(repo)}"><span>Source</span></a>'
+        if repo
+        else "",
+        "FOOTER": foot or "Ares",
     }
     for k, v in vals.items():
         t = t.replace("{{" + k + "}}", v)

@@ -24,7 +24,7 @@ def records() -> tuple[list[dict], str]:
         label = "classifier-positive notices"
     else:
         scope = "list_has_any(routes, ['cpv35','cpv506','cpv734','cpv7522','directive'])"
-        label = "seed notices (no classifier yet: this is the code-and-directive view)"
+        label = "seed notices: a defence code, the defence directive or a defence buyer"
     tags = DATA / "tags.parquet"
     join = (
         f"left join (select publication_number, list(capability) caps, any_value(summary) summary "

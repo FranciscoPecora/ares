@@ -7,16 +7,16 @@
 <meta name="color-scheme" content="dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>
   :root {
     --bg: #0b0b09; --panel: #10100e; --panel2: #161612;
-    --bone: #ebe4d3; --muted: rgba(235, 228, 211, .66); --faint: rgba(235, 228, 211, .38);
-    --line2: rgba(235, 228, 211, .1); --brass: #c9a24a; --ember: #e2552e;
-    --mono: "JetBrains Mono", ui-monospace, Menlo, monospace; --serif: Cinzel, "Times New Roman", serif;
+    --bone: #ebe4d3; --muted: rgba(235, 228, 211, .84); --faint: rgba(235, 228, 211, .56);
+    --line2: rgba(235, 228, 211, .1); --brass: #c9a24a; --ember: #3ff2a2;
+    --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace; --sans: "IBM Plex Sans", system-ui, sans-serif; --serif: Cinzel, "Times New Roman", serif;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { height: 100%; background: var(--bg); color: var(--bone); font-family: var(--mono); -webkit-font-smoothing: antialiased; }
+  html, body { height: 100%; background: var(--bg); color: var(--bone); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
   body { display: grid; grid-template-columns: 1fr 440px; overflow: hidden; }
   a { color: inherit; }
   .mapwrap { position: relative; min-height: 0; background: radial-gradient(ellipse at 55% 50%, #16150f 0%, var(--bg) 70%); }
@@ -32,33 +32,34 @@
   .back { font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
   .back:hover { color: var(--ember); }
   h1 { font-family: var(--serif); font-weight: 700; font-size: 30px; letter-spacing: .06em; margin: 16px 0 8px; }
-  .desc { color: var(--muted); font-size: 12px; line-height: 1.75; }
+  .desc { color: var(--muted); font-size: 14px; line-height: 1.75; }
   .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line2); border: 1px solid var(--line2); margin: 22px 0; }
   .tile { background: var(--panel); padding: 14px 14px 12px; }
   .tile b { display: block; font-family: var(--serif); font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
   .tile span { font-size: 9px; letter-spacing: .16em; text-transform: uppercase; color: var(--faint); }
   .tile b.e { color: var(--ember); }
   .k { font-size: 9px; letter-spacing: .2em; text-transform: uppercase; color: var(--faint); margin: 18px 0 8px; }
-  input[type=search], select { width: 100%; font: 500 13px var(--mono); color: var(--bone); background: var(--bg); border: 1px solid var(--line2); padding: 11px 12px; outline: none; }
+  input[type=search], select { width: 100%; font: 400 14.5px var(--sans); color: var(--bone); background: var(--bg); border: 1px solid var(--line2); padding: 11px 12px; outline: none; }
   input[type=search]:focus, select:focus { border-color: var(--brass); }
   .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
-  label.chk { display: flex; gap: 10px; align-items: center; font-size: 11px; letter-spacing: .08em; color: var(--muted); margin-top: 12px; cursor: pointer; }
+  label.chk { display: flex; gap: 10px; align-items: center; font-size: 13.5px; letter-spacing: .08em; color: var(--muted); margin-top: 12px; cursor: pointer; }
   label.chk input { accent-color: var(--ember); }
   .chip { display: none; margin-top: 12px; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; border: 1px solid var(--ember); color: var(--ember); padding: 6px 10px; background: transparent; cursor: pointer; font-family: var(--mono); }
   .chip.on { display: inline-block; }
   .count { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); margin: 24px 0 6px; }
   .r { border-top: 1px solid var(--line2); padding: 13px 0; }
-  .r a.t { text-decoration: none; font-size: 13px; line-height: 1.5; color: var(--bone); font-weight: 500; }
+  .r a.t { text-decoration: none; font-size: 15px; line-height: 1.5; color: var(--bone); font-weight: 500; }
   .r a.t:hover { color: var(--ember); }
   .meta { font-size: 10px; letter-spacing: .1em; color: var(--faint); margin-top: 5px; text-transform: uppercase; }
-  .sum { font-size: 12px; color: var(--muted); margin-top: 6px; line-height: 1.6; }
+  .sum { font-size: 13.5px; color: var(--muted); margin-top: 6px; line-height: 1.6; }
   .tags { margin-top: 7px; display: flex; flex-wrap: wrap; gap: 5px; }
   .tag { font-size: 9px; letter-spacing: .12em; text-transform: uppercase; border: 1px solid var(--line2); color: var(--muted); padding: 2px 7px; }
-  .tag.o { border-color: rgba(226,85,46,.5); color: var(--ember); }
+  .tag.o { border-color: rgba(63,242,162,.5); color: var(--ember); }
   @media (max-width: 880px) {
     body { grid-template-columns: 1fr; grid-template-rows: 44vh 1fr; }
     aside { border-left: 0; border-top: 1px solid var(--line2); padding: 20px 18px 40px; }
   }
+  .corner, .readout, .back, .tile span, .k, .chip, .count, .meta, .tag { font-family: var(--mono); }
 </style>
 </head>
 <body>
@@ -71,7 +72,7 @@
 <aside>
   <a class="back" href="index.html">← Ares</a>
   <h1>Tender explorer</h1>
-  <p class="desc">EU defence tender notices from TED since 2024. Showing: seed notices (no classifier yet: this is the code-and-directive view). Derived fields only; each record links to the original notice.</p>
+  <p class="desc">TED notices since January 2024. Showing seed notices: a defence code, the defence directive or a defence buyer. Titles are TED's English translations; each record links to the original notice.</p>
   <div class="tiles">
     <div class="tile"><b id="t-n">–</b><span>notices shown</span></div>
     <div class="tile"><b id="t-o" class="e">–</b><span>without CPV 35</span></div>

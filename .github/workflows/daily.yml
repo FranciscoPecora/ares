@@ -32,7 +32,7 @@ jobs:
           key: daily-${{ github.run_id }}
       - name: commit run log
         run: |
-          git config user.name "tenderscope-bot"
+          git config user.name "ares-project-bot"
           git config user.email "actions@users.noreply.github.com"
           git add eval/daily_runs.csv
           git commit -m "daily run $(date -u +%F)" || exit 0

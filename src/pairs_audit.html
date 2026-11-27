@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tenderscope audit: supplier pairs</title>
+<title>Ares Project audit: supplier pairs</title>
 <style>
 :root{--bg:#14171c;--card:#1c2027;--line:#3a414b;--text:#e8eaed;--muted:#a3a9b3;--acc:#2f6fde;--ok:#3fa66b;--hl:#e0a84f}
 *{box-sizing:border-box}body{font:16px/1.55 system-ui,sans-serif;max-width:860px;margin:0 auto;padding:16px;background:var(--bg);color:var(--text)}
@@ -36,16 +36,16 @@ let S={answers:{},pos:0,started:false};try{const o=JSON.parse(localStorage.getIt
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const A=()=>S.answers,pid=r=>String(r.pair_id),done=()=>R.filter(r=>(A()[pid(r)]||{}).label).length;
 function download(){const blob=new Blob([JSON.stringify({version:1,kind:NAME,saved:new Date().toISOString(),answers:A()},null,1)],{type:"application/json"});
-const a=el("a",{href:URL.createObjectURL(blob),download:"tenderscope-pairs-audit-answers.json"});document.body.append(a);a.click();a.remove()}
+const a=el("a",{href:URL.createObjectURL(blob),download:"ares-pairs-audit-answers.json"});document.body.append(a);a.click();a.remove()}
 const tips=()=>el("details",{},el("summary",{},"Tips (open if unsure)"),el("ul",{},...TIPS.map(t=>el("li",{},t))));
-function start(){const n=done();$("app").replaceChildren(el("h1",{},"Tenderscope labelling: supplier pairs"),
+function start(){const n=done();$("app").replaceChildren(el("h1",{},"Ares Project labelling: supplier pairs"),
  el("div",{class:"card"},el("p",{},"Claude has decided, for 300 pairs of company records, whether both records are the same company. You check "+R.length+" of them: 60 picked at random, plus every pair Claude called the same or couldn't decide."),
   el("p",{},"For each pair, say whether Claude's answer is right. If at least 57 of the random 60 are right, Claude's labels are used (with your corrections); otherwise you label all 300 yourself."),
   el("p",{class:"m"},"About "+Math.ceil(R.length*0.12)+" to "+Math.ceil(R.length*0.25)+" minutes. Your work is kept if you close the page. Keys: r right, s wrong-same, d wrong-different, 0 unsure, ← back, → next.")),
  el("h2",{},"Your answers"),el("div",{class:"opts"},...LABELS.map(([,t,k,w])=>el("div",{class:"opt card"},el("div",{class:"k"},k),el("div",{},el("b",{},t),el("span",{},w))))),
  tips(),el("div",{class:"nav"},el("button",{class:"main",onclick:()=>{S.started=true;save();show()}},n?`Continue (${n} of ${R.length} done)`:"Start")))}
 function finish(){$("app").replaceChildren(el("h1",{},"All "+R.length+" done"),
- el("div",{class:"card"},el("p",{},"1. Click Save answers. The file tenderscope-pairs-audit-answers.json goes to your Downloads folder."),
+ el("div",{class:"card"},el("p",{},"1. Click Save answers. The file ares-pairs-audit-answers.json goes to your Downloads folder."),
   el("p",{},"2. Attach that file in the chat with Claude and say: audit done."),el("button",{class:"main",onclick:download},"Save answers")),
  el("div",{class:"nav"},el("button",{onclick:()=>{S.pos=R.length-1;show()}},"← review my answers")))}
 function row(label,a,b,big){const same=(a||"").trim().toLowerCase()===(b||"").trim().toLowerCase()&&a;

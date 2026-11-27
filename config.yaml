@@ -4,7 +4,7 @@ scope:
 
 ted:
   url: https://api.ted.europa.eu/v3/notices/search
-  user_agent: tenderscope-research/0.1
+  user_agent: ares-research/0.1
   page_size: 250          # server maximum, measured 2026-11-24
   result_cap: 15000       # server maximum for page x limit, measured 2026-11-24
   delay_seconds: 1.5      # a burst of ~14 unpaced requests got HTTP 429
@@ -109,7 +109,7 @@ freshness: {hours: 24, reference: "12:00", tz: Europe/Brussels}
 
 placsp:
   url: https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom
-  user_agent: tenderscope-research/0.1
+  user_agent: ares-research/0.1
   delay_seconds: 1.0
   max_pages: 2000
 analytics: {value_cap_eur: 5.0e9}   # A17

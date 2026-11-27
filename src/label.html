@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tenderscope labels: __NAME__</title>
+<title>Ares Project labels: __NAME__</title>
 <style>
 :root{--bg:#14171c;--card:#1c2027;--line:#3a414b;--text:#e8eaed;--muted:#a3a9b3;--acc:#2f6fde;--ok:#3fa66b}
 *{box-sizing:border-box}body{font:16px/1.55 system-ui,sans-serif;max-width:860px;margin:0 auto;padding:16px;background:var(--bg);color:var(--text)}
@@ -58,10 +58,10 @@ let S={answers:{},pos:0,started:false};try{const o=JSON.parse(localStorage.getIt
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const A=()=>S.answers,done=()=>R.filter(r=>(A()[r.publication_number]||{}).label).length,isPos=l=>l==="defence_core"||l==="dual_use";
 function download(){const blob=new Blob([JSON.stringify({version:1,kind:NAME,saved:new Date().toISOString(),answers:A()},null,1)],{type:"application/json"});
-const a=el("a",{href:URL.createObjectURL(blob),download:"tenderscope-"+NAME+"-answers.json"});document.body.append(a);a.click();a.remove()}
+const a=el("a",{href:URL.createObjectURL(blob),download:"ares-"+NAME+"-answers.json"});document.body.append(a);a.click();a.remove()}
 function guide(){return el("details",{},el("summary",{},"Hard cases (open if unsure)"),el("table",{},...HARD.map(([c,l])=>el("tr",{},el("td",{},c),el("td",{},el("b",{},l))))))}
 function start(){const n=done();$("app").replaceChildren(
- el("h1",{},"Tenderscope labelling: "+NAME),
+ el("h1",{},"Ares Project labelling: "+NAME),
  el("div",{class:"card"},el("p",{},"You will read "+R.length+" European procurement notices (public tenders) and decide, for each one, whether what is being bought is for defence."),
   el("p",{},"Judge only by what is bought: the title, the lots, the description and the buyer. No program has filled anything in, and the product codes are hidden on purpose."),
   el("p",{},"For defence or dual-use notices you also tick what kind of thing it is (vehicles, ammunition, software…)."),
@@ -69,7 +69,7 @@ function start(){const n=done();$("app").replaceChildren(
  el("h2",{},"The four answers"),el("div",{class:"opts"},...LABELS.map(([,t,k,w])=>el("div",{class:"opt card"},el("div",{class:"k"},k),el("div",{},el("b",{},t),el("span",{},w))))),
  guide(),el("div",{class:"nav"},el("button",{class:"main",onclick:()=>{S.started=true;save();show()}},n?`Continue (${n} of ${R.length} done)`:"Start")))}
 function finish(){$("app").replaceChildren(el("h1",{},"All "+R.length+" done"),
- el("div",{class:"card"},el("p",{},"1. Click Save answers. The file tenderscope-"+NAME+"-answers.json goes to your Downloads folder."),
+ el("div",{class:"card"},el("p",{},"1. Click Save answers. The file ares-"+NAME+"-answers.json goes to your Downloads folder."),
   el("p",{},"2. Attach that file in the chat with Claude and say: labels done."),el("button",{class:"main",onclick:download},"Save answers")),
  el("div",{class:"nav"},el("button",{onclick:()=>{S.pos=R.length-1;show()}},"← review my answers")))}
 function show(){const i=S.pos,r=R[i],id=r.publication_number,a=A()[id]||{},n=done();

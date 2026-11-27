@@ -156,18 +156,29 @@ def pool() -> None:
             for i in union
         ]
     pl.DataFrame(rows).write_csv(POOL)
-    shown = ix.df.select(SHOWN)
+    pool_page()
+
+
+def pool_page() -> None:
+    """(Re)build the judging page from the frozen pool, with English translations if cached."""
+    from src.translate import cached
+
+    rows = pl.read_csv(POOL, infer_schema_length=0)
+    ids = rows["publication_number"].unique().to_list()
+    shown = corpus("full").filter(pl.col("publication_number").is_in(ids)).select(SHOWN)
     qs = {q["id"]: q for q in queries()}
-    items = pl.DataFrame(rows).join(shown, on="publication_number", how="left").to_dicts()
+    items = rows.join(shown, on="publication_number", how="left").to_dicts()
+    en = cached(ids)
     for r in items:
         r["query"], r["need"] = qs[r["query_id"]]["q"], qs[r["query_id"]]["need"]
         r["key"] = f"{r['query_id']}|{r['publication_number']}"
+        r["en"] = en.get(r["publication_number"])
     data = json.dumps(items, default=str, ensure_ascii=False)
     safe = data.replace("<", "\\u003c").replace("\u2028", " ").replace("\u2029", " ")
     out = DATA / "label/retrieval.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text((ROOT / "src/judge.html").read_text().replace("__ROWS__", safe))
-    print(f"{len(rows)} query-notice pairs for {len(qs)} queries -> {out}")
+    print(f"{len(items)} query-notice pairs for {len(qs)} queries -> {out}")
 
 
 def ndcg(grades: list[int], ideal: list[int], k: int) -> float:
@@ -240,10 +251,10 @@ def adhoc(q: str) -> None:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("step", choices=["query", "pool", "score"])
+    ap.add_argument("step", choices=["query", "pool", "page", "score"])
     ap.add_argument("text", nargs="?")
     a = ap.parse_args()
     if a.step == "query":
         adhoc(a.text)
     else:
-        {"pool": pool, "score": score}[a.step]()
+        {"pool": pool, "page": pool_page, "score": score}[a.step]()

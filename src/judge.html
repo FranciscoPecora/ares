@@ -1,37 +1,68 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
-<title>Ares Project retrieval judging</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ares Project search judging</title>
 <style>
-body{font:16px/1.5 system-ui;max-width:800px;margin:0 auto;padding:16px;background:#14171c;color:#e6e8eb}
-h1{font-size:20px;margin:8px 0}a{color:#8ab4f8}.m{color:#a3a9b3}button{font:inherit;padding:8px 14px;margin:4px 4px 4px 0;
-background:#262b33;color:inherit;border:1px solid #414852;border-radius:6px;cursor:pointer}
-button.on{background:#2f6fde;border-color:#2f6fde}#d{white-space:pre-wrap}#note{width:100%;box-sizing:border-box;font:inherit;
-background:#1c2027;color:inherit;border:1px solid #414852;padding:8px}
+:root{--bg:#14171c;--card:#1c2027;--line:#3a414b;--text:#e8eaed;--muted:#a3a9b3;--acc:#2f6fde;--ok:#3fa66b;--q:#e0a84f}
+*{box-sizing:border-box}body{font:16px/1.55 system-ui,sans-serif;max-width:860px;margin:0 auto;padding:16px;background:var(--bg);color:var(--text)}
+h1{font-size:22px;margin:6px 0 10px}h2{font-size:18px;margin:18px 0 6px}a{color:#8ab4f8}.m{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0}
+.query{border-color:var(--q)}.query .qq{font-size:20px;font-weight:700;color:var(--q)}.query .need{margin-top:4px}
+button{font:inherit;color:inherit;background:#262b33;border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:#6b7480}button.main{background:var(--acc);border-color:var(--acc);font-weight:600}
+.opts{display:grid;gap:8px;margin:8px 0}.opt{display:flex;gap:12px;text-align:left;padding:10px 12px;align-items:flex-start}
+.opt.on{background:var(--acc);border-color:var(--acc)}.k{flex:none;min-width:26px;height:26px;border-radius:6px;background:#0005;display:grid;place-items:center;font-weight:700}
+.opt b{display:block}.opt span{color:var(--muted);font-size:14px}.opt.on span{color:#fff}
+.text{white-space:pre-wrap}.tag{display:inline-block;font-size:13px;padding:1px 8px;border:1px solid var(--line);border-radius:10px;margin-right:6px;color:var(--muted)}
+.bar{height:6px;background:#262b33;border-radius:3px;overflow:hidden;margin:6px 0 12px}.bar i{display:block;height:100%;background:var(--ok)}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}input[type=text]{width:100%;font:inherit;background:#11141a;color:inherit;border:1px solid var(--line);border-radius:8px;padding:8px}
+details summary{cursor:pointer;color:#8ab4f8}ul{margin:6px 0;padding-left:20px}
 </style>
-<div class=m id=p></div><p><b>Query:</b> <span id=q></span><br><span class=m id=n></span></p><h1 id=t></h1><div class=m id=b></div><p id=l></p><p id=d></p>
-<a id=u target=_blank rel="noopener noreferrer">Open on TED</a>
-<p id=btn></p><input id=note placeholder="note (optional)">
-<p><button id=prev>&larr; back</button><button id=next>next &rarr;</button><button id=todo>next unlabelled</button>
-<button id=exp>Export JSON</button> <label>import <input type=file id=imp accept=".json"></label></p><p class=m id=warn></p>
+<div id=app></div>
 <script>
-const R=__ROWS__,KEY="tenderscope-retrieval",L={2:"relevant",1:"partly",0:"not relevant"};
-const $=i=>document.getElementById(i);let S={},i=0;
-try{S=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){$("warn").textContent="Browser storage failed: export often."}}
-function show(){const r=R[i],s=S[r.key]||{};
-$("p").textContent=`${i+1} / ${R.length}, labelled ${R.filter(x=>(S[x.key]||{}).grade!==undefined).length}, language ${r.language||"?"}. Keys: 2 relevant, 1 partly, 0 not`;
-$("q").textContent=r.query;$("n").textContent=r.need;$("t").textContent=r.title||"(no title)";$("b").textContent=(r.buyer_names||[]).join("; ")+" ("+(r.buyer_countries||[]).join(", ")+")";
-$("l").textContent=(r.lot_titles||[]).filter(x=>x!==r.title).slice(0,15).map(x=>"Lot: "+x).join("\n");
-$("d").textContent=r.description||"";$("u").href=r.source_url;$("note").value=s.note||"";$("btn").replaceChildren();
-for(const k of[2,1,0]){const b=document.createElement("button");b.textContent=k+" "+L[k];if(s.grade===k)b.className="on";
-b.onclick=()=>set(k);$("btn").append(b)}scrollTo(0,0)}
-function set(k){const id=R[i].key;S[id]={grade:k,note:$("note").value,at:new Date().toISOString()};save();go(1)}
-function go(n){i=Math.max(0,Math.min(R.length-1,i+n));show()}
-$("note").onchange=()=>{const id=R[i].key;S[id]={...S[id],note:$("note").value};save()};
-$("prev").onclick=()=>go(-1);$("next").onclick=()=>go(1);
-$("todo").onclick=()=>{const j=R.findIndex(x=>(S[x.key]||{}).grade===undefined);if(j>=0){i=j;show()}};
-$("exp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)]));
-a.download="labels-retrieval.json";a.click()};
-$("imp").onchange=async e=>{try{const o=JSON.parse(await e.target.files[0].text());S={...S,...o};save();show()}catch(x){alert("Not a label file")}};
-addEventListener("keydown",e=>{if(e.target.tagName==="INPUT"||e.metaKey||e.ctrlKey)return;
-if(e.key in L)set(+e.key);else if(e.key==="ArrowLeft")go(-1);else if(e.key==="ArrowRight")go(1)});show();
+const R=__ROWS__,NAME="retrieval",KEY="tenderscope-retrieval";
+const GRADES=[
+ [2,"Relevant","2","The notice buys what the query asks for, as described under \"what counts\"."],
+ [1,"Partly relevant","1","Related but not a full match: a part of the need, a close neighbour (same kind of item, different type), or the need is one minor lot among many."],
+ [0,"Not relevant","0","Unrelated to the need, even if it shares words with the query."]];
+const TIPS=["Judge against \"what counts\", not the exact query words.","The language of the notice doesn't matter: judge only what is bought.","Notices for the same query come one after another; the query box at the top changes colour when a new query starts.","Unsure between two grades? Pick the lower one."];
+const $=i=>document.getElementById(i),el=(t,a={},...k)=>{const e=document.createElement(t);for(const[x,v]of Object.entries(a))x.startsWith("on")?e[x]=v:e.setAttribute(x,v);e.append(...k.filter(x=>x!=null));return e};
+let S={answers:{},pos:0,started:false};try{const o=JSON.parse(localStorage.getItem(KEY)||"null");if(o&&o.answers)S=o;else if(o)S.answers=o}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const A=()=>S.answers,done=()=>R.filter(r=>(A()[r.key]||{}).grade!==undefined).length;
+const nq=new Set(R.map(r=>r.query_id)).size;
+function download(){const blob=new Blob([JSON.stringify({version:1,kind:NAME,saved:new Date().toISOString(),answers:A()},null,1)],{type:"application/json"});
+const a=el("a",{href:URL.createObjectURL(blob),download:"ares-retrieval-answers.json"});document.body.append(a);a.click();a.remove()}
+const tips=()=>el("details",{},el("summary",{},"Tips"),el("ul",{},...TIPS.map(t=>el("li",{},t))));
+function start(){const n=done();$("app").replaceChildren(el("h1",{},"Ares search judging"),
+ el("div",{class:"card"},el("p",{},"Three search systems answered "+nq+" questions. For each answer you see the question, what counts as a match, and one notice. Say how well the notice answers the question."),
+  el("p",{},"The systems are hidden and the order is random, so your grades are fair to all three."),
+  el("p",{class:"m"},R.length+" notices in total, grouped by question. About "+Math.ceil(R.length*0.08/60)+" to "+Math.ceil(R.length*0.15/60)+" hours, in as many sittings as you like; your work is kept if you close the page. Keys: 2 · 1 · 0, ← back, → next.")),
+ el("h2",{},"The three grades"),el("div",{class:"opts"},...GRADES.map(([,t,k,w])=>el("div",{class:"opt card"},el("div",{class:"k"},k),el("div",{},el("b",{},t),el("span",{},w))))),
+ tips(),el("div",{class:"nav"},el("button",{class:"main",onclick:()=>{S.started=true;save();show()}},n?`Continue (${n} of ${R.length} done)`:"Start")))}
+function finish(){$("app").replaceChildren(el("h1",{},"All "+R.length+" done"),
+ el("div",{class:"card"},el("p",{},"1. Click Save answers. The file ares-retrieval-answers.json goes to your Downloads folder."),
+  el("p",{},"2. Attach that file in the chat with Claude and say: judging done."),el("button",{class:"main",onclick:download},"Save answers")),
+ el("div",{class:"nav"},el("button",{onclick:()=>{S.pos=R.length-1;show()}},"← review my answers")))}
+function show(){const i=S.pos,r=R[i],a=A()[r.key]||{},n=done(),e=r.en;
+ const qi=[...new Set(R.slice(0,i+1).map(x=>x.query_id))].length;
+ const lots=(e?e.lots:(r.lot_titles||[]).filter(x=>x&&x!==r.title)).slice(0,15);
+ $("app").replaceChildren(
+  el("div",{class:"m"},`Notice ${i+1} of ${R.length} · ${n} done · question ${qi} of ${nq}`),el("div",{class:"bar"},el("i",{style:`width:${100*n/R.length}%`})),
+  el("div",{class:"card query"},el("div",{class:"m"},"Question"),el("div",{class:"qq"},r.query),el("div",{class:"need"},el("b",{},"What counts: "),r.need)),
+  el("div",{class:"card"},el("div",{},el("span",{class:"tag"},(r.language||"?").toUpperCase()),el("span",{class:"tag"},(r.buyer_countries||[]).join(", "))),
+   el("h1",{},e?e.title:(r.title||"(no title)")),
+   el("p",{},el("b",{},"Buyer: "),(r.buyer_names||[]).join("; ")),
+   lots.length?el("div",{class:"text"},el("b",{},"Lots:\n"),lots.map(x=>"• "+x).join("\n")):null,
+   (e?e.description:r.description)?el("p",{class:"text"},el("b",{},"Description: "),e?e.description:r.description):null,
+   e?el("details",{},el("summary",{},"Original text ("+(r.language||"?")+")"),el("h2",{},r.title||""),r.description?el("p",{class:"text"},r.description):null):null,
+   el("a",{href:r.source_url,target:"_blank",rel:"noopener noreferrer"},"Open on TED")),
+  el("div",{class:"opts"},...GRADES.map(([v,t,k,w])=>el("button",{class:"opt"+(a.grade===v?" on":""),onclick:()=>set(v)},el("div",{class:"k"},k),el("div",{},el("b",{},t),el("span",{},w))))),
+  el("input",{type:"text",id:"note",value:a.note||"",placeholder:"note (optional)",onchange:ev=>{A()[r.key]={...A()[r.key],note:ev.target.value};save()}}),
+  el("div",{class:"nav"},el("button",{onclick:()=>go(-1)},"← Back"),el("button",{class:"main",onclick:()=>go(1)},"Next →"),
+   el("button",{onclick:()=>{const j=R.findIndex(x=>(A()[x.key]||{}).grade===undefined);j>=0?(S.pos=j,show()):finish()}},"Next unjudged"),
+   el("button",{onclick:download},"Save answers"),el("button",{onclick:()=>{S.started=false;save();start()}},"Instructions")),tips());scrollTo(0,0)}
+function set(v){const id=R[S.pos].key;A()[id]={...A()[id],grade:v,note:$("note").value,at:new Date().toISOString()};save();go(1)}
+function go(d){const j=S.pos+d;if(j>=R.length&&done()===R.length)return finish();S.pos=Math.max(0,Math.min(R.length-1,j));save();show()}
+addEventListener("keydown",e=>{if(!S.started||e.target.tagName==="INPUT"||e.metaKey||e.ctrlKey||e.altKey)return;
+ if(["0","1","2"].includes(e.key))set(+e.key);else if(e.key==="ArrowRight")go(1);else if(e.key==="ArrowLeft")go(-1)});
+S.started?show():start();
 </script></html>

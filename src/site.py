@@ -7,6 +7,7 @@ labelled as such on the page.
 """
 
 import json
+import shutil
 
 import duckdb
 
@@ -49,6 +50,15 @@ def main() -> None:
     rows, label = records()
     SITE.mkdir(exist_ok=True)
     (SITE / "data.json").write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":")))
+    counts: dict[str, list[int]] = {}
+    for r in rows:
+        if r["c"]:
+            x = counts.setdefault(r["c"], [0, 0])
+            x[0] += 1
+            x[1] += bool(r["o"])
+    agg = [{"c": c, "n": n, "out": o} for c, (n, o) in sorted(counts.items())]
+    (SITE / "countries.json").write_text(json.dumps(agg, separators=(",", ":")))
+    shutil.copy(ROOT / "src/ares.js", SITE / "ares.js")
     html = (ROOT / "src/site.html").read_text().replace("__SCOPE__", label)
     (SITE / "explore.html").write_text(html)
     print(f"site/explore.html with {len(rows)} records ({label})")

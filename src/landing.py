@@ -6,6 +6,7 @@ does not exist yet is shown as in progress, never estimated.
 
 import html
 import json
+import re
 
 import duckdb
 
@@ -24,12 +25,15 @@ def pct(x: float) -> str:
 
 
 def facts() -> dict:
-    n, langs = duckdb.sql(
+    n, langs, n_eforms = duckdb.sql(
         f"""select count(distinct publication_number),
-                   count(distinct language) filter (schema_era = 'eforms')
+                   count(distinct language) filter (schema_era = 'eforms'),
+                   count(distinct publication_number) filter (schema_era = 'eforms')
             from read_parquet('{DATA}/ted/full/day/*.parquet', union_by_name=true)"""
     ).fetchall()[0]
-    f = {"n": n, "langs": langs}
+    f = {"n": n, "langs": langs, "n_eforms": n_eforms}
+    cj = SITE / "countries.json"
+    f["n_seed"] = sum(x["n"] for x in json.loads(cj.read_text())) if cj.exists() else 0
     f["spain"] = read(DATA / "spain/summary.json")
     f["h"] = read(EVAL / "hidden_demand.json")
     f["ret"] = read(EVAL / "retrieval.json")
@@ -42,40 +46,59 @@ def facts() -> dict:
     return f
 
 
+def amendments() -> str:
+    """SPEC.md amendment lines as list items: id, when it was made, title."""
+    out = []
+    text = (ROOT / "SPEC.md").read_text()
+    for m in re.finditer(r"^- (A\d+)(?: \(([^)]*)\))?\. (.+?)(?=^- A\d+|\Z)", text, re.M | re.S):
+        aid, when, body = m.group(1), m.group(2), " ".join(m.group(3).split())
+        b = re.match(r"\*\*(.+?)\*\*", body)
+        title = b.group(1).rstrip(".") if b else body.split(". ")[0].rstrip(".")
+        if b and body[b.end() :].strip().startswith("Disclosed"):
+            when = "added after a result was seen, disclosed"
+        title = re.sub(r"`([^`]*)`", r"\1", title)
+        if len(title) > 90:
+            title = title[:87].rsplit(" ", 1)[0] + "…"
+        w = f" <i>· {html.escape(when)}</i>" if when else ""
+        out.append(f"<li><b>{aid}</b>{html.escape(title)}{w}</li>")
+    return "".join(out)
+
+
 def render(f: dict, cfg: dict) -> str:
     e = html.escape
     t = (ROOT / "src/landing.html").read_text()
     h = f["h"]
     if h:
-        s, (lo, hi) = h["H"]["share"], h["H"]["ci95"]
-        headline = (
-            f"<em>{pct(s)}</em> of Europe's defence tenders are invisible to the defence code."
-        )
+        s_, (lo, hi) = h["H"]["share"], h["H"]["ci95"]
+        headline = f"<em>{pct(s_)}</em> of Europe's defence-relevant tenders carry no defence code."
         h1 = (
-            f"<div class=big>{pct(s)}</div><h3>outside the defence code</h3><p>Share of "
-            f"defence-relevant notices with no CPV 35 code. 95% interval {pct(lo)} to "
-            f"{pct(hi)}, corrected for classifier precision.</p>"
+            f'<div class="fig e">{pct(s_)}</div><div class="what"><b>of defence-relevant '
+            f"notices sit outside CPV 35</b>95% interval {pct(lo)} to {pct(hi)}, corrected "
+            "for classifier precision in each stratum.</div>"
         )
     else:
-        headline = "How much of Europe's defence buying is <em>invisible</em> to its own code?"
+        headline = (
+            "How much of Europe's defence buying is <em>invisible</em> to the code "
+            "analysts use to find it?"
+        )
         h1 = (
-            '<div class="big pending">Result due<br>30 November</div><h3>Share outside the defence '
-            "code</h3><p>600 notices are being labelled by hand. The share comes with a 95% "
-            "interval, corrected for classifier precision. Target: at least 20%.</p>"
+            '<div class="fig pending">pending<br>due 30 Nov</div><div class="what"><b>Share of '
+            "defence-relevant notices outside CPV 35</b>600 notices are being labelled by hand; "
+            "the share comes with a 95% interval, corrected for classifier precision.</div>"
         )
     r = f["ret"]
     hy = r and next((x for x in r["h2"] if x["system"] == "hybrid"), None)
     if hy:
         h2 = (
-            f"<div class=big>{pct(hy['h2'])}</div><h3>found across languages</h3><p>Spanish or "
-            "Portuguese queries that find a matching German or Polish tender in the top 10 "
-            f"({hy['eligible']} queries). Target: 75%.</p>"
+            f'<div class="fig">{pct(hy["h2"])}</div><div class="what"><b>of Spanish and '
+            "Portuguese queries find a German or Polish match in the top 10</b>Hybrid search, "
+            f"{hy['eligible']} eligible queries, judged by hand.</div>"
         )
     else:
         h2 = (
-            '<div class="big pending">Result due<br>30 November</div><h3>One search, 24 languages'
-            "</h3><p>Does a Spanish query find the German or Polish tender for the same thing? "
-            "40 queries are being judged by hand. Target: 75% found in the top 10.</p>"
+            '<div class="fig pending">pending<br>due 30 Nov</div><div class="what"><b>Does a '
+            "Spanish query find the German or Polish tender for the same thing?</b>40 frozen "
+            "queries; 1,572 query-notice pairs are being judged by hand.</div>"
         )
     sp = f["spain"] or {}
     sup = f["sup"] or {}
@@ -97,8 +120,12 @@ def render(f: dict, cfg: dict) -> str:
         fig3 = (f"{sp.get('defence_not_on_ted', 0):,}", "Spanish defence tenders off TED")
     vals = {
         "HEADLINE": headline,
-        "H1_CARD": h1,
-        "H2_CARD": h2,
+        "H1_ROW": h1,
+        "H2_ROW": h2,
+        "N_SEED": f"{f['n_seed']:,}",
+        "N_VEC": f"{f['n_eforms']:,}",
+        "N_PLACSP": f"{sp.get('folders', 0):,}",
+        "AMENDMENTS": amendments(),
         "N_NOTICES": f"{f['n']:,}",
         "N_LANG": str(f["langs"]),
         "FIG3_NUM": fig3[0],

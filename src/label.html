@@ -22,9 +22,9 @@ details summary{cursor:pointer;color:#8ab4f8}
 const R=__ROWS__,NAME="__NAME__",KEY="tenderscope-"+NAME;
 // [value, button text, shortcut key, when to use it]
 const LABELS=[
- ["defence_core","Defence (core)","1","Bought for the military, or has no realistic civil use: ammunition, missiles, armoured vehicles, warship refit, military radios, combat uniforms, tank repair, ammunition depots."],
- ["dual_use","Dual use","2","A security, police, border or defence use is NAMED, but the same product is sold to civilians: police drones, body armour for border guards, secure radios, X-ray scanners, armed guarding of a barracks, repair of ordinary army trucks."],
- ["not_defence","Not defence","3","Everything else. A defence ministry buying food, cleaning, office IT, ordinary cars or generic building work is still NOT defence. Fire brigades and municipal police are not defence."],
+ ["defence_core","Defence (core)","1","Bought for the military, or has no realistic civil use: ammunition, missiles, armoured vehicles, military jammers, warship refit, military radios, soldiers' uniforms and their tailoring, tank repair, ammunition depots, training ranges."],
+ ["dual_use","Dual use","2","Equipment or an operational service for a NAMED defence or state-security user (armed forces, national police, border guard, coast guard, intelligence), of a type civilians also buy: trucks and their repair for the army, police drones, body armour for border guards, radios, simulators, generators at a military site, armed guarding of a barracks."],
+ ["not_defence","Not defence","3","Everything else. GENERIC things are Not defence even when the military buys them: food, cleaning, pest control, office IT and computers, licences, furniture, ordinary building repair, transport, bandages. Fire brigades, rescue services, hospitals, airports, ports and municipal police are civil."],
  ["cannot_tell","Can't tell","0","The text is too thin to decide, even after opening the notice on TED. These are left out and counted."]];
 // [value, button text, key, what belongs here]
 const CAPS=[
@@ -40,12 +40,18 @@ const CAPS=[
  ["mro_logistics","Repair & logistics","j","Maintenance, repair, spare parts, fuel, transport, supply"],
  ["infrastructure","Infrastructure","k","Bases, depots, shelters, runways, military buildings"],
  ["rnd_studies","Research & studies","l","Research, development, studies, testing, training services"]];
-const HARD=[["Ministry buys food, cleaning, office IT, ordinary cars","Not defence"],["Barracks kitchen or office refurbishment","Not defence"],
- ["Ammunition depot, hardened shelter, military runway","Defence (core)"],["Fire engines, fire-brigade breathing sets","Not defence"],
+const HARD=[["Ministry buys food, cleaning, pest control, office IT, ordinary computers","Not defence"],
+ ["Barracks roof/heating repair, office or teaching-building renovation on a base","Not defence"],
+ ["Ammunition depot, hardened shelter, military runway, training range or training-area complex","Defence (core)"],
+ ["Fire engines, fire-brigade vehicles, breathing sets, firefighter clothing","Not defence"],
+ ["Hospital, airport or port alarms, CCTV, anti-abduction systems","Not defence"],
  ["Municipal police uniforms, batons","Not defence"],["National police / border guard body armour or drones","Dual use"],
- ["Police firearms and ammunition","Dual use"],["Hunting or sports ammunition","Not defence"],["Military uniforms, combat boots","Defence (core)"],
- ["Armed guarding of a barracks","Dual use"],["Guarding of a town hall","Not defence"],["Repair of army trucks of a civil type","Dual use"],
- ["Repair of tanks","Defence (core)"],["University drone research, no security use named","Not defence"],
+ ["Police firearms and ammunition","Dual use"],["Hunting or sports ammunition","Not defence"],
+ ["Military uniforms, combat boots, tailoring of uniforms and kit for units","Defence (core)"],
+ ["Armed guarding of a barracks","Dual use"],["Guarding of a town hall","Not defence"],
+ ["Civil-type trucks, tankers, cars for the forces, or their repair","Dual use"],
+ ["Repair of tanks; calibration of military jammers","Defence (core)"],["Flight simulators or trainers for a defence ministry","Dual use"],
+ ["Medical dressings, bandages for the forces","Not defence"],["University drone research, no security use named","Not defence"],
  ["Mixed lots: any lot is core","Defence (core)"]];
 const $=i=>document.getElementById(i),el=(t,a={},...k)=>{const e=document.createElement(t);for(const[x,v]of Object.entries(a))x.startsWith("on")?e[x]=v:e.setAttribute(x,v);e.append(...k.filter(x=>x!=null));return e};
 let S={answers:{},pos:0,started:false};try{const o=JSON.parse(localStorage.getItem(KEY)||"null");if(o&&o.answers)S=o;else if(o)S.answers=o}catch(e){}

@@ -1,7 +1,6 @@
 # Failures
 
 Filled from week 3, when there is a classifier to fail.
-# Failures and misses
 
 ## Supplier resolution misses its target (A13, A21)
 

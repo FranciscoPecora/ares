@@ -50,8 +50,11 @@ def main() -> None:
     SITE.mkdir(exist_ok=True)
     (SITE / "data.json").write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":")))
     html = (ROOT / "src/site.html").read_text().replace("__SCOPE__", label)
-    (SITE / "index.html").write_text(html)
-    print(f"site/ with {len(rows)} records ({label})")
+    (SITE / "explore.html").write_text(html)
+    print(f"site/explore.html with {len(rows)} records ({label})")
+    from src import landing
+
+    landing.main()
 
 
 if __name__ == "__main__":

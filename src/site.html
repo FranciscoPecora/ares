@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ares Project</title>
+<title>Ares Project: explore</title>
 <style>
 :root{--bg:#101318;--panel:#171b22;--line:#2a313b;--text:#e6e8eb;--muted:#9aa3ae;--accent:#5b9cf5;--warn:#e0a84f}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,sans-serif}
@@ -12,7 +12,8 @@ input[type=search]{flex:1 1 260px;min-width:0}label{display:flex;align-items:cen
 .tag.o{border-color:var(--warn);color:var(--warn)}.note{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
 </style>
 <main>
-<h1>Ares Project</h1>
+<p class=m><a href="index.html" style="color:var(--accent);text-decoration:none">&larr; Ares Project</a></p>
+<h1>Explore the notices</h1>
 <p class=m>European defence procurement notices from TED, 2024 onward. Showing: __SCOPE__.</p>
 <p class="note m">The headline number (share of defence-relevant notices outside CPV division 35) is not published yet: it needs
 hand labels and a classifier. Records here are derived fields only; each links to the original notice on TED.</p>
@@ -39,7 +40,7 @@ if(r.summary){const s=document.createElement("p");s.textContent=r.summary;d.appe
 const t=document.createElement("div");if(r.o){const x=document.createElement("span");x.className="tag o";x.textContent="outside CPV 35";t.append(x)}
 for(const k of r.caps||[]){const x=document.createElement("span");x.className="tag";x.textContent=k.replaceAll("_"," ");t.append(x)}d.append(t);return d}))}
 fetch("data.json").then(r=>r.json()).then(j=>{D=j;for(const r of D)r._s=" "+words([r.t,r.summary,...(r.caps||[])].join(" ")).join(" ")+" ";
-for(const r of D)r._s=r._s.split(" ");opts($("c"),D.map(r=>r.c));opts($("f"),D.map(r=>r.f));render()})
+for(const r of D)r._s=r._s.split(" ");opts($("c"),D.map(r=>r.c));opts($("f"),D.map(r=>r.f));const q0=new URLSearchParams(location.search).get("q");if(q0)$("q").value=q0;render()})
 .catch(()=>{$("n").textContent="Could not load data.json. Serve this folder over HTTP (make site, then python3 -m http.server -d site)."});
 let t;for(const id of["q","c","f","o"])$(id).addEventListener("input",()=>{clearTimeout(t);t=setTimeout(render,120)});
 </script></html>

@@ -23,3 +23,20 @@ def test_pair_text_has_both_records_and_no_label():
     r = {f"{k}_{x}": f"{k}{x}" for k in "ab" for x in ("name", "country", "city", "ident")}
     t = text(r)
     assert "Record A" in t and "Record B" in t and "same" not in t.lower()
+
+
+def test_landing_fills_every_placeholder_without_results():
+    from src import landing
+
+    f = {"n": 10, "langs": 2, "spain": None, "h": None, "ret": None, "sup": None, "labelled": 0}
+    page = landing.render(f, {})
+    assert "{{" not in page and "Result due" in page
+
+
+def test_landing_shows_h_when_present():
+    from src import landing
+
+    h = {"H": {"share": 0.31, "ci95": [0.25, 0.37]}}
+    f = {"n": 10, "langs": 2, "spain": None, "h": h, "ret": None, "sup": None, "labelled": 600}
+    page = landing.render(f, {})
+    assert "31%" in page and "25% to 37%" in page

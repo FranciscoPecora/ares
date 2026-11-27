@@ -123,3 +123,7 @@ llm:
   effort: low
   max_tokens: 2048
   max_chars: 4000
+
+site:  # landing page footer; empty values are left off the page
+  author: ""
+  repo: ""

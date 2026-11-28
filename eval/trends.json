@@ -969,9 +969,9 @@
       "earlier": 0
      },
      {
-      "buyer": "Forsvarsmateriell",
-      "recent": 1,
-      "earlier": 0
+      "buyer": "Norwegian Defence Materiel Agency",
+      "recent": 2,
+      "earlier": 1
      }
     ]
    },
@@ -985,12 +985,12 @@
       "earlier": 54
      },
      {
-      "buyer": "Norwegian Defense Material Agency",
+      "buyer": "Norwegian Nuclear Decommissioning (NND)",
       "recent": 1,
       "earlier": 0
      },
      {
-      "buyer": "Norwegian Nuclear Decommissioning (NND)",
+      "buyer": "Norwegian Defense Material Agency",
       "recent": 1,
       "earlier": 0
      }
@@ -3842,7 +3842,7 @@
        "earlier": 0
       },
       {
-       "buyer": "DIREZIONE DEGLI ARMAMENTI NAVALI (NAVARM)",
+       "buyer": "Ministero della Difesa Direzione Nazionale degli Armamenti Navali",
        "recent": 2,
        "earlier": 0
       },
@@ -3863,12 +3863,12 @@
        "earlier": 1
       },
       {
-       "buyer": "Lietuvos oro uostai (PV)",
+       "buyer": "V\u0161\u012e Vilniaus pirkim\u0173 agent\u016bra",
        "recent": 2,
        "earlier": 0
       },
       {
-       "buyer": "V\u0161\u012e Vilniaus pirkim\u0173 agent\u016bra",
+       "buyer": "Lietuvos sveikatos moksl\u0173 universitetas (PV)",
        "recent": 2,
        "earlier": 0
       }
@@ -3884,12 +3884,12 @@
        "earlier": 20
       },
       {
-       "buyer": "STATENS GRADERTE PLATTFORMTJENESTER",
+       "buyer": "Ringerike Kommune",
        "recent": 2,
        "earlier": 0
       },
       {
-       "buyer": "Ringerike Kommune",
+       "buyer": "STATENS GRADERTE PLATTFORMTJENESTER",
        "recent": 2,
        "earlier": 0
       }
@@ -3910,7 +3910,7 @@
        "earlier": 0
       },
       {
-       "buyer": "Polizei Berlin",
+       "buyer": "Stadt Essen, vertreten durch die GVE Grundst\u00fccksverwaltung Stadt Essen GmbH",
        "recent": 2,
        "earlier": 0
       }
@@ -3973,9 +3973,9 @@
        "earlier": 7
       },
       {
-       "buyer": "12 WOJSKOWY ODDZIA\u0141 GOSPODARCZY",
-       "recent": 7,
-       "earlier": 1
+       "buyer": "3 Regionalna Baza Logistyczna",
+       "recent": 9,
+       "earlier": 3
       }
      ]
     },

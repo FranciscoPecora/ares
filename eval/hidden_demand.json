@@ -1,0 +1,41 @@
+{
+ "system": "logreg_bge_m3",
+ "H": {
+  "share": 0.6358639060056247,
+  "ci95": [
+   0.5267882922432143,
+   0.7388274346740276
+  ],
+  "merged": {
+   "expansion": "seed_outside"
+  },
+  "precision": {
+   "seed_outside": 0.5102040816326531,
+   "seed_inside": 0.5555555555555556
+  }
+ },
+ "H_all": {
+  "share": 0.5485501437256642,
+  "ci95": [
+   0.45445226674095307,
+   0.6373752176386571
+  ],
+  "merged": {
+   "expansion": "seed_outside"
+  },
+  "precision": {
+   "seed_outside": 0.5102040816326531,
+   "seed_inside": 0.5555555555555556
+  }
+ },
+ "n_pos": {
+  "seed_outside": 35663,
+  "seed_inside": 19847,
+  "expansion": 2075
+ },
+ "recall_by_stratum": {
+  "seed_outside": 0.7857142857142857,
+  "seed_inside": 0.9375,
+  "expansion": 0.42857142857142855
+ }
+}

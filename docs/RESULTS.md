@@ -43,8 +43,8 @@ H2 uses only the human's grades of the 36 Spanish/Portuguese-query x German/Poli
 | System | H2 hit rate | Eligible ES/PT queries |
 |---|---|---|
 | bm25_title_en | 0.0% | 10 |
-| hybrid | 30.0% | 10 |
 | dense | 50.0% | 10 |
+| hybrid | 30.0% | 10 |
 
 ES/PT queries excluded (no German or Polish grade-2 notice): 15.
 H2 says the hybrid hits at least 75%: **missed**.
@@ -76,7 +76,14 @@ Target F1 0.90: **missed**. See FAILURES.md.
 
 ## Freshness and reliability
 
-Pending: starts when the daily job runs on GitHub.
+Daily job (GitHub Actions, 12:30 Brussels): 1 run logged, first 2026-11-28, latest 2026-11-28.
+
+| Measure | Target | Now |
+|---|---|---|
+| Reliability: consecutive successful runs | 30 | 1 (still running) |
+| Freshness: notices ingested within 24 h | 95% | no notices yet (TED publishes Monday to Friday) |
+
+Only successful runs append a row, so a day without one breaks the streak. Freshness counts publication dates since the first run.
 
 ## Spain
 

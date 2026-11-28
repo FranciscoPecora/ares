@@ -36,7 +36,32 @@ Test notices labelled core or dual: 51.
 
 ## H2 and search
 
-Pending: needs the retrieval judgements (make search-pool).
+nDCG@10 and recall@10: not reported, the A22 audit failed.
+
+H2 uses only the human's grades of the 36 Spanish/Portuguese-query x German/Polish pairs.
+
+| System | H2 hit rate | Eligible ES/PT queries |
+|---|---|---|
+| bm25_title_en | 0.0% | 10 |
+| hybrid | 30.0% | 10 |
+| dense | 50.0% | 10 |
+
+ES/PT queries excluded (no German or Polish grade-2 notice): 15.
+H2 says the hybrid hits at least 75%: **missed**.
+
+### Exploratory: query translation (A23, after H2 was seen)
+
+Not a confirmatory result. Same metric as H2, human grades only.
+
+| System | Original 10 queries | All 18 eligible |
+|---|---|---|
+| bm25_title_en | 0.0% | 0.0% |
+| dense | 50.0% | 27.8% |
+| hybrid | 30.0% | 16.7% |
+| bm25_title_en_xl | 30.0% | 55.6% |
+| hybrid_xl | 40.0% | 33.3% |
+
+The 8 extra queries became eligible only through notices the translated systems found, so that column favours them.
 
 ## Supplier resolution
 

@@ -137,6 +137,25 @@ def retrieval() -> list[str]:
         f"H2 says the hybrid hits at least 75%: **{verdict(hy and hy['h2'], 0.75)}**.",
         "",
     ]
+    xl = load("retrieval_xl.json")
+    if xl:
+        n0, n1 = len(xl["original_eligible"]), len(xl["eligible_queries"])
+        out += [
+            "### Exploratory: query translation (A23, after H2 was seen)",
+            "",
+            "Not a confirmatory result. Same metric as H2, human grades only.",
+            "",
+            f"| System | Original {n0} queries | All {n1} eligible |",
+            "|---|---|---|",
+        ]
+        for name, x in xl["systems"].items():
+            out.append(f"| {name} | {pct(x['h2_original_queries'])} | {pct(x['h2'])} |")
+        out += [
+            "",
+            f"The {n1 - n0} extra queries became eligible only through notices the translated "
+            "systems found, so that column favours them.",
+            "",
+        ]
     return out
 
 

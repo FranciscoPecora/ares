@@ -217,3 +217,14 @@ embeddings, SetFit, LLM rubric. Ship the cheapest that hits target.
   the 36 H2 pairs are compared with the human's as a blind agreement figure, reported next
   to nDCG. Disclosed limitation: secondary search metrics rest on AI grades with a human
   audit, not independent human grades. H1 and H2 are unaffected.
+- A23 (exploratory, added after H2 was seen; disclosed). **Query translation before the
+  keyword search.** H2 missed (hybrid 30%). Diagnosis: a Spanish query shares almost no
+  words with a German or Polish notice, so BM25 adds noise to the hybrid. `src/search_xl.py`
+  has Claude (`llm.translate_model`) translate each Spanish and Portuguese query into
+  English, German and Polish (query text only, never "what counts"), then runs BM25 on the
+  four versions together (`hybrid_xl`) and on English titles with the English version
+  (`bm25_title_en_xl`). The 44 new German/Polish pairs these systems surfaced were graded by
+  the human, with the A20 reading aid. Not confirmatory: designed after the outcome and
+  scored on the same queries. The official H2 stays the frozen hybrid. The fair comparison
+  is the original 10 eligible queries; the 8 queries that became eligible only through
+  notices the new systems found favour those systems and are reported for completeness.

@@ -1,0 +1,69 @@
+{
+ "exploratory": true,
+ "amendment": "A23",
+ "eligible_queries": [
+  "es01",
+  "es02",
+  "es04",
+  "es05",
+  "es06",
+  "es07",
+  "es08",
+  "es10",
+  "es11",
+  "es14",
+  "pt01",
+  "pt02",
+  "pt05",
+  "pt06",
+  "pt07",
+  "pt08",
+  "pt09",
+  "pt10"
+ ],
+ "original_eligible": [
+  "es01",
+  "es02",
+  "es04",
+  "es07",
+  "pt01",
+  "pt02",
+  "pt05",
+  "pt07",
+  "pt08",
+  "pt10"
+ ],
+ "unjudged_pairs_counted_as_miss": 0,
+ "systems": {
+  "bm25_title_en": {
+   "hits": 0,
+   "eligible": 18,
+   "h2": 0.0,
+   "h2_original_queries": 0.0
+  },
+  "dense": {
+   "hits": 5,
+   "eligible": 18,
+   "h2": 0.2777777777777778,
+   "h2_original_queries": 0.5
+  },
+  "hybrid": {
+   "hits": 3,
+   "eligible": 18,
+   "h2": 0.16666666666666666,
+   "h2_original_queries": 0.3
+  },
+  "bm25_title_en_xl": {
+   "hits": 10,
+   "eligible": 18,
+   "h2": 0.5555555555555556,
+   "h2_original_queries": 0.3
+  },
+  "hybrid_xl": {
+   "hits": 6,
+   "eligible": 18,
+   "h2": 0.3333333333333333,
+   "h2_original_queries": 0.4
+  }
+ }
+}

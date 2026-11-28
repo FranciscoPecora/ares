@@ -228,3 +228,19 @@ embeddings, SetFit, LLM rubric. Ship the cheapest that hits target.
   scored on the same queries. The official H2 stays the frozen hybrid. The fair comparison
   is the original 10 eligible queries; the 8 queries that became eligible only through
   notices the new systems found favour those systems and are reported for completeness.
+- A24 (exploratory, added 2026-11-28 after all confirmatory results). **Trends, events and
+  forecasts.** `src/trends.py` counts new procurements (competition and direct-award notices,
+  one per procedure) per month, buyer country and sector, and reports growth, an event study
+  and forecasts in `docs/TRENDS.md`. No target and no causal claim. Fixed before any number was
+  computed and committed in `ba37654`: the event list with dates, sources, expected sectors,
+  countries and windows (`eval/events.yaml`), the sector rules and windows (`config.yaml`
+  trends). Event effect: change after the event against the 12 months before, net of a control
+  series (same sector in other countries, or all non-defence TED notices for pan-European
+  events), with a placebo p-value from every other feasible month. Forecasts: seasonal naive,
+  12-month mean and a Poisson trend with month effects, chosen per series by a rolling
+  backtest. Two changes made after seeing the first run, disclosed: (1) the main population
+  became the **defence core** (flagged notices whose buyer's main activity is defence or public
+  order and safety, or under the defence directive, or from a reviewed defence buyer), because
+  the largest event link was Polish agricultural schools buying crop drones coded CPV 35613000;
+  all flagged notices are still reported alongside. (2) Notices are counted once per procedure,
+  because corrections republish the same call.

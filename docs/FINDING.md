@@ -79,6 +79,18 @@ An exploratory follow-up after the result (A23) translated the query before the 
 search: the hybrid rose to 40% on the same queries. Still short of the target; details in
 [FAILURES.md](../FAILURES.md).
 
+## What grew, and whether events moved it (exploratory)
+
+Among procedures by defence and security buyers, the last 12 months (to October 2026) were up
+3% on the 12 before, the same as TED overall. Ammunition and missiles (+27%), naval (+26%) and
+defence software (+18%) grew beyond noise; Norway (+58%), Portugal (+55%) and Lithuania (+43%)
+led the countries, and France (−19%) and the Netherlands (−18%) fell. Of 14 pre-registered
+event tests, two show a rise few other months match (drones around the Baltic after the
+September 2025 incursion; Polish security buying after the November 2025 rail sabotage), about
+what chance alone gives. Big policy moves (ReArm Europe, the German debt-brake reform, the NATO
+5% pledge) show no visible step in tender counts within 12 months. Details, forecasts and the
+artefact that nearly became a headline: [TRENDS.md](TRENDS.md).
+
 ## What would make it stronger
 
 - A second labeller on the test set, to measure agreement and settle borderline cases.

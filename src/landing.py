@@ -119,6 +119,7 @@ def render(f: dict, cfg: dict) -> str:
         for x in [
             e(author) if author else "",
             f'<a href="{e(repo)}/blob/main/docs/FINDING.md">The finding</a>' if repo else "",
+            '<a href="trends.html">Trends and events</a>',
             f'<a href="{e(repo)}/blob/main/FAILURES.md">Failures</a>' if repo else "",
             f'<a href="{e(repo)}">Source code</a>' if repo else "",
             f'<a href="{e(repo)}/blob/main/SPEC.md">Specification</a>' if repo else "",

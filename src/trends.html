@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ares · Trends</title>
+<meta name="description" content="Which European defence sectors and countries grew, whether news events moved tenders, and what the next six months look like.">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+  :root {
+    --bg: #060708; --panel: #0d0f11; --bone: #f2f1ed; --muted: rgba(242,241,237,.8); --faint: rgba(242,241,237,.52);
+    --line: rgba(242,241,237,.16); --line2: rgba(242,241,237,.09); --brass: #d6b54a; --ember: #3ff2a2; --down: #e07a5f;
+    --mono: "Geist Mono", ui-monospace, Menlo, monospace; --sans: Geist, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { background: var(--bg); }
+  body { background: var(--bg); color: var(--bone); font-family: var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; }
+  nav { max-width: 1060px; margin: 0 auto; padding: 26px clamp(16px, 5vw, 48px); display: flex; justify-content: space-between;
+    font: 500 11px var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--faint); }
+  nav a { text-decoration: none; } nav a:hover { color: var(--ember); } nav .wm { color: var(--bone); letter-spacing: .34em; font-weight: 400; }
+  main { max-width: 1060px; margin: 0 auto; padding: 0 clamp(16px, 5vw, 48px); }
+  .lead { padding: 56px 0 48px; border-bottom: 1px solid var(--line2); display: grid; grid-template-columns: 150px 1fr; gap: 0 32px; }
+  .lead .mark { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--faint); padding-top: 12px; }
+  .lead h1 { font-weight: 300; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.18; letter-spacing: -.015em; max-width: 26ch; }
+  .lead h1 em { font-style: normal; color: var(--ember); }
+  .lead p { grid-column: 2; color: var(--muted); font-size: 16px; line-height: 1.85; max-width: 66ch; margin-top: 22px; }
+  section.s { display: grid; grid-template-columns: 150px 1fr; gap: 0 32px; padding: 56px 0 48px; border-bottom: 1px solid var(--line2); min-width: 0; }
+  section.s > div { min-width: 0; }
+  .side { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--faint); line-height: 2; }
+  .side b { display: block; font-family: var(--mono); font-size: 12px; letter-spacing: .16em; color: var(--ember); font-weight: 500; line-height: 1; margin-bottom: 12px; }
+  .side h2 { font: inherit; color: var(--bone); letter-spacing: .2em; }
+  .txt { color: var(--muted); font-size: 15.5px; line-height: 1.8; max-width: 68ch; margin-bottom: 22px; }
+  .txt b { color: var(--bone); font-weight: 600; }
+  .note { font: 10.5px/1.7 var(--mono); color: var(--faint); margin-top: 14px; max-width: 80ch; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+  .tabs button, select { background: transparent; color: var(--muted); border: 1px solid var(--line); font: 500 10.5px var(--mono);
+    letter-spacing: .14em; text-transform: uppercase; padding: 8px 12px; cursor: pointer; }
+  select { background: var(--panel); max-width: 100%; }
+  .tabs button.on { background: var(--bone); color: var(--bg); border-color: var(--bone); }
+  .tabs button:hover { border-color: var(--ember); }
+  .bars { display: grid; grid-template-columns: 170px 1fr 58px 70px; gap: 7px 14px; font-size: 12.5px; align-items: center; font-family: var(--mono); }
+  .bars .c { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bars .t { height: 14px; position: relative; }
+  .bars .t .z { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--line); }
+  .bars .t .ci { position: absolute; top: 6px; height: 2px; background: var(--faint); opacity: .5; }
+  .bars .t i { position: absolute; top: 3px; height: 8px; background: var(--ember); opacity: .7; }
+  .bars .t i.neg { background: var(--down); }
+  .bars .p { color: var(--bone); text-align: right; font-variant-numeric: tabular-nums; }
+  .bars .n { color: var(--faint); text-align: right; font-variant-numeric: tabular-nums; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .cols h3 { font: 500 10.5px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--faint); margin-bottom: 14px; }
+  .chart { width: 100%; height: auto; display: block; }
+  .chart text { font: 10px var(--mono); fill: var(--faint); }
+  table.t { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+  table.t th { text-align: left; font: 500 10px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--faint);
+    padding: 0 10px 10px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  table.t td { padding: 10px 10px 10px 0; border-top: 1px solid var(--line2); color: var(--muted); vertical-align: top; }
+  table.t td.r, table.t th.r { text-align: right; }
+  table.t td b { color: var(--bone); font-weight: 500; }
+  table.t tr.hit td { color: var(--bone); } table.t tr.hit td:first-child { box-shadow: inset 2px 0 0 var(--ember); padding-left: 10px; }
+  table.t td small { display: block; color: var(--faint); font-size: 11.5px; margin-top: 3px; line-height: 1.5; }
+  .up { color: var(--ember) !important; } .dn { color: var(--down) !important; }
+  .scroll { overflow-x: auto; }
+  .story { border-left: 2px solid var(--ember); padding: 4px 0 4px 22px; margin: 6px 0 30px; max-width: 70ch; }
+  .story.warn { border-left-color: var(--brass); }
+  .story h4 { font: 500 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--bone); margin-bottom: 8px; }
+  .story p { color: var(--muted); font-size: 15px; line-height: 1.8; }
+  footer { max-width: 1060px; margin: 0 auto; padding: 40px clamp(16px, 5vw, 48px) 56px; color: var(--faint); font-size: 13px; line-height: 1.9; }
+  footer a { color: var(--muted); }
+  @media (max-width: 900px) {
+    .lead, section.s { grid-template-columns: 1fr; } .lead p { grid-column: 1; } .side { margin-bottom: 20px; }
+    .cols { grid-template-columns: 1fr; }
+    .bars { grid-template-columns: 128px 1fr 48px; } .bars .n { display: none; }
+    table.t .hide { display: none; }
+  }
+</style>
+</head>
+<body>
+<nav><a class="wm" href="index.html">Ares</a><span><a href="index.html">Findings</a> · <a href="explore.html">Explorer</a></span></nav>
+<main>
+  <div class="lead">
+    <div class="mark">Trends · exploratory</div>
+    <div><h1 id="headline">What grew in European defence procurement, and did the news move it?</h1></div>
+    <p id="intro"></p>
+  </div>
+
+  <section class="s" id="growth">
+    <div class="side"><b>01</b><h2>What grew</h2></div>
+    <div>
+      <p class="txt" id="growth-txt"></p>
+      <div class="tabs" id="pop-tabs"><button data-p="core" class="on">Defence core</button><button data-p="flagged">All flagged</button></div>
+      <div class="cols">
+        <div><h3>By sector</h3><div class="bars" id="bars-sector"></div></div>
+        <div><h3>By country</h3><div class="bars" id="bars-country"></div></div>
+      </div>
+      <p class="note">Bars: change in new procurements (one per procedure), last 12 months against the 12 before. Thin line: 95% interval. Scale clipped at ±100%.</p>
+      <h3 style="font:500 10.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin:34px 0 12px">Fastest-rising country × sector, and who drove it</h3>
+      <div class="scroll"><table class="t" id="risers"></table></div>
+    </div>
+  </section>
+
+  <section class="s" id="timeline">
+    <div class="side"><b>02</b><h2>Timeline</h2></div>
+    <div>
+      <p class="txt">Monthly new procurements in the defence core, with the events fixed in advance. Pick a sector or a country.</p>
+      <div class="tabs"><select id="series-pick" aria-label="Series"></select></div>
+      <svg class="chart" id="line" viewBox="0 0 760 280" role="img" aria-label="Monthly new procurements"></svg>
+      <p class="note">Thin line: monthly count. Bright line: 3-month average. Dashed lines: events; the ones expected to affect this series are bright.</p>
+    </div>
+  </section>
+
+  <section class="s" id="events">
+    <div class="side"><b>03</b><h2>Events</h2></div>
+    <div>
+      <p class="txt" id="events-txt"></p>
+      <div id="stories"></div>
+      <div class="scroll"><table class="t" id="ev"></table></div>
+      <p class="note" id="events-note"></p>
+    </div>
+  </section>
+
+  <section class="s" id="forecast">
+    <div class="side"><b>04</b><h2>Next 6 months</h2></div>
+    <div>
+      <p class="txt" id="fc-txt"></p>
+      <div class="tabs"><select id="fc-pick" aria-label="Forecast series"></select></div>
+      <svg class="chart" id="fc" viewBox="0 0 760 260" role="img" aria-label="Forecast"></svg>
+      <div class="scroll" style="margin-top:26px"><table class="t" id="fct"></table></div>
+      <p class="note">Skill: error reduction against "same month last year" in a rolling backtest (0 = no better). Growth/yr is only non-zero where a trend model beat the flat ones.</p>
+    </div>
+  </section>
+
+  <section class="s" id="limits">
+    <div class="side"><b>05</b><h2>Limits</h2></div>
+    <div>
+      <p class="txt">Counts of procedures, not money: one tank contract and one boot contract count the same. Under three years of data, so an event test has 10 to 16 placebo months and its p-value cannot drop below about 0.06. Tender notices trail decisions by months or years, so a policy can be real and still invisible here. Sectors come from CPV codes and a handful of title words; buyers code inconsistently. Everything on this page was added after the main results (SPEC.md, amendment A24) and is exploratory.</p>
+    </div>
+  </section>
+</main>
+<footer id="foot"><a href="index.html">Ares</a> · <a href="https://github.com/FranciscoPecora/ares/blob/main/docs/TRENDS.md">Full tables</a> · <a href="https://github.com/FranciscoPecora/ares/blob/main/eval/events.yaml">Frozen event list</a> · Public data from TED. Derived counts only.</footer>
+
+<script>
+const NS = "http://www.w3.org/2000/svg";
+const pc = x => (x >= 0 ? "+" : "−") + Math.abs(Math.round(100 * x)) + "%";
+const nice = s => s.replace(/_/g, " ");
+const C = {AUT:"Austria",BEL:"Belgium",BGR:"Bulgaria",HRV:"Croatia",CYP:"Cyprus",CZE:"Czechia",DNK:"Denmark",EST:"Estonia",FIN:"Finland",FRA:"France",DEU:"Germany",GRC:"Greece",HUN:"Hungary",IRL:"Ireland",ITA:"Italy",LVA:"Latvia",LTU:"Lithuania",LUX:"Luxembourg",MLT:"Malta",NLD:"Netherlands",POL:"Poland",PRT:"Portugal",ROU:"Romania",SVK:"Slovakia",SVN:"Slovenia",ESP:"Spain",SWE:"Sweden",NOR:"Norway",CHE:"Switzerland",ISL:"Iceland"};
+const cn = c => C[c] || c;
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e; }
+function h(s) { return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+fetch("trends.json").then(r => r.json()).then(D => {
+  const G = D.growth, months = D.months;
+  document.getElementById("intro").innerHTML =
+    `New tender calls and direct awards on TED, ${months[0]} to ${months[months.length - 1]}, counted once per procedure. ` +
+    `Main set: the <b>defence core</b>, ${D.n.toLocaleString()} procedures bought by defence or security authorities. ` +
+    `Events and their expected effects were fixed in a public file before any number was computed.`;
+  document.getElementById("growth-txt").innerHTML =
+    `Last 12 months (${G.recent[0]} to ${G.recent[1]}) against the 12 before. The defence core moved ${pc(G.total.change)} ` +
+    `(${G.total.earlier.toLocaleString()} to ${G.total.recent.toLocaleString()}); all TED tenders, defence or not, moved ${pc(G.ted_change)}. ` +
+    `Sectors and countries with a thin line entirely right of zero grew beyond noise.`;
+
+  // ---- growth bars
+  function bars(id, rows, key, label) {
+    const box = document.getElementById(id); box.innerHTML = "";
+    const X = v => 50 + 50 * Math.max(-1, Math.min(1, v));
+    rows.forEach(r => {
+      const a = X(Math.min(0, r.change)), b = X(Math.max(0, r.change));
+      const lo = X(r.ci95[0]), hi = X(r.ci95[1]);
+      box.insertAdjacentHTML("beforeend",
+        `<div class="c" title="${h(label(r[key]))}">${h(label(r[key]))}</div>` +
+        `<div class="t"><span class="z"></span><span class="ci" style="left:${lo}%;width:${hi - lo}%"></span>` +
+        `<i class="${r.change < 0 ? "neg" : ""}" style="left:${a}%;width:${Math.max(b - a, .4)}%"></i></div>` +
+        `<div class="p ${r.ci95[0] > 0 ? "up" : r.ci95[1] < 0 ? "dn" : ""}">${pc(r.change)}</div>` +
+        `<div class="n">${r.earlier}→${r.recent}</div>`);
+    });
+  }
+  function drawGrowth(p) {
+    const g = p === "core" ? G : D.flagged.growth;
+    bars("bars-sector", g.sector, "sector", nice);
+    bars("bars-country", g.country.filter(r => Math.max(r.recent, r.earlier) >= 40), "country", cn);
+  }
+  document.querySelectorAll("#pop-tabs button").forEach(b => b.onclick = () => {
+    document.querySelectorAll("#pop-tabs button").forEach(x => x.classList.toggle("on", x === b)); drawGrowth(b.dataset.p);
+  });
+  drawGrowth("core");
+  const drv = {}; G.drivers.forEach(d => drv[d.country + d.sector] = d.buyers);
+  const rs = G.country_sector.filter(r => r.ci95[0] > 0).slice(0, 8);
+  document.getElementById("risers").innerHTML =
+    `<tr><th>Country</th><th>Sector</th><th class="r">Before</th><th class="r">Last 12 m</th><th class="r">Change</th><th class="hide">Biggest added buyers</th></tr>` +
+    rs.map(r => `<tr><td><b>${cn(r.country)}</b></td><td>${nice(r.sector)}</td><td class="r">${r.earlier}</td><td class="r">${r.recent}</td>` +
+      `<td class="r up">${pc(r.change)}</td><td class="hide">${(drv[r.country + r.sector] || []).map(b => `${h(b.buyer)} <span style="color:var(--faint)">${b.earlier}→${b.recent}</span>`).join("<br>")}</td></tr>`).join("");
+
+  // ---- timeline
+  const S = D.series, pick = document.getElementById("series-pick");
+  pick.innerHTML = `<option value="all|all">All defence core</option>` +
+    `<optgroup label="Sectors">${Object.keys(S.sector).map(s => `<option value="sector|${s}">${nice(s)}</option>`).join("")}</optgroup>` +
+    `<optgroup label="Countries">${Object.keys(S.country).map(c => `<option value="country|${c}">${cn(c)}</option>`).join("")}</optgroup>`;
+  const evs = D.events.filter((e, i, a) => a.findIndex(x => x.id === e.id) === i);
+  const mIndex = d => months.indexOf(d.slice(0, 7));
+  function relevant(e, kind, key) {
+    const same = D.events.filter(x => x.id === e.id);
+    if (kind === "all") return same.some(x => x.sector === "all");
+    if (kind === "sector") return same.some(x => x.sector === key || x.sector === "all");
+    return e.countries === "all" || e.countries.includes(key);
+  }
+  function line(svg, ys, opts) {
+    svg.innerHTML = "";
+    const W = 760, H = +svg.getAttribute("viewBox").split(" ")[3], L = 40, R = 10, T = 14, B = 26;
+    const n = opts.n || ys.length, max = Math.max(...(opts.max || ys)) * 1.12 || 1;
+    const x = i => L + (W - L - R) * i / (n - 1), y = v => T + (H - T - B) * (1 - v / max);
+    for (let k = 0; k <= 4; k++) {
+      const v = max * k / 4; el("line", {x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: "rgba(242,241,237,.07)"}, svg);
+      el("text", {x: L - 6, y: y(v) + 3, "text-anchor": "end"}, svg).textContent = Math.round(v);
+    }
+    (opts.labels || months).forEach((m, i) => { if (m.endsWith("-01")) el("text", {x: x(i), y: H - 8, "text-anchor": "middle"}, svg).textContent = m.slice(0, 4); });
+    return {x, y, W, H, T, B};
+  }
+  function drawLine() {
+    const [kind, key] = pick.value.split("|");
+    const ys = kind === "all" ? S.all : S[kind][key];
+    const svg = document.getElementById("line"), g = line(svg, ys, {});
+    evs.forEach(e => {
+      const i = mIndex(e.date); if (i < 0) return;
+      const on = relevant(e, kind, key);
+      el("line", {x1: g.x(i), x2: g.x(i), y1: g.T, y2: g.H - g.B, stroke: on ? "#3ff2a2" : "rgba(242,241,237,.18)", "stroke-dasharray": "3 4"}, svg);
+      if (on) { const t = el("text", {x: g.x(i) + 4, y: g.T + 10 + 12 * (evs.indexOf(e) % 4)}, svg); t.textContent = nice(e.id); t.style.fill = "#3ff2a2"; }
+    });
+    el("polyline", {points: ys.map((v, i) => `${g.x(i)},${g.y(v)}`).join(" "), fill: "none", stroke: "rgba(242,241,237,.35)", "stroke-width": 1}, svg);
+    const avg = ys.map((v, i) => i < 2 ? null : (ys[i] + ys[i - 1] + ys[i - 2]) / 3);
+    el("polyline", {points: avg.map((v, i) => v == null ? "" : `${g.x(i)},${g.y(v)}`).join(" "), fill: "none", stroke: "#f2f1ed", "stroke-width": 2}, svg);
+  }
+  pick.onchange = drawLine; drawLine();
+
+  // ---- events
+  const meas = D.events.filter(e => e.status === "measured");
+  const hits = meas.filter(e => e.placebo_p <= 0.1 && e.net_change > 0);
+  document.getElementById("events-txt").innerHTML =
+    `${evs.length} events, each with the sectors and countries it should push up, written down before looking. ` +
+    `<b>${hits.length} of ${meas.length}</b> tests show a rise that few other months match. With this many tests and so little history, ` +
+    `that is about what chance alone produces, so read these as leads, not effects.`;
+  document.getElementById("stories").innerHTML =
+    `<div class="story warn"><h4>The link that wasn't</h4><p>On all flagged notices, Polish drone tenders looked up 475% after the September 2025 incursion. ` +
+    `Almost all of them were agricultural schools buying tractors and crop drones under a recovery-fund programme, coded with CPV 35613000, the only drone code there is, which sits in the defence division. ` +
+    `Counting only procedures by defence and security buyers removes them.</p></div>` +
+    hits.map(e => `<div class="story"><h4>${nice(e.id)} · ${nice(e.sector)}</h4><p>${h(e.what)}. In ${e.countries === "all" ? "all countries" : e.countries.map(cn).join(", ")}, ` +
+      `${nice(e.sector)} procedures went from ${e.before_per_month.toFixed(1)} to ${e.after_per_month.toFixed(1)} a month (${pc(e.raw_change)}; ${pc(e.net_change)} net of the control). ` +
+      `Placebo p ${e.placebo_p.toFixed(2)}, the lowest this test allows. Few notices, so a handful of tenders makes the difference.</p></div>`).join("");
+  document.getElementById("ev").innerHTML =
+    `<tr><th>Event</th><th>Sector</th><th class="r">Before /m</th><th class="r">After /m</th><th class="r">Raw</th><th class="r">Net</th><th class="r">p</th></tr>` +
+    D.events.map(e => {
+      const head = `<td><b>${nice(e.id)}</b> <span style="color:var(--faint)">${e.date}</span><small>${h(e.what)} · <a href="${h(e.source)}" rel="noopener">source</a></small></td><td>${nice(e.sector)}<small>${e.countries === "all" ? "all countries" : e.countries.join(" ")} · months +${e.window[0]}..+${e.window[1]}</small></td>`;
+      if (e.status !== "measured") return `<tr>${head}<td class="r">${e.before_per_month.toFixed(1)}</td><td colspan="4" class="r" style="color:var(--faint)">too early: ${e.after_months_available} of ${e.window[1]} months</td></tr>`;
+      const hit = e.placebo_p <= 0.1 && e.net_change > 0;
+      return `<tr class="${hit ? "hit" : ""}">${head}<td class="r">${e.before_per_month.toFixed(1)}</td><td class="r">${e.after_per_month.toFixed(1)}</td>` +
+        `<td class="r">${pc(e.raw_change)}</td><td class="r ${e.net_change > 0 ? "up" : "dn"}">${pc(e.net_change)}</td><td class="r">${e.placebo_p.toFixed(2)}</td></tr>`;
+    }).join("");
+  document.getElementById("events-note").textContent =
+    "Raw: monthly procedures after the event against the 12 months before. Net: minus the same change in a control (the same sector in other countries, or all non-defence TED tenders). p: share of other months that, used as a fake event date, give a net change at least as large.";
+
+  // ---- forecast
+  const F = D.forecast, fp = document.getElementById("fc-pick");
+  const grow = Object.entries(F.sector).filter(([, x]) => x.model === "poisson_trend_season" && x.skill_vs_naive > 0 && x.growth_per_year > 0);
+  document.getElementById("fc-txt").innerHTML =
+    `Three simple models compete per series in a rolling backtest; the winner forecasts ${F.all.months[0]} to ${F.all.months[F.all.months.length - 1]}. ` +
+    `The defence core as a whole: ${Math.round(F.all.mean.reduce((a, b) => a + b)).toLocaleString()} procedures expected (80% band ${Math.round(F.all.lo80.reduce((a, b) => a + b)).toLocaleString()} to ${Math.round(F.all.hi80.reduce((a, b) => a + b)).toLocaleString()}). ` +
+    (grow.length ? `Sectors where a trend beat the flat models: ${grow.map(([s, x]) => `<b>${nice(s)}</b> (${pc(x.growth_per_year)} a year)`).join(", ")}. Elsewhere no growth is detectable beyond noise.` : "");
+  fp.innerHTML = `<option value="all|all">All defence core</option>` +
+    `<optgroup label="Sectors">${Object.keys(F.sector).map(s => `<option value="sector|${s}">${nice(s)}</option>`).join("")}</optgroup>` +
+    `<optgroup label="Countries">${Object.keys(F.country).map(c => `<option value="country|${c}">${cn(c)}</option>`).join("")}</optgroup>`;
+  function drawFc() {
+    const [kind, key] = fp.value.split("|");
+    const f = kind === "all" ? F.all : F[kind][key];
+    const hist = kind === "all" ? S.all : (S[kind] && S[kind][key]) || [];
+    const labels = months.concat(f.months), n = labels.length, svg = document.getElementById("fc");
+    const g = line(svg, hist, {n, max: hist.concat(f.hi80), labels});
+    const o = hist.length - 1;
+    const band = f.hi80.map((v, j) => `${g.x(o + 1 + j)},${g.y(v)}`).concat(f.lo80.map((v, j) => `${g.x(o + 1 + j)},${g.y(v)}`).reverse());
+    el("polygon", {points: [`${g.x(o)},${g.y(hist[o])}`, ...band.slice(0, f.hi80.length), ...band.slice(f.hi80.length), `${g.x(o)},${g.y(hist[o])}`].join(" "), fill: "rgba(63,242,162,.14)"}, svg);
+    el("polyline", {points: hist.map((v, i) => `${g.x(i)},${g.y(v)}`).join(" "), fill: "none", stroke: "#f2f1ed", "stroke-width": 1.5}, svg);
+    el("polyline", {points: [`${g.x(o)},${g.y(hist[o])}`, ...f.mean.map((v, j) => `${g.x(o + 1 + j)},${g.y(v)}`)].join(" "), fill: "none", stroke: "#3ff2a2", "stroke-width": 2, "stroke-dasharray": "5 4"}, svg);
+  }
+  fp.onchange = drawFc; drawFc();
+  const rows = [["all", "All defence core", F.all], ...Object.entries(F.sector).map(([s, x]) => ["s", nice(s), x]), ...Object.entries(F.country).map(([c, x]) => ["c", cn(c), x])];
+  const sum = a => Math.round(a.reduce((p, q) => p + q, 0));
+  document.getElementById("fct").innerHTML =
+    `<tr><th>Series</th><th class="hide">Model</th><th class="r">Skill</th><th class="r">Next 6 m</th><th class="r hide">80% band</th><th class="r">Growth/yr</th></tr>` +
+    rows.map(([, name, x]) => `<tr><td><b>${h(name)}</b></td><td class="hide">${nice(x.model)}</td><td class="r">${x.skill_vs_naive.toFixed(2)}</td>` +
+      `<td class="r">${sum(x.mean).toLocaleString()}</td><td class="r hide">${sum(x.lo80).toLocaleString()}–${sum(x.hi80).toLocaleString()}</td>` +
+      `<td class="r ${x.model === "poisson_trend_season" ? (x.growth_per_year > 0 ? "up" : "dn") : ""}">${x.model === "poisson_trend_season" ? pc(x.growth_per_year) : "0"}</td></tr>`).join("");
+});
+</script>
+</body>
+</html>

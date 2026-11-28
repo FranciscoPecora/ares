@@ -1,0 +1,8 @@
+{
+ "model": "claude-opus-5-5",
+ "random_audited": 60,
+ "random_right": 53,
+ "passed": false,
+ "h2_pairs": 36,
+ "h2_blind_agreement": 29
+}

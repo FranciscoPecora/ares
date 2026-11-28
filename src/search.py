@@ -159,14 +159,14 @@ def pool() -> None:
     pool_page()
 
 
-def pool_page(h2: bool = False) -> None:
+def pool_page(h2: bool = False, pool=None, out_name: str | None = None) -> None:
     """(Re)build the judging page from the frozen pool, with English translations if cached.
 
     h2=True keeps only the pairs H2 needs: Spanish/Portuguese queries x German/Polish notices.
     """
     from src.translate import cached
 
-    rows = pl.read_csv(POOL, infer_schema_length=0)
+    rows = pl.read_csv(pool or POOL, infer_schema_length=0)
     ids = rows["publication_number"].unique().to_list()
     shown = corpus("full").filter(pl.col("publication_number").is_in(ids)).select(SHOWN)
     qs = {q["id"]: q for q in queries()}
@@ -184,7 +184,7 @@ def pool_page(h2: bool = False) -> None:
         r["en"] = en.get(r["publication_number"])
     data = json.dumps(items, default=str, ensure_ascii=False)
     safe = data.replace("<", "\\u003c").replace("\u2028", " ").replace("\u2029", " ")
-    out = DATA / ("label/retrieval-h2.html" if h2 else "label/retrieval.html")
+    out = DATA / "label" / (out_name or ("retrieval-h2.html" if h2 else "retrieval.html"))
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text((ROOT / "src/judge.html").read_text().replace("__ROWS__", safe))
     nq = len({r["query_id"] for r in items})

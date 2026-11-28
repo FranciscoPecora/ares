@@ -105,6 +105,11 @@
   .bars .p { color: var(--bone); text-align: right; font-variant-numeric: tabular-nums; }
   .bars .n { color: var(--faint); text-align: right; font-variant-numeric: tabular-nums; }
   .note { font-size: 10.5px; color: var(--faint); margin-top: 14px; line-height: 1.7; max-width: 76ch; }
+  .tbar { display: grid; grid-template-columns: 170px 1fr 58px; gap: 8px 14px; font: 12.5px var(--mono); align-items: center; margin: 8px 0 30px; max-width: 620px; }
+  .tbar .c { color: var(--muted); } .tbar .p { color: var(--ember); text-align: right; font-variant-numeric: tabular-nums; }
+  .tbar .t { height: 8px; position: relative; } .tbar .t i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--ember); opacity: .6; }
+  .btn.line { background: transparent; color: var(--bone); border-color: var(--line); }
+  .btn.line:hover { border-color: var(--ember); color: var(--bg); background: var(--ember); }
   /* tables */
   table.log { width: 100%; border-collapse: collapse; font-size: 15px; }
   table.log td { padding: 13px 14px 13px 0; border-top: 1px solid var(--line2); vertical-align: top; line-height: 1.7; color: var(--muted); font-weight: 400; }
@@ -141,9 +146,9 @@
   }
   @media (max-width: 560px) {
     .figures { flex-wrap: nowrap; font-size: 9px; letter-spacing: .12em; } .figures > div { padding: 0 12px; }
-    .figures b { font-size: 20px; } .btn { padding: 12px 18px; } .actions .btn.ghost:not(:nth-child(2)) { display: none; }
+    .figures b { font-size: 20px; } .btn { padding: 12px 18px; } .actions .btn.src, .actions .btn.fnd { display: none; }
     .stage { gap: 24px; top: 8%; } .wordmark h1 { letter-spacing: .26em; margin-right: -.26em; }
-    .bars { grid-template-columns: 96px 1fr 44px; } .bars .n { display: none; }
+    .bars { grid-template-columns: 96px 1fr 44px; } .tbar { grid-template-columns: 120px 1fr 48px; } .bars .n { display: none; }
     table.log td:first-child { width: auto; white-space: normal; }
   }
   .btn, .figures, .legend, .readout, .lead .mark, .side, .row .id, .row .fig.pending,
@@ -161,7 +166,8 @@
     </div>
     <div class="actions">
       <a class="btn" href="explore.html"><span>Explore the tenders</span><span class="arrow">→</span></a>
-      <a class="btn ghost" href="#findings"><span>Findings</span></a>{{REPO_BUTTON}}
+      <a class="btn line" href="trends.html"><span>Trends</span></a>
+      <a class="btn ghost fnd" href="#findings"><span>Findings</span></a>{{REPO_BUTTON}}
     </div>
     <div class="figures">
       <div><b>{{N_NOTICES}}</b>notices</div>
@@ -206,8 +212,15 @@
     </div>
   </section>
 
+  <section class="s" id="trends">
+    <div class="side"><b>02</b><h2>Trends</h2></div>
+    <div>
+      {{TRENDS_BLOCK}}
+    </div>
+  </section>
+
   <section class="s" id="try">
-    <div class="side"><b>02</b><h2>Search</h2></div>
+    <div class="side"><b>03</b><h2>Search</h2></div>
     <div>
       <p class="txt">Searches TED's English titles. Results link to the original notice; the
         <a href="explore.html">explorer</a> adds a map and filters.</p>
@@ -217,7 +230,7 @@
   </section>
 
   <section class="s" id="method">
-    <div class="side"><b>03</b><h2>Method</h2></div>
+    <div class="side"><b>04</b><h2>Method</h2></div>
     <div>
       <p class="txt">Fixed in SPEC.md before any pipeline code. Later changes are listed in 06.</p>
       <table class="log">
@@ -231,7 +244,7 @@
   </section>
 
   <section class="s" id="built">
-    <div class="side"><b>04</b><h2>Build</h2></div>
+    <div class="side"><b>05</b><h2>Build</h2></div>
     <div>
       <table class="log">
         <tr><td>Ingestion</td><td>{{N_NOTICES}} TED notices and {{N_PLACSP}} Spanish platform tenders, resumable, gap-checked.</td><td class="tool">httpx · Parquet · DuckDB</td></tr>
@@ -247,7 +260,7 @@
   </section>
 
   <section class="s" id="misses">
-    <div class="side"><b>05</b><h2>Known failures</h2></div>
+    <div class="side"><b>06</b><h2>Known failures</h2></div>
     <div>
       <div class="inc"><div class="h"><span>F-01</span>Supplier matching below target</div>
         <div class="st">open · F1 {{SUP_F1}} against 0.90 · exact-name baseline {{SUP_BASE}}</div>
@@ -263,7 +276,7 @@
   </section>
 
   <section class="s" id="amendments">
-    <div class="side"><b>06</b><h2>Amendments</h2></div>
+    <div class="side"><b>07</b><h2>Amendments</h2></div>
     <div>
       <p class="txt">Changes to SPEC.md after 24 November 2026, in order. The note after each says when it was made.</p>
       <ol class="amend">{{AMENDMENTS}}</ol>

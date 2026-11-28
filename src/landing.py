@@ -77,9 +77,7 @@ def render(f: dict, cfg: dict) -> str:
             "for classifier precision in each stratum.</div>"
         )
     else:
-        headline = (
-            "How many of Europe's defence tenders sit <em>outside CPV 35</em>?"
-        )
+        headline = "How many of Europe's defence tenders sit <em>outside CPV 35</em>?"
         h1 = (
             '<div class="fig pending">pending<br>due 30 Nov</div><div class="what"><b>Share of '
             "defence-relevant notices with no CPV 35 code</b>600 notices labelled by hand; the "

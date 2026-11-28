@@ -180,7 +180,7 @@
     <div class="figures">
       <div><b>2,490,139</b>notices</div>
       <div><b>24</b>languages</div>
-      <div><b>26,634</b>Spanish defence tenders off TED</div>
+      <div><b>64%</b>outside CPV 35</div>
     </div>
   </div>
   <div class="legend">
@@ -197,7 +197,7 @@
 <main class="doc">
   <div class="lead">
     <div class="mark">Ares · Nov 2026</div>
-    <p class="q">How many of Europe's defence tenders sit <em>outside CPV 35</em>?</p>
+    <p class="q"><em>64%</em> of Europe's defence-relevant tenders carry no defence code.</p>
     <p class="body">Market trackers find European defence tenders by filtering on CPV division 35, "security,
       fire-fighting, police and defence equipment". Ares counts the defence tenders that filter misses.
       Source: every notice on TED, the EU's procurement journal, from 1 January 2024 to 24 November 2026,
@@ -208,7 +208,7 @@
   <section class="s" id="findings">
     <div class="side"><b>§1</b><h2>Findings</h2></div>
     <div>
-      <div class="row"><div class="id">H1<small>target ≥ 20%</small></div><div class="fig pending">pending<br>due 30 Nov</div><div class="what"><b>Share of defence-relevant notices with no CPV 35 code</b>600 notices labelled by hand; the estimate is corrected for classifier precision in each stratum.</div></div>
+      <div class="row"><div class="id">H1<small>target ≥ 20%</small></div><div class="fig e">64%</div><div class="what"><b>of defence-relevant notices sit outside CPV 35</b>95% interval 53% to 74%, corrected for classifier precision in each stratum.</div></div>
       <div class="row"><div class="id">H2<small>target ≥ 75%</small></div><div class="fig pending">pending<br>due 30 Nov</div><div class="what"><b>Spanish or Portuguese query, German or Polish match in the top 10</b>40 queries; 1,572 results judged by hand.</div></div>
       <div class="row"><div class="id">ES<small>own table</small></div><div class="fig e">87%</div>
         <div class="what"><b>of Spanish defence-ministry tenders are below the EU threshold</b>29,543 tenders from
@@ -238,7 +238,7 @@
       <p class="txt">Fixed in SPEC.md before any pipeline code. Later changes are listed in §6.</p>
       <table class="log">
         <tr><td class="k">I</td><td>Collect</td><td>2,490,139 notices from the TED API, one window per day, each window checked against the server's own count.</td></tr>
-        <tr><td class="k">II</td><td>Seed</td><td>52,398 notices carry a defence code, fall under the defence directive, or come from one of 231 defence buyers reviewed by hand.</td></tr>
+        <tr><td class="k">II</td><td>Seed</td><td>57,585 notices carry a defence code, fall under the defence directive, or come from one of 231 defence buyers reviewed by hand.</td></tr>
         <tr><td class="k">III</td><td>Expand</td><td>Every eForms notice embedded with bge-m3; the 20,000 closest to 256 seed centroids, with no defence code, form the expansion.</td></tr>
         <tr><td class="k">IV</td><td>Label</td><td>600 notices, 150 · 150 · 300 across the three strata, labelled by hand to a written guideline, blind to every model. The newest 202 are the test set.</td></tr>
         <tr><td class="k">V</td><td>Estimate</td><td>Classifier positives per stratum, each weighted by its precision on the test set; 2,000 bootstrap draws give the 95% interval.</td></tr>

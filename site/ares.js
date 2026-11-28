@@ -118,8 +118,8 @@
 
   function TenderMap(canvas, opts) {
     const ctx = canvas.getContext("2d");
-    const o = Object.assign({ lens: false, lensR: 120, brass: "#c9a24a", ember: "#3ff2a2",
-      line: "rgba(235,228,211,.13)", pad: 0.04, box: null, seed: 11 }, opts || {});
+    const o = Object.assign({ lens: false, lensR: 120, brass: "#d6b54a", ember: "#3ff2a2",
+      line: "rgba(242,241,237,.18)", pad: 0.04, box: null, seed: 11 }, opts || {});
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (still) o.lens = false; // no searchlight without motion: show every square
     let W = 0, H = 0, dpr = 1, list = [], counts = [], maxDots = 4000, geo = null, byC = {};
@@ -182,15 +182,16 @@
         const dim = selected && d.c !== selected ? 0.3 : 1;
         const hot = hoverC && d.c === hoverC ? 1.25 : 1;
         if (d.o) {
-          let a = 0.9;
+          // Same size and opacity as brass, so the eye reads the real two-to-one ratio.
+          let a = 0.58;
           if (o.lens) {
             const q = (x - lx) ** 2 + (y - ly) ** 2;
-            a = q < R2 ? 0.3 + 0.7 * (1 - q / R2) ** 0.5 : 0.05;
+            a = q < R2 ? 0.3 + 0.45 * (1 - q / R2) ** 0.5 : 0.05;
           }
           ctx.globalAlpha = Math.min(1, a * dim * hot); ctx.fillStyle = o.ember;
-          ctx.fillRect(x - sz / 2, y - sz / 2, sz * 1.1, sz * 1.1);
+          ctx.fillRect(x - sz / 2, y - sz / 2, sz, sz);
         } else {
-          ctx.globalAlpha = Math.min(1, 0.62 * dim * hot); ctx.fillStyle = o.brass;
+          ctx.globalAlpha = Math.min(1, 0.58 * dim * hot); ctx.fillStyle = o.brass;
           ctx.fillRect(x - sz / 2, y - sz / 2, sz, sz);
         }
       }

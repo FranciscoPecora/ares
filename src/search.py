@@ -225,6 +225,10 @@ def score() -> None:
                 }
             )
     df = pl.DataFrame(per)
+    audit = ROOT / "eval/retrieval_audit.json"
+    if audit.exists() and not json.loads(audit.read_text())["passed"]:
+        # A22: the grades outside H2 failed their audit, so nDCG and recall are not reported.
+        df = df.with_columns(ndcg10=pl.lit(None, pl.Float64), recall10=pl.lit(None, pl.Float64))
     df.write_csv(ROOT / "eval/retrieval_per_query.csv")
     summary = (
         df.group_by("system", "lang")

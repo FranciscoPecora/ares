@@ -193,7 +193,35 @@ def freshness() -> list[str]:
     out = ["## Freshness and reliability", ""]
     if not rows:
         return out + ["Pending: starts when the daily job runs on GitHub.", ""]
-    return out + [f"Daily runs logged: {len(rows)}. Latest: {rows[-1]}", ""]
+    import datetime as dt
+
+    days = sorted({dt.date.fromisoformat(r["run_date"]) for r in rows if r["status"] == "ok"})
+    streak = 1 if days else 0
+    for a, b in zip(reversed(days[:-1]), reversed(days[1:]), strict=True):
+        if (b - a).days != 1:
+            break  # a day with no successful run breaks the streak
+        streak += 1
+    last = rows[-1]
+    share = float(last["share"]) if last.get("share") else None
+    return out + [
+        f"Daily job (GitHub Actions, 12:30 Brussels): {len(rows)} run{'s' * (len(rows) != 1)} "
+        f"logged, first "
+        f"{rows[0]['run_date']}, latest {last['run_date']}.",
+        "",
+        "| Measure | Target | Now |",
+        "|---|---|---|",
+        f"| Reliability: consecutive successful runs | 30 | {streak} (still running) |",
+        "| Freshness: notices ingested within 24 h | 95% | "
+        + (
+            f"{pct(share)} of {last['notices']} notices |"
+            if share is not None
+            else "no notices yet (TED publishes Monday to Friday) |"
+        ),
+        "",
+        "Only successful runs append a row, so a day without one breaks the streak. Freshness "
+        "counts publication dates since the first run.",
+        "",
+    ]
 
 
 def main() -> None:

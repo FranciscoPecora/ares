@@ -64,8 +64,8 @@ Fastest-rising country and sector pairs (at least 30 notices in one of the two y
 | Country | Sector | Before | Last 12 m | Change | Biggest added buyers |
 |---|---|---:|---:|---:|---|
 | ROU | cyber_software | 17 | 32 | +86% | UM 02499 BUCURESTI (4→18); Direcția Generală de Protecție Internă (0→5); Ministerul Apărării - Unitatea Militară 02499 București (0→2) |
-| NOR | cyber_software | 41 | 74 | +80% | FORSVARSMATERIELL (20→59); STATENS GRADERTE PLATTFORMTJENESTER (0→2); Forsvarsmateriell (0→1) |
-| NOR | construction_infra | 69 | 95 | +37% | Forsvarsbygg (54→86); Norwegian Defense Material Agency (0→1); Norwegian Nuclear Decommissioning (NND) (0→1) |
+| NOR | cyber_software | 41 | 74 | +80% | FORSVARSMATERIELL (20→59); STATENS GRADERTE PLATTFORMTJENESTER (0→2); Norwegian Defence Materiel Agency (1→2) |
+| NOR | construction_infra | 69 | 95 | +37% | Forsvarsbygg (54→86); Norwegian Nuclear Decommissioning (NND) (0→1); Norwegian Defense Material Agency (0→1) |
 | POL | maintenance_repair | 140 | 187 | +33% | Agencja Mienia Wojskowego (13→24); 1 REGIONALNA BAZA LOGISTYCZNA (7→15); 3 Regionalna Baza Logistyczna (3→9) |
 
 Clearest falls: ESP maintenance_repair -29%; FRA maintenance_repair -30%; DEU training_simulation -34%; SVN maintenance_repair -41%.

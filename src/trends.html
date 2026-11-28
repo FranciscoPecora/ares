@@ -65,6 +65,9 @@
   table.t td small { display: block; color: var(--faint); font-size: 11.5px; margin-top: 3px; line-height: 1.5; }
   .up { color: var(--ember) !important; } .dn { color: var(--down) !important; }
   .scroll { overflow-x: auto; }
+  .key { display: none; font: 11px/1.8 var(--mono); color: var(--faint); margin-top: 10px; }
+  .key span { margin-right: 14px; white-space: nowrap; } .key b { font-weight: 500; margin-right: 5px; }
+  .key .on { color: var(--ember); }
   .story { border-left: 2px solid var(--ember); padding: 4px 0 4px 22px; margin: 6px 0 30px; max-width: 70ch; }
   .story.warn { border-left-color: var(--brass); }
   .story h4 { font: 500 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--bone); margin-bottom: 8px; }
@@ -109,7 +112,8 @@
       <p class="txt">Monthly new procurements in the defence core, with the events fixed in advance. Pick a sector or a country.</p>
       <div class="tabs"><select id="series-pick" aria-label="Series"></select></div>
       <svg class="chart" id="line" viewBox="0 0 760 280" role="img" aria-label="Monthly new procurements"></svg>
-      <p class="note">Thin line: monthly count. Bright line: 3-month average. Dashed lines: events; the ones expected to affect this series are bright.</p>
+      <div class="key" id="line-key"></div>
+      <p class="note">Thin line: monthly count. Bright line: 3-month average. Dashed lines: events, labelled above the chart; green ones were expected to affect this series. Hover a label for the date and what happened.</p>
     </div>
   </section>
 
@@ -209,7 +213,7 @@ fetch("trends.json").then(r => r.json()).then(D => {
   }
   function line(svg, ys, opts) {
     svg.innerHTML = "";
-    const W = 760, H = +svg.getAttribute("viewBox").split(" ")[3], L = 40, R = 10, T = 14, B = 26;
+    const W = 760, H = +svg.getAttribute("viewBox").split(" ")[3], L = 40, R = 10, T = opts.top || 14, B = 26;
     const n = opts.n || ys.length, max = Math.max(...(opts.max || ys)) * 1.12 || 1;
     const x = i => L + (W - L - R) * i / (n - 1), y = v => T + (H - T - B) * (1 - v / max);
     for (let k = 0; k <= 4; k++) {
@@ -219,21 +223,52 @@ fetch("trends.json").then(r => r.json()).then(D => {
     (opts.labels || months).forEach((m, i) => { if (m.endsWith("-01")) el("text", {x: x(i), y: H - 8, "text-anchor": "middle"}, svg).textContent = m.slice(0, 4); });
     return {x, y, W, H, T, B};
   }
+  const SHORT = {baltic_cables: "Baltic cables", rearm_europe: "ReArm Europe", germany_debt_brake: "German debt brake",
+    safe_adopted: "SAFE loans", nato_hague: "NATO 5%", poland_drones: "Drones over Poland", airport_drones: "Airport drones",
+    poland_rail_sabotage: "Rail sabotage", leipzig_drone: "Leipzig drone"};
+  // Put each event label in the first row where it does not overlap the labels already placed.
+  function placeLabels(items, x0, x1) {
+    const rows = [];
+    items.sort((a, b) => a.x - b.x).forEach(it => {
+      const w = it.text.length * it.cw + 6;
+      let left = it.x + 4, anchor = "start";
+      if (left + w > x1) { left = it.x - 4 - w; anchor = "end"; }
+      let r = rows.findIndex(end => left >= end + 8);
+      if (r < 0) { r = rows.length; rows.push(-1e9); }
+      rows[r] = left + w; Object.assign(it, {row: r, anchor});
+    });
+    return rows.length;
+  }
   function drawLine() {
     const [kind, key] = pick.value.split("|");
     const ys = kind === "all" ? S.all : S[kind][key];
-    const svg = document.getElementById("line"), g = line(svg, ys, {});
-    evs.forEach(e => {
-      const i = mIndex(e.date); if (i < 0) return;
-      const on = relevant(e, kind, key);
-      el("line", {x1: g.x(i), x2: g.x(i), y1: g.T, y2: g.H - g.B, stroke: on ? "#3ff2a2" : "rgba(242,241,237,.18)", "stroke-dasharray": "3 4"}, svg);
-      if (on) { const t = el("text", {x: g.x(i) + 4, y: g.T + 10 + 12 * (evs.indexOf(e) % 4)}, svg); t.textContent = nice(e.id); t.style.fill = "#3ff2a2"; }
+    const svg = document.getElementById("line"), n = ys.length, L = 40, R = 10;
+    const xOf = i => L + (760 - L - R) * i / (n - 1);
+    // phones: the chart shrinks to under half size, so label with numbers and a key below
+    const compact = svg.clientWidth < 600, fs = compact ? 20 : 10, step = compact ? 24 : 14;
+    const items = evs.map((e, k) => ({e, k: k + 1, i: mIndex(e.date), on: relevant(e, kind, key),
+      text: compact ? String(k + 1) : SHORT[e.id] || nice(e.id)}))
+      .filter(it => it.i >= 0).map(it => ({...it, x: xOf(it.i)}));
+    const keyBox = document.getElementById("line-key");
+    keyBox.style.display = compact ? "block" : "none";
+    keyBox.innerHTML = compact ? items.map(it => `<span class="${it.on ? "on" : ""}"><b>${it.k}</b>${h(SHORT[it.e.id] || nice(it.e.id))}</span>`).join(" ") : "";
+    items.forEach(it => it.cw = fs * 0.61);
+    const nrows = placeLabels(items, L, 760 - R), band = fs + 2 + step * (nrows - 1) + 6;
+    svg.setAttribute("viewBox", `0 0 760 ${250 + band}`);
+    const g = line(svg, ys, {top: band + 8});
+    items.forEach(it => {
+      const col = it.on ? "#3ff2a2" : "rgba(242,241,237,.42)", ly = fs + 2 + step * it.row;
+      el("line", {x1: it.x, x2: it.x, y1: ly + 3, y2: g.H - g.B, stroke: it.on ? "#3ff2a2" : "rgba(242,241,237,.18)", "stroke-dasharray": "3 4"}, svg);
+      const t = el("text", {x: it.anchor === "end" ? it.x - 4 : it.x + 4, y: ly, "text-anchor": it.anchor}, svg);
+      t.textContent = it.text; t.style.fill = col; t.style.fontSize = fs + "px";
+      el("title", {}, t).textContent = `${it.e.date} · ${it.e.what}`;
     });
     el("polyline", {points: ys.map((v, i) => `${g.x(i)},${g.y(v)}`).join(" "), fill: "none", stroke: "rgba(242,241,237,.35)", "stroke-width": 1}, svg);
     const avg = ys.map((v, i) => i < 2 ? null : (ys[i] + ys[i - 1] + ys[i - 2]) / 3);
     el("polyline", {points: avg.map((v, i) => v == null ? "" : `${g.x(i)},${g.y(v)}`).join(" "), fill: "none", stroke: "#f2f1ed", "stroke-width": 2}, svg);
   }
   pick.onchange = drawLine; drawLine();
+  let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(drawLine, 150); });
 
   // ---- events
   const meas = D.events.filter(e => e.status === "measured");

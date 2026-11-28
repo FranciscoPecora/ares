@@ -1,0 +1,87 @@
+# Finding: most European defence tenders sit outside CPV 35
+
+Ares, November 2026. Questions, estimator and targets fixed in [SPEC.md](../SPEC.md) on
+24 November 2026, before any notice was labelled. Every number below is generated from `eval/`
+into [RESULTS.md](RESULTS.md); later changes to the plan are listed as amendments in SPEC.md.
+
+## The answer
+
+Market trackers and analysts find European defence tenders by filtering TED, the EU's
+procurement journal, on CPV division 35 ("security, fire-fighting, police and defence
+equipment"). That filter misses most of them.
+
+**64% of defence-relevant notices on TED carry no CPV 35 code** (95% interval 53% to 74%).
+H1 asked for at least 20%: **met**, by a wide margin. Even against every defence-related code
+the project knows (A9), 55% (45% to 64%) carry none.
+
+Population: all 2,490,139 TED notices published from 1 January 2024 to 24 November 2026, in
+24 languages; the estimate covers the 2,461,216 eForms notices.
+
+## What "defence-relevant" means here
+
+The labelling guideline ([docs/labelling_guideline.md](labelling_guideline.md)) counts a notice
+as defence-relevant when it is bought for armed forces or state security forces (armed forces,
+national police, border guard, coast guard, intelligence, customs enforcement) and is specific
+to that use, or is dual-use. That includes the support a military runs on: maintenance and
+repair, construction on bases, vehicles and parts, transport, fuel, software and
+communications. Generic goods (food, office supplies) are not defence-relevant whatever the
+buyer.
+
+This is deliberately the defence market as a whole, not weapons alone. A reader who thinks of
+defence procurement as weapons and ammunition should expect a lower share under that narrower
+definition.
+
+## Why the code misses them
+
+CPV 35 is an equipment division. Buyers code everything else under the ordinary divisions. Of
+the 172 notices labelled defence-relevant by hand, 114 have no CPV 35 code; the most common
+divisions among them are repair and maintenance (50), transport (60), vehicles and parts (34),
+construction (45), fuel (09) and software (48). A frigate refit, a barracks renovation or tank
+spare parts are normally not coded 35.
+
+## How it was measured
+
+1. **Seed.** 87,300 notices carry a defence code, fall under the defence directive
+   (2009/81/EC), or come from one of 231 defence buyers reviewed by hand.
+2. **Expansion.** Every eForms notice was embedded with bge-m3; the 20,000 closest to 256 seed
+   centroids, with no defence code, form a third stratum.
+3. **Labels.** 600 notices (150 seed with CPV 35, 150 seed without, 300 expansion), labelled
+   by one person to a written guideline, blind to every model. The newest 202 are the test set,
+   scored once.
+4. **Estimate.** A logistic-regression classifier on the embeddings flags notices in each
+   stratum; each stratum's count is weighted by the classifier's precision on the test set.
+   2,000 stratified bootstrap draws give the interval.
+
+The correction matters because the classifier is imprecise (below). Its precision is similar
+inside and outside CPV 35 (0.56 and 0.51), so the share is stable even though many flagged
+notices are wrong.
+
+## Limits
+
+- **One labeller.** All relevance labels come from one person. No inter-annotator agreement
+  was measured, and the test set contains a few labels that look inconsistent with the
+  guideline ([FAILURES.md](../FAILURES.md)).
+- **An imprecise classifier.** Test precision 0.53 against a 0.90 target. The share is
+  corrected for it, but the country chart on the site shows raw flagged notices.
+- **Only what reaches TED.** Notices below the EU thresholds and contracts exempt under
+  Article 346 TFEU never appear. In Spain, the one national platform covered, 87% of
+  Ministry of Defence tenders are below the EU threshold and 90% have no TED notice
+  ([spain.md](spain.md)).
+- **Classifier misses outside the strata** (notices that are neither seed nor expansion) are
+  invisible to the estimate, so the true share is if anything higher.
+
+## Second question: search across languages
+
+H2 asked whether a Spanish or Portuguese query finds a relevant German or Polish notice in the
+top 10 at least 75% of the time. **Missed: 30%** (3 of 10 eligible queries, hybrid search).
+Dense search alone reached 50%; the keyword half of the hybrid adds noise across languages.
+An exploratory follow-up after the result (A23) translated the query before the keyword
+search: the hybrid rose to 40% on the same queries. Still short of the target; details in
+[FAILURES.md](../FAILURES.md).
+
+## What would make it stronger
+
+- A second labeller on the test set, to measure agreement and settle borderline cases.
+- A stronger classifier (an LLM rubric on a larger model, or the classifier and the rubric
+  combined), confirmed on a fresh, unseen test set.
+- National platforms beyond Spain, where most defence tenders by count actually appear.

@@ -5,7 +5,6 @@ __pycache__/
 .ruff_cache/
 .env
 .DS_Store
-site/data.json
 .claude/
 gold/supplier_pairs.csv
 gold/supplier_labels.json

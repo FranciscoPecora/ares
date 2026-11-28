@@ -50,6 +50,7 @@ def facts() -> dict:
     f["h"] = read(EVAL / "hidden_demand.json")
     f["ret"] = read(EVAL / "retrieval.json")
     f["sup"] = read(EVAL / "supplier_scores.json")
+    f["trends"] = read(EVAL / "trends.json")
     lab = 0
     for s in ("train", "test"):
         raw = read(ROOT / f"gold/labels-{s}.json")
@@ -74,6 +75,99 @@ def amendments() -> str:
         w = f" <i>· {html.escape(when)}</i>" if when else ""
         out.append(f"<li><b>{aid}</b>{html.escape(title)}{w}</li>")
     return "".join(out)
+
+
+COUNTRY = dict(
+    AUT="Austria",
+    BEL="Belgium",
+    BGR="Bulgaria",
+    HRV="Croatia",
+    CYP="Cyprus",
+    CZE="Czechia",
+    DNK="Denmark",
+    EST="Estonia",
+    FIN="Finland",
+    FRA="France",
+    DEU="Germany",
+    GRC="Greece",
+    HUN="Hungary",
+    IRL="Ireland",
+    ITA="Italy",
+    LVA="Latvia",
+    LTU="Lithuania",
+    LUX="Luxembourg",
+    MLT="Malta",
+    NLD="Netherlands",
+    POL="Poland",
+    PRT="Portugal",
+    ROU="Romania",
+    SVK="Slovakia",
+    SVN="Slovenia",
+    ESP="Spain",
+    SWE="Sweden",
+    NOR="Norway",
+    CHE="Switzerland",
+)
+
+
+def trends_block(t: dict | None) -> str:
+    """Landing teaser for trends.html: biggest clear risers and the event-test tally."""
+    btn = (
+        '<a class="btn line" href="trends.html"><span>Open trends</span>'
+        '<span class="arrow">→</span></a>'
+    )
+    if not t:
+        return '<p class="txt">Sector and country trends, events and forecasts: in progress.</p>'
+    g = t["growth"]
+    sec = [x for x in g["sector"] if x["ci95"][0] > 0]
+    cty = [x for x in g["country"] if x["ci95"][0] > 0]
+    meas = [e for e in t["events"] if e["status"] == "measured"]
+    hits = [e for e in meas if e["placebo_p"] <= 0.1 and e["net_change"] > 0]
+
+    def name(s):
+        return html.escape(s.replace("_", " "))
+
+    rows = []
+    if sec:
+        rows.append(
+            f'<div class="row"><div class="id">Sector<small>last 12 months</small></div>'
+            f'<div class="fig e">+{100 * sec[0]["change"]:.0f}%</div><div class="what"><b>'
+            f"{name(sec[0]['sector']).capitalize()}, the fastest clear riser</b>Procedures by "
+            f"defence and security buyers, {g['recent'][0]} to {g['recent'][1]} against the "
+            "year before. All defence buying moved "
+            f"{100 * g['total']['change']:+.0f}%.</div></div>"
+        )
+    if cty:
+        rows.append(
+            f'<div class="row"><div class="id">Country<small>last 12 months</small></div>'
+            f'<div class="fig e">+{100 * cty[0]["change"]:.0f}%</div><div class="what"><b>'
+            f"{html.escape(COUNTRY.get(cty[0]['country'], cty[0]['country']))} leads</b>"
+            + ", ".join(
+                f"{html.escape(COUNTRY.get(x['country'], x['country']))} +{100 * x['change']:.0f}%"
+                for x in cty[1:4]
+            )
+            + " also grew beyond noise.</div></div>"
+        )
+    rows.append(
+        f'<div class="row"><div class="id">Events<small>fixed in advance</small></div>'
+        f'<div class="fig">{len(hits)}/{len(meas)}</div><div class="what"><b>event tests show a '
+        "rise few other months match</b>About what chance alone gives: leads, not effects. "
+        "The first run's biggest link, Polish drones +475%, was farm drones.</div></div>"
+    )
+    top = max((x["change"] for x in sec[:5]), default=1) or 1
+    bars = "".join(
+        f'<div class="c">{name(x["sector"])}</div><div class="t"><i style="width:'
+        f'{100 * x["change"] / top:.0f}%"></i></div><div class="p">+{100 * x["change"]:.0f}%</div>'
+        for x in sec[:5]
+    )
+    return (
+        '<p class="txt">Which defence sectors and countries are buying more, whether news events '
+        "(drone incursions, sabotage, ReArm Europe, the NATO 5% pledge) moved tenders, and what "
+        "the next six months look like.</p>"
+        + "".join(rows)
+        + (f'<div class="tbar">{bars}</div>' if bars else "")
+        + btn
+    )
 
 
 def render(f: dict, cfg: dict) -> str:
@@ -149,10 +243,11 @@ def render(f: dict, cfg: dict) -> str:
         "SPAIN_TED": pct(sp.get("defence_linked_to_ted", 0)),
         "SUP_F1": f"{sup['splink']['f1']:.2f}" if sup else "pending",
         "SUP_BASE": f"{sup['exact_lower']['f1']:.2f}" if sup else "",
-        "REPO_BUTTON": f'<a class="btn ghost" href="{e(repo)}"><span>Source</span></a>'
+        "REPO_BUTTON": f'<a class="btn ghost src" href="{e(repo)}"><span>Source</span></a>'
         if repo
         else "",
         "FOOTER": foot or "Ares",
+        "TRENDS_BLOCK": trends_block(f.get("trends")),
     }
     for k, v in vals.items():
         t = t.replace("{{" + k + "}}", v)

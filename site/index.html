@@ -105,6 +105,11 @@
   .bars .p { color: var(--bone); text-align: right; font-variant-numeric: tabular-nums; }
   .bars .n { color: var(--faint); text-align: right; font-variant-numeric: tabular-nums; }
   .note { font-size: 10.5px; color: var(--faint); margin-top: 14px; line-height: 1.7; max-width: 76ch; }
+  .tbar { display: grid; grid-template-columns: 170px 1fr 58px; gap: 8px 14px; font: 12.5px var(--mono); align-items: center; margin: 8px 0 30px; max-width: 620px; }
+  .tbar .c { color: var(--muted); } .tbar .p { color: var(--ember); text-align: right; font-variant-numeric: tabular-nums; }
+  .tbar .t { height: 8px; position: relative; } .tbar .t i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--ember); opacity: .6; }
+  .btn.line { background: transparent; color: var(--bone); border-color: var(--line); }
+  .btn.line:hover { border-color: var(--ember); color: var(--bg); background: var(--ember); }
   /* tables */
   table.log { width: 100%; border-collapse: collapse; font-size: 15px; }
   table.log td { padding: 13px 14px 13px 0; border-top: 1px solid var(--line2); vertical-align: top; line-height: 1.7; color: var(--muted); font-weight: 400; }
@@ -141,9 +146,9 @@
   }
   @media (max-width: 560px) {
     .figures { flex-wrap: nowrap; font-size: 9px; letter-spacing: .12em; } .figures > div { padding: 0 12px; }
-    .figures b { font-size: 20px; } .btn { padding: 12px 18px; } .actions .btn.ghost:not(:nth-child(2)) { display: none; }
+    .figures b { font-size: 20px; } .btn { padding: 12px 18px; } .actions .btn.src, .actions .btn.fnd { display: none; }
     .stage { gap: 24px; top: 8%; } .wordmark h1 { letter-spacing: .26em; margin-right: -.26em; }
-    .bars { grid-template-columns: 96px 1fr 44px; } .bars .n { display: none; }
+    .bars { grid-template-columns: 96px 1fr 44px; } .tbar { grid-template-columns: 120px 1fr 48px; } .bars .n { display: none; }
     table.log td:first-child { width: auto; white-space: normal; }
   }
   .btn, .figures, .legend, .readout, .lead .mark, .side, .row .id, .row .fig.pending,
@@ -161,7 +166,8 @@
     </div>
     <div class="actions">
       <a class="btn" href="explore.html"><span>Explore the tenders</span><span class="arrow">→</span></a>
-      <a class="btn ghost" href="#findings"><span>Findings</span></a><a class="btn ghost" href="https://github.com/FranciscoPecora/ares"><span>Source</span></a>
+      <a class="btn line" href="trends.html"><span>Trends</span></a>
+      <a class="btn ghost fnd" href="#findings"><span>Findings</span></a><a class="btn ghost src" href="https://github.com/FranciscoPecora/ares"><span>Source</span></a>
     </div>
     <div class="figures">
       <div><b>2,490,139</b>notices</div>
@@ -206,8 +212,15 @@
     </div>
   </section>
 
+  <section class="s" id="trends">
+    <div class="side"><b>02</b><h2>Trends</h2></div>
+    <div>
+      <p class="txt">Which defence sectors and countries are buying more, whether news events (drone incursions, sabotage, ReArm Europe, the NATO 5% pledge) moved tenders, and what the next six months look like.</p><div class="row"><div class="id">Sector<small>last 12 months</small></div><div class="fig e">+27%</div><div class="what"><b>Ammunition missiles, the fastest clear riser</b>Procedures by defence and security buyers, 2025-11 to 2026-10 against the year before. All defence buying moved +3%.</div></div><div class="row"><div class="id">Country<small>last 12 months</small></div><div class="fig e">+58%</div><div class="what"><b>Norway leads</b>Portugal +55%, Lithuania +43% also grew beyond noise.</div></div><div class="row"><div class="id">Events<small>fixed in advance</small></div><div class="fig">2/14</div><div class="what"><b>event tests show a rise few other months match</b>About what chance alone gives: leads, not effects. The first run's biggest link, Polish drones +475%, was farm drones.</div></div><div class="tbar"><div class="c">ammunition missiles</div><div class="t"><i style="width:100%"></i></div><div class="p">+27%</div><div class="c">naval</div><div class="t"><i style="width:95%"></i></div><div class="p">+26%</div><div class="c">cyber software</div><div class="t"><i style="width:67%"></i></div><div class="p">+18%</div></div><a class="btn line" href="trends.html"><span>Open trends</span><span class="arrow">→</span></a>
+    </div>
+  </section>
+
   <section class="s" id="try">
-    <div class="side"><b>02</b><h2>Search</h2></div>
+    <div class="side"><b>03</b><h2>Search</h2></div>
     <div>
       <p class="txt">Searches TED's English titles. Results link to the original notice; the
         <a href="explore.html">explorer</a> adds a map and filters.</p>
@@ -217,7 +230,7 @@
   </section>
 
   <section class="s" id="method">
-    <div class="side"><b>03</b><h2>Method</h2></div>
+    <div class="side"><b>04</b><h2>Method</h2></div>
     <div>
       <p class="txt">Fixed in SPEC.md before any pipeline code. Later changes are listed in 06.</p>
       <table class="log">
@@ -231,7 +244,7 @@
   </section>
 
   <section class="s" id="built">
-    <div class="side"><b>04</b><h2>Build</h2></div>
+    <div class="side"><b>05</b><h2>Build</h2></div>
     <div>
       <table class="log">
         <tr><td>Ingestion</td><td>2,490,139 TED notices and 439,872 Spanish platform tenders, resumable, gap-checked.</td><td class="tool">httpx · Parquet · DuckDB</td></tr>
@@ -247,7 +260,7 @@
   </section>
 
   <section class="s" id="misses">
-    <div class="side"><b>05</b><h2>Known failures</h2></div>
+    <div class="side"><b>06</b><h2>Known failures</h2></div>
     <div>
       <div class="inc"><div class="h"><span>F-01</span>Supplier matching below target</div>
         <div class="st">open · F1 0.81 against 0.90 · exact-name baseline 0.44</div>
@@ -263,7 +276,7 @@
   </section>
 
   <section class="s" id="amendments">
-    <div class="side"><b>06</b><h2>Amendments</h2></div>
+    <div class="side"><b>07</b><h2>Amendments</h2></div>
     <div>
       <p class="txt">Changes to SPEC.md after 24 November 2026, in order. The note after each says when it was made.</p>
       <ol class="amend"><li><b>A1</b>Non-seed means no CPV 35 code, so the expansion is always outside 35</li><li><b>A2</b>The 300 seed labels are drawn 150 inside and 150 outside</li><li><b>A3</b>Expansion distance: highest cosine between the notice and any of 256 k-means centroids…</li><li><b>A4</b>Embedded text is title, lot titles and description in the original language</li><li><b>A5</b>At most one gold notice per procedure, so a procedure cannot straddle the date split</li><li><b>A6</b>Labels are made blind to CPV, legal basis and route</li><li><b>A7</b>cannot_tell labels are excluded from scoring and their count per stratum is reported</li><li><b>A8</b>eForms notices only</li><li><b>A9</b>Second measure: outside every defence-labelled code <i>· 2026-11-26</i></li><li><b>A10</b>B1 keyword baseline</li><li><b>A11</b>Capability tags</li><li><b>A12</b>Retrieval</li><li><b>A13</b>Supplier resolution</li><li><b>A14</b>Analytics</li><li><b>A15</b>Freshness</li><li><b>A16</b>Spain</li><li><b>A17</b>Value outliers <i>· added after a result was seen, disclosed</i></li><li><b>A18</b>Supplier records, made concrete <i>· before any pair is drawn</i></li><li><b>A19</b>Pool depth 20 <i>· before the judging pool is drawn; no retrieval result seen</i></li><li><b>A20</b>English reading aid <i>· before any gold notice is labelled</i></li><li><b>A21</b>Supplier pair labels by Claude, audited <i>· before any supplier pair is labelled</i></li><li><b>A22</b>Retrieval grades outside H2 by Claude, audited; H2 graded by the human only <i>· before any retrieval pair is graded</i></li><li><b>A23</b>Query translation before the keyword search <i>· exploratory, added after H2 was seen; disclosed</i></li><li><b>A24</b>Trends, events and forecasts <i>· exploratory, added 2026-11-28 after all confirmatory results</i></li></ol>

@@ -8,14 +8,14 @@
 <meta name="color-scheme" content="dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap">
 <style>
   :root {
-    --bg: #0b0b09; --panel: #121210; --panel2: #171713;
-    --bone: #ebe4d3; --muted: rgba(235, 228, 211, .84); --faint: rgba(235, 228, 211, .56);
-    --line: rgba(201, 162, 74, .2); --line2: rgba(235, 228, 211, .1);
-    --brass: #c9a24a; --ember: #3ff2a2;
-    --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace; --sans: "IBM Plex Sans", system-ui, sans-serif; --serif: Cinzel, "Times New Roman", serif;
+    --bg: #060708; --panel: #0d0f11; --panel2: #121518;
+    --bone: #f2f1ed; --muted: rgba(242, 241, 237, .8); --faint: rgba(242, 241, 237, .52);
+    --line: rgba(242, 241, 237, .16); --line2: rgba(242, 241, 237, .09);
+    --brass: #d6b54a; --ember: #3ff2a2;
+    --mono: "Geist Mono", ui-monospace, Menlo, monospace; --sans: Geist, "Helvetica Neue", Arial, sans-serif; --serif: var(--sans);
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { background: var(--bg); scroll-behavior: smooth; }
@@ -24,57 +24,45 @@
   @media (pointer: fine) { .splash, .splash a, .splash canvas { cursor: none; } }
   a { color: inherit; }
 
-  /* faint scanlines, the family resemblance with Providence */
-  body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 60;
-    background: repeating-linear-gradient(0deg, transparent 0 2px, rgba(0,0,0,.18) 2px 4px); opacity: .35; }
 
   /* ── splash ───────────────────────────────────────────── */
   .splash { position: relative; height: 100vh; min-height: 620px; overflow: hidden;
-    background: radial-gradient(ellipse at 66% 48%, #17160f 0%, var(--bg) 62%); }
+    background: radial-gradient(ellipse at 66% 48%, #0e1214 0%, var(--bg) 64%); border-bottom: 1px solid var(--line2); }
   canvas#map { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
-  .bracket { position: absolute; width: 28px; height: 28px; border: 0 solid var(--faint); z-index: 20; }
-  .tl { top: 24px; left: 24px; border-width: 2px 0 0 2px; } .tr { top: 24px; right: 24px; border-width: 2px 2px 0 0; }
-  .bl { bottom: 24px; left: 24px; border-width: 0 0 2px 2px; } .br { bottom: 24px; right: 24px; border-width: 0 2px 2px 0; }
-  .label { position: absolute; left: 50%; transform: translateX(-50%); z-index: 20; font-size: 10px;
-    letter-spacing: .2em; text-transform: uppercase; white-space: nowrap; pointer-events: none; }
-  .classify { top: 24px; color: var(--muted); border: 2px solid var(--faint); padding: 4px 14px; }
-  .timestamp { bottom: 26px; color: var(--faint); letter-spacing: .12em; }
 
   .stage { position: absolute; z-index: 10; left: clamp(28px, 7vw, 110px); top: 50%; transform: translateY(-50%);
     display: flex; flex-direction: column; gap: 34px; max-width: 520px; pointer-events: none; }
   .stage a { pointer-events: auto; }
-  .wordmark h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(76px, 13vw, 176px); line-height: .86;
-    letter-spacing: .1em; color: var(--bone); text-shadow: 0 0 40px rgba(201,162,74,.14); }
-  .wordmark p { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); margin-top: 22px; line-height: 1.8; }
+  .wordmark h1 { font-family: var(--sans); font-weight: 300; font-size: clamp(64px, 10vw, 136px); line-height: .9;
+    letter-spacing: .34em; margin-right: -.34em; text-transform: uppercase; color: var(--bone); }
+  .wordmark p { font-family: var(--sans); font-size: clamp(17px, 1.5vw, 20px); font-weight: 400; color: var(--muted);
+    margin-top: 26px; line-height: 1.5; max-width: 30ch; letter-spacing: 0; text-transform: none; }
   .wordmark .e { color: var(--ember); }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-  .btn { display: inline-flex; align-items: center; gap: 12px; padding: 13px 26px; border: 2px solid var(--bone);
-    color: var(--bone); background: rgba(11,11,9,.55); font: 700 11px var(--mono); letter-spacing: .22em;
+  .btn { display: inline-flex; align-items: center; gap: 12px; padding: 13px 24px; border: 1px solid var(--bone);
+    color: var(--bg); background: var(--bone); font: 500 11px var(--mono); letter-spacing: .18em;
     text-transform: uppercase; text-decoration: none; transition: all .25s; }
-  .btn:hover, .btn:focus-visible { border-color: var(--ember); color: var(--ember); background: rgba(63,242,162,.07); outline: none; }
+  .btn:hover, .btn:focus-visible { border-color: var(--ember); color: var(--bg); background: var(--ember); outline: none; }
   .btn.ghost { border-color: transparent; color: var(--muted); background: transparent; padding-left: 10px; padding-right: 10px; }
   .arrow { transition: transform .25s; font-size: 15px; } .btn:hover .arrow { transform: translateX(4px); }
-  .figures { display: flex; gap: 30px; flex-wrap: wrap; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
-  .figures b { display: block; font-family: var(--serif); font-size: 24px; letter-spacing: .03em; font-weight: 700;
+  .figures { display: flex; gap: 0; flex-wrap: wrap; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--faint); }
+  .figures > div { padding: 0 26px; border-left: 1px solid var(--line); } .figures > div:first-child { padding-left: 0; border-left: 0; }
+  .figures b { display: block; font-family: var(--sans); font-size: 28px; letter-spacing: -.01em; font-weight: 300;
     color: var(--bone); margin-bottom: 3px; font-variant-numeric: tabular-nums; }
 
-  .legend { position: absolute; z-index: 20; right: clamp(28px, 4vw, 60px); bottom: 64px; font-size: 10px;
-    letter-spacing: .14em; text-transform: uppercase; color: var(--muted); display: grid; gap: 8px; pointer-events: none; text-align: right; }
-  .sw { display: inline-block; width: 8px; height: 8px; margin-left: 8px; vertical-align: 0; }
+  .legend { position: absolute; z-index: 20; right: clamp(28px, 4vw, 60px); bottom: 32px; font-size: 10px;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--faint); display: flex; gap: 22px; pointer-events: none; }
+  .sw { display: inline-block; width: 7px; height: 7px; margin-right: 8px; vertical-align: 0; }
   .readout { position: absolute; z-index: 25; pointer-events: none; font-size: 10px; letter-spacing: .14em;
-    text-transform: uppercase; background: rgba(11,11,9,.82); border: 1px solid var(--line); padding: 8px 10px; line-height: 1.7;
+    text-transform: uppercase; background: rgba(6,7,8,.9); border: 1px solid var(--line); padding: 8px 10px; line-height: 1.7;
     color: var(--muted); opacity: 0; transition: opacity .15s; white-space: nowrap; }
   .readout b { color: var(--bone); font-weight: 700; } .readout .e { color: var(--ember); }
-  .cue { position: absolute; z-index: 20; left: 50%; bottom: 52px; transform: translateX(-50%); font-size: 10px;
-    letter-spacing: .2em; color: var(--faint); text-decoration: none; text-transform: uppercase; }
-  .cue:hover { color: var(--bone); }
 
   .cursor { position: fixed; width: 7px; height: 7px; background: var(--ember); border-radius: 50%; pointer-events: none;
     z-index: 70; transform: translate(-50%, -50%); opacity: 0; }
-  .lens { position: fixed; border: 1.5px solid rgba(235,228,211,.45); border-radius: 50%; pointer-events: none; z-index: 69;
+  .lens { position: fixed; border: 1px solid rgba(242,241,237,.4); border-radius: 50%; pointer-events: none; z-index: 69;
     transform: translate(-50%, -50%); width: 30px; height: 30px; opacity: 0; transition: width .3s, height .3s, border-color .25s; }
-  .lens.wide { width: var(--lens, 240px); height: var(--lens, 240px); border-color: rgba(63,242,162,.5);
-    box-shadow: 0 0 60px rgba(63,242,162,.08) inset; }
+  .lens.wide { width: var(--lens, 240px); height: var(--lens, 240px); border-color: rgba(63,242,162,.35); }
   .lens.hot { width: 46px; height: 46px; border-color: var(--ember); }
   @media (pointer: coarse) { .cursor, .lens { display: none; } }
 
@@ -86,26 +74,26 @@
   /* ── document ─────────────────────────────────────────── */
   main.doc { position: relative; z-index: 2; max-width: 1060px; margin: 0 auto; padding: 40px clamp(20px, 5vw, 48px) 0; }
   .lead { padding: 88px 0 56px; border-bottom: 1px solid var(--line2); display: grid; grid-template-columns: 150px 1fr; gap: 0 32px; }
-  .lead p.q { font-family: var(--serif); font-weight: 600; font-size: clamp(24px, 3.2vw, 36px); line-height: 1.28; letter-spacing: .02em; max-width: 30ch; }
+  .lead p.q { font-family: var(--sans); font-weight: 300; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.18; letter-spacing: -.015em; max-width: 26ch; }
   .lead p.q em { font-style: normal; color: var(--ember); }
   .lead p.body { grid-column: 2; color: var(--muted); font-size: 16.5px; line-height: 1.85; max-width: 64ch; margin-top: 26px; font-weight: 400; }
   .lead .mark { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--faint); padding-top: 12px; }
   section.s { display: grid; grid-template-columns: 150px 1fr; gap: 0 32px; padding: 64px 0 56px; border-bottom: 1px solid var(--line2); }
   .side { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--faint); line-height: 2; }
-  .side b { display: block; font-family: var(--serif); font-size: 26px; letter-spacing: 0; color: var(--brass); font-weight: 600; line-height: 1; margin-bottom: 10px; }
+  .side b { display: block; font-family: var(--mono); font-size: 12px; letter-spacing: .16em; color: var(--ember); font-weight: 500; line-height: 1; margin-bottom: 12px; }
   .side h2 { font: inherit; color: var(--bone); letter-spacing: .2em; }
   .txt { color: var(--muted); font-size: 16px; line-height: 1.85; max-width: 66ch; font-weight: 400; margin-bottom: 26px; }
   .txt b { color: var(--bone); font-weight: 600; }
   /* findings ledger */
   .row { display: grid; grid-template-columns: 70px 180px 1fr; gap: 0 24px; padding: 22px 0; border-top: 1px solid var(--line2); align-items: baseline; }
   .row:first-of-type { border-top: 0; padding-top: 4px; }
-  .row .id { font-size: 11px; letter-spacing: .16em; color: var(--brass); font-weight: 700; }
+  .row .id { font-size: 11px; letter-spacing: .16em; color: var(--bone); font-weight: 500; }
   .row .id small { display: block; color: var(--faint); font-weight: 500; letter-spacing: .1em; margin-top: 6px; font-size: 10px; text-transform: uppercase; }
-  .row .fig { font-family: var(--serif); font-weight: 700; font-size: 50px; line-height: 1; color: var(--bone); font-variant-numeric: tabular-nums; }
+  .row .fig { font-family: var(--sans); font-weight: 300; font-size: 56px; letter-spacing: -.03em; line-height: 1; color: var(--bone); font-variant-numeric: tabular-nums; }
   .row .fig.e { color: var(--ember); }
-  .row .fig.pending { font-size: 15px; letter-spacing: .08em; color: var(--faint); line-height: 1.5; font-family: var(--mono); font-weight: 600; text-transform: uppercase; }
+  .row .fig.pending { font-size: 15px; letter-spacing: .08em; color: var(--faint); line-height: 1.5; font-family: var(--mono); font-weight: 500; text-transform: uppercase; }
   .row .what { font-size: 15.5px; line-height: 1.8; color: var(--muted); font-weight: 400; }
-  .row .what b { display: block; color: var(--bone); font-weight: 600; margin-bottom: 4px; }
+  .row .what b { display: block; color: var(--bone); font-weight: 500; margin-bottom: 4px; }
   /* figure */
   figure { margin: 34px 0 6px; }
   figcaption { font-size: 13.5px; color: var(--muted); line-height: 1.75; margin-bottom: 16px; max-width: 70ch; font-weight: 400; }
@@ -113,7 +101,7 @@
   .bars { display: grid; grid-template-columns: 140px 1fr 52px 66px; gap: 8px 14px; font-size: 12.5px; align-items: center; }
   .bars .c { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .bars .t { height: 6px; background: linear-gradient(90deg, var(--line2), var(--line2)) center / 100% 1px no-repeat; position: relative; }
-  .bars .t i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--ember); opacity: .75; }
+  .bars .t i { position: absolute; left: 0; top: 2px; bottom: 2px; background: var(--ember); opacity: .55; }
   .bars .p { color: var(--bone); text-align: right; font-variant-numeric: tabular-nums; }
   .bars .n { color: var(--faint); text-align: right; font-variant-numeric: tabular-nums; }
   .note { font-size: 10.5px; color: var(--faint); margin-top: 14px; line-height: 1.7; max-width: 76ch; }
@@ -121,24 +109,24 @@
   table.log { width: 100%; border-collapse: collapse; font-size: 15px; }
   table.log td { padding: 13px 14px 13px 0; border-top: 1px solid var(--line2); vertical-align: top; line-height: 1.7; color: var(--muted); font-weight: 400; }
   table.log tr:first-child td { border-top: 0; }
-  table.log td:first-child { color: var(--bone); font-weight: 600; width: 150px; white-space: nowrap; }
-  table.log td.k { color: var(--brass); width: 34px; font-family: var(--serif); font-weight: 700; }
+  table.log td:first-child { color: var(--bone); font-weight: 500; width: 150px; white-space: nowrap; }
+  table.log td.k { color: var(--faint); width: 34px; font-family: var(--mono); font-weight: 400; font-size: 12px; }
   table.log td.tool { color: var(--faint); font-size: 11px; width: 210px; }
   .inc { border-left: 2px solid var(--ember); padding: 4px 0 4px 22px; margin-bottom: 30px; }
-  .inc .h { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--bone); font-weight: 700; }
+  .inc .h { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--bone); font-weight: 500; }
   .inc .h span { color: var(--ember); margin-right: 12px; }
   .inc .st { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); margin: 6px 0 10px; }
   .inc p { color: var(--muted); font-size: 15.5px; line-height: 1.8; max-width: 68ch; font-weight: 400; }
   .inc.ok { border-left-color: var(--brass); } .inc.ok .h span { color: var(--brass); }
   ol.amend { list-style: none; columns: 2; column-gap: 40px; font-size: 14px; line-height: 1.6; }
   ol.amend li { break-inside: avoid; padding: 7px 0; border-top: 1px solid var(--line2); color: var(--muted); font-weight: 400; }
-  ol.amend li b { color: var(--brass); font-weight: 700; margin-right: 10px; }
+  ol.amend li b { color: var(--bone); font-weight: 500; margin-right: 10px; }
   ol.amend li i { font-style: normal; color: var(--faint); }
-  .search { display: flex; border: 2px solid var(--bone); max-width: 640px; }
+  .search { display: flex; border: 1px solid var(--line); max-width: 640px; background: var(--panel); }
   .search input { flex: 1; min-width: 0; background: transparent; border: 0; color: var(--bone); font: 400 16px var(--sans); padding: 15px 16px; outline: none; }
   .search input::placeholder { color: var(--faint); }
   .search button { background: var(--bone); color: var(--bg); border: 0; font: 700 11px var(--mono); letter-spacing: .22em; text-transform: uppercase; padding: 0 22px; cursor: pointer; }
-  .search button:hover { background: var(--ember); color: var(--bone); }
+  .search button:hover { background: var(--ember); color: var(--bg); }
   .chips { margin-top: 14px; font-size: 12.5px; color: var(--faint); letter-spacing: .06em; }
   .chips a { color: var(--muted); margin-right: 14px; text-decoration: none; border-bottom: 1px solid var(--line2); }
   .chips a:hover { color: var(--ember); border-color: var(--ember); }
@@ -149,16 +137,16 @@
     .side b { display: inline; margin-right: 12px; font-size: 20px; }
     .row { grid-template-columns: 54px 1fr; } .row .what { grid-column: 2; margin-top: 10px; }
     ol.amend { columns: 1; } table.log td.tool { display: none; }
-    .stage { top: 13%; transform: none; } .legend { left: 28px; right: auto; text-align: left; bottom: 70px; }
-    .sw { margin: 0 8px 0 0; }
+    .stage { top: 12%; transform: none; } .legend { left: 28px; right: auto; bottom: 24px; flex-wrap: wrap; gap: 8px 18px; }
   }
   @media (max-width: 560px) {
-    .bracket { display: none; } .figures { gap: 18px; }
-    .stage { gap: 24px; top: 9%; } .classify { top: 16px; } .cue { display: none; }
+    .figures { flex-wrap: nowrap; font-size: 9px; letter-spacing: .12em; } .figures > div { padding: 0 12px; }
+    .figures b { font-size: 20px; } .btn { padding: 12px 18px; } .actions .btn.ghost:not(:nth-child(2)) { display: none; }
+    .stage { gap: 24px; top: 8%; } .wordmark h1 { letter-spacing: .26em; margin-right: -.26em; }
     .bars { grid-template-columns: 96px 1fr 44px; } .bars .n { display: none; }
     table.log td:first-child { width: auto; white-space: normal; }
   }
-  .label, .wordmark p, .btn, .figures, .legend, .readout, .cue, .lead .mark, .side, .row .id, .row .fig.pending,
+  .btn, .figures, .legend, .readout, .lead .mark, .side, .row .id, .row .fig.pending,
   .bars, .note, .inc .h, .inc .st, ol.amend li b, table.log td.tool, .chips, .search button { font-family: var(--mono); }
 </style>
 </head>
@@ -166,12 +154,10 @@
 
 <header class="splash" id="top">
   <canvas id="map" aria-label="Map of Europe drawn from defence tender notices; notices without the defence code light up under the cursor"></canvas>
-  <div class="bracket tl"></div><div class="bracket tr"></div><div class="bracket bl"></div><div class="bracket br"></div>
-  <div class="label classify">OSINT · EU procurement</div>
   <div class="stage">
     <div class="wordmark">
       <h1>Ares</h1>
-      <p>European defence tenders<br>outside <span class="e">CPV 35</span></p>
+      <p>The European defence tenders that the defence code, <span class="e">CPV&nbsp;35</span>, misses.</p>
     </div>
     <div class="actions">
       <a class="btn" href="explore.html"><span>Explore the tenders</span><span class="arrow">→</span></a>
@@ -184,13 +170,11 @@
     </div>
   </div>
   <div class="legend">
-    <div>carries the defence code (CPV 35)<span class="sw" style="background:var(--brass)"></span></div>
-    <div>no CPV 35 code · <span style="color:var(--ember)">under the cursor</span><span class="sw" style="background:var(--ember)"></span></div>
-    <div style="color:var(--faint)">one square ≈ <span id="per">{{PER_DOT}}</span> notices · {{MAP_SCOPE}}</div>
+    <div><span class="sw" style="background:var(--brass)"></span>CPV 35</div>
+    <div><span class="sw" style="background:var(--ember)"></span>No CPV 35</div>
+    <div>1 square ≈ <span id="per">{{PER_DOT}}</span> {{MAP_SCOPE}}</div>
   </div>
   <div class="readout" id="readout"></div>
-  <a class="cue" href="#findings">↓ scroll</a>
-  <div class="label timestamp" id="ts"></div>
 </header>
 <div class="cursor" id="cursor"></div><div class="lens" id="lens"></div>
 
@@ -206,7 +190,7 @@
   </div>
 
   <section class="s" id="findings">
-    <div class="side"><b>§1</b><h2>Findings</h2></div>
+    <div class="side"><b>01</b><h2>Findings</h2></div>
     <div>
       <div class="row"><div class="id">H1<small>target ≥ 20%</small></div>{{H1_ROW}}</div>
       <div class="row"><div class="id">H2<small>target ≥ 75%</small></div>{{H2_ROW}}</div>
@@ -214,16 +198,16 @@
         <div class="what"><b>of Spanish defence-ministry tenders are below the EU threshold</b>{{N_SPAIN_DEF}} tenders from
         Ministry of Defence units on Spain's national platform since January 2024. {{SPAIN_TED}} carry a TED notice.</div></div>
       <figure>
-        <figcaption><b>Fig. 1 · Seed notices with no CPV 35 code, by buyer country.</b> Seed: a defence code, the defence
-          directive (2009/81/EC), or one of 231 reviewed defence buyers. Not H1: the seed still includes food, fuel and
-          office supplies. Countries with 300 or more notices.</figcaption>
+        <figcaption><b>Fig. 1 · Flagged notices with no CPV 35 code, by buyer country.</b> Notices the classifier flags as
+          defence-relevant. Raw shares, not corrected for precision (0.53 on the test set), so they are not H1 country
+          estimates. Countries with 300 or more flagged notices.</figcaption>
         <div class="bars" id="bars"></div>
       </figure>
     </div>
   </section>
 
   <section class="s" id="try">
-    <div class="side"><b>§2</b><h2>Search</h2></div>
+    <div class="side"><b>02</b><h2>Search</h2></div>
     <div>
       <p class="txt">Searches TED's English titles. Results link to the original notice; the
         <a href="explore.html">explorer</a> adds a map and filters.</p>
@@ -233,9 +217,9 @@
   </section>
 
   <section class="s" id="method">
-    <div class="side"><b>§3</b><h2>Method</h2></div>
+    <div class="side"><b>03</b><h2>Method</h2></div>
     <div>
-      <p class="txt">Fixed in SPEC.md before any pipeline code. Later changes are listed in §6.</p>
+      <p class="txt">Fixed in SPEC.md before any pipeline code. Later changes are listed in 06.</p>
       <table class="log">
         <tr><td class="k">I</td><td>Collect</td><td>{{N_NOTICES}} notices from the TED API, one window per day, each window checked against the server's own count.</td></tr>
         <tr><td class="k">II</td><td>Seed</td><td>{{N_SEED}} notices carry a defence code, fall under the defence directive, or come from one of 231 defence buyers reviewed by hand.</td></tr>
@@ -247,7 +231,7 @@
   </section>
 
   <section class="s" id="built">
-    <div class="side"><b>§4</b><h2>Build</h2></div>
+    <div class="side"><b>04</b><h2>Build</h2></div>
     <div>
       <table class="log">
         <tr><td>Ingestion</td><td>{{N_NOTICES}} TED notices and {{N_PLACSP}} Spanish platform tenders, resumable, gap-checked.</td><td class="tool">httpx · Parquet · DuckDB</td></tr>
@@ -263,7 +247,7 @@
   </section>
 
   <section class="s" id="misses">
-    <div class="side"><b>§5</b><h2>Known failures</h2></div>
+    <div class="side"><b>05</b><h2>Known failures</h2></div>
     <div>
       <div class="inc"><div class="h"><span>F-01</span>Supplier matching below target</div>
         <div class="st">open · F1 {{SUP_F1}} against 0.90 · exact-name baseline {{SUP_BASE}}</div>
@@ -279,7 +263,7 @@
   </section>
 
   <section class="s" id="amendments">
-    <div class="side"><b>§6</b><h2>Amendments</h2></div>
+    <div class="side"><b>06</b><h2>Amendments</h2></div>
     <div>
       <p class="txt">Changes to SPEC.md after 24 November 2026, in order. The note after each says when it was made.</p>
       <ol class="amend">{{AMENDMENTS}}</ol>
@@ -346,9 +330,6 @@ Only derived fields are published; every record links to its source. No personal
   addEventListener("scroll", () => {
     if (scrollY > splash.offsetHeight * 0.6) { cursor.style.opacity = 0; lens.style.opacity = 0; readout.style.opacity = 0; }
   }, { passive: true });
-  const ts = $("ts");
-  const tick = () => { ts.textContent = new Date().toUTCString().replace("GMT", "UTC"); };
-  tick(); setInterval(tick, 1000);
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     requestAnimationFrame(() => document.documentElement.classList.add("anim"));
     setTimeout(() => document.documentElement.classList.remove("anim"), 3000);

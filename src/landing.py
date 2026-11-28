@@ -24,6 +24,19 @@ def pct(x: float) -> str:
     return f"{100 * x:.0f}%"
 
 
+def seed_count() -> int:
+    """Notices in the seed (defence code, defence directive or reviewed buyer), cached."""
+    f = DATA / "seed_count.json"
+    if f.exists():
+        return json.loads(f.read_text())["n"]
+    from src import buyers
+    from src.gold import corpus, mark_seed
+
+    n = mark_seed(corpus("full"), load()["routes"], buyers.reviewed()).filter("seed").height
+    f.write_text(json.dumps({"n": n}))
+    return n
+
+
 def facts() -> dict:
     n, langs, n_eforms = duckdb.sql(
         f"""select count(distinct publication_number),
@@ -32,8 +45,7 @@ def facts() -> dict:
             from read_parquet('{DATA}/ted/full/day/*.parquet', union_by_name=true)"""
     ).fetchall()[0]
     f = {"n": n, "langs": langs, "n_eforms": n_eforms}
-    cj = SITE / "countries.json"
-    f["n_seed"] = sum(x["n"] for x in json.loads(cj.read_text())) if cj.exists() else 0
+    f["n_seed"] = seed_count()
     f["spain"] = read(DATA / "spain/summary.json")
     f["h"] = read(EVAL / "hidden_demand.json")
     f["ret"] = read(EVAL / "retrieval.json")
@@ -128,7 +140,7 @@ def render(f: dict, cfg: dict) -> str:
         "FIG3_NUM": fig3[0],
         "FIG3_TXT": fig3[1],
         "PER_DOT": "",
-        "MAP_SCOPE": e(f.get("map_scope", "seed notices")),
+        "MAP_SCOPE": e(f.get("map_scope", "flagged notices")),
         "SPAIN_BELOW": pct(sp.get("defence_below_threshold", 0)),
         "N_SPAIN_DEF": f"{sp.get('defence', 0):,}",
         "SPAIN_TED": pct(sp.get("defence_linked_to_ted", 0)),

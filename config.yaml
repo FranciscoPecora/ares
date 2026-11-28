@@ -127,7 +127,7 @@ llm:
 
 site:  # landing page footer; empty values are left off the page
   author: ""
-  repo: "FranciscoPecora/ares"
+  repo: "https://github.com/FranciscoPecora/ares"
 
 classifier:  # chosen by 5-fold CV on train only (2026-11-27), before any test label
   C: 3.0

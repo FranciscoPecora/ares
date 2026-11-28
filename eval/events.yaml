@@ -1,0 +1,83 @@
+# A24: events and the effect each is expected to have, written and committed on 2026-11-28
+# BEFORE any event-study number was computed. Do not edit after results; add a dated amendment.
+#
+# Each event says: which sectors (config.yaml trends.sectors) and which buyer countries should
+# publish MORE new procurements (competition notices and direct-award notices among flagged
+# defence-relevant notices) in the months after the event than in the 12 months before.
+#   window: months after the event month that count as "after" (first, last).
+#   countries: ISO3 buyer countries, or "all".
+# Policy events move money slowly, so they get a longer window than incidents.
+
+events:
+  - id: baltic_cables
+    date: 2024-12-25
+    what: Estlink 2 power cable and telecom cables cut in the Gulf of Finland; tanker Eagle S
+      suspected; NATO launches Baltic Sentry in January
+    source: https://www.euronews.com/2024/12/30/finnish-investigators-say-baltic-sea-cable-damage-involved-russia-linked-vessel
+    sectors: [naval, radar_air_defence]
+    countries: [FIN, EST, SWE, DEU, DNK, LVA, LTU, POL]
+    window: [1, 6]
+
+  - id: rearm_europe
+    date: 2025-03-04
+    what: Commission presents ReArm Europe / Readiness 2030, up to EUR 800bn
+    source: https://ec.europa.eu/commission/presscorner/api/files/document/print/en/statement_25_673
+    sectors: [all]
+    countries: all
+    window: [1, 12]
+
+  - id: germany_debt_brake
+    date: 2025-03-18
+    what: Bundestag exempts defence spending above 1% of GDP from the debt brake
+    source: https://www.euronews.com/2025/03/18/germanys-parliament-passes-historic-package-boosting-defence-spending
+    sectors: [all]
+    countries: [DEU]
+    window: [1, 12]
+
+  - id: safe_adopted
+    date: 2025-05-27
+    what: Council adopts SAFE, EUR 150bn in loans for joint defence procurement
+    source: https://www.eeas.europa.eu/delegations/ukraine/safe-council-adopts-%E2%82%AC150-billion-boost-joint-procurement-european-security-and-defence_en
+    sectors: [ammunition_missiles, radar_air_defence, drones_counter_uas]
+    countries: all
+    window: [1, 12]
+
+  - id: nato_hague
+    date: 2025-06-25
+    what: NATO Hague summit, allies commit to 5% of GDP (3.5% core) by 2035
+    source: https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/2025/06/25/the-hague-summit-declaration
+    sectors: [all]
+    countries: all
+    window: [1, 12]
+
+  - id: poland_drones
+    date: 2025-09-10
+    what: About 19 Russian drones enter Polish airspace; Poland invokes NATO Article 4
+    source: https://www.gov.pl/web/primeminister/poland-moves-to-invoke-nato-article-4-after-airspace-violation
+    sectors: [drones_counter_uas, radar_air_defence]
+    countries: [POL, LTU, LVA, EST, ROU, FIN]
+    window: [1, 6]
+
+  - id: airport_drones
+    date: 2025-09-22
+    what: Drone sightings close Copenhagen and Oslo airports, then Munich (2-3 October)
+    source: https://www.aljazeera.com/news/2025/9/22/copenhagen-airport-shut-after-sighting-of-unidentified-drones
+    sectors: [drones_counter_uas, radar_air_defence]
+    countries: [DNK, NOR, DEU, SWE, BEL, NLD]
+    window: [1, 6]
+
+  - id: poland_rail_sabotage
+    date: 2025-11-16
+    what: Explosive device damages the Warsaw-Lublin railway, a Ukraine aid route
+    source: https://notesfrompoland.com/2025/11/17/poland-confirms-act-of-sabotage-behind-explosion-that-damaged-rail-line/
+    sectors: [surveillance_security, construction_infra]
+    countries: [POL]
+    window: [1, 6]
+
+  - id: leipzig_drone
+    date: 2026-08-04
+    what: Explosive-laden drone found at Leipzig/Halle airport near a military cargo aircraft
+    source: https://ecfr.eu/publication/buzzkill-how-to-defend-europe-against-drones/
+    sectors: [drones_counter_uas]
+    countries: [DEU]
+    window: [1, 6]

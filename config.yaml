@@ -132,3 +132,39 @@ site:  # landing page footer; empty values are left off the page
 classifier:  # chosen by 5-fold CV on train only (2026-11-27), before any test label
   C: 3.0
   threshold: 0.5
+
+# A24: trends and event study. A notice can sit in several sectors. A sector matches when any
+# CPV code starts with one of `cpv` (minus `not_cpv`) or the title matches a `kw` term
+# (term* = word prefix, else whole word). Fixed 2026-11-28 before any trend was computed.
+trends:
+  forms: [competition, dir-awa-pre]   # new procurements: tender calls and direct awards
+  first_month: "2024-01"
+  last_month: "2026-10"               # last complete month
+  pre_months: 12
+  min_count: 30                       # growth tables skip cells with fewer notices in both years
+  horizon: 6                          # forecast months
+  backtest_origins: 6
+  sectors:
+    drones_counter_uas: {cpv: ["35613", "34711200"],
+      kw: ["drone*", "dron", "drony", "dronów", "drohne*", "uav*", "uas", "c-uas", "rpas",
+           "unmanned aerial", "uncrewed", "bezzałog*", "antydron*", "counter-drone*"]}
+    radar_air_defence: {cpv: ["35722", "38115"],
+      kw: ["radar*", "air defence", "air defense", "luftverteidigung*", "flugabwehr*",
+           "obrony powietrznej", "obrona powietrzna", "antiaérea", "antiaérienne"]}
+    ammunition_missiles: {cpv: ["3533", "3534", "3562", "2461"],
+      kw: ["ammunition", "munition*", "amunic*", "missile*", "rakiet*", "rakete*", "explosive*",
+           "sprengstoff*", "pocisk*", "munição", "munições", "munición", "municiones"]}
+    weapons_firearms: {cpv: ["3531", "3532"]}
+    land_vehicles: {cpv: ["3541", "3542", "341", "343"]}
+    naval: {cpv: ["355", "345", "5024"]}
+    military_aircraft: {cpv: ["3561", "3564", "347", "5021"], not_cpv: ["35613", "34711200"]}
+    space: {cpv: ["3563"], kw: ["satellite*", "satellit*", "satelit*", "satélite*"]}
+    c4isr_comms: {cpv: ["3571", "3572", "3573", "322"], not_cpv: ["35722"]}
+    surveillance_security: {cpv: ["3512"]}
+    soldier_equipment: {cpv: ["3581", "18"]}
+    medical_cbrn: {cpv: ["33"], kw: ["cbrn", "cbrne"]}
+    cyber_software: {cpv: ["48", "72"]}
+    training_simulation: {cpv: ["80"], kw: ["simulator*", "simulation*"]}
+    maintenance_repair: {cpv: ["50"]}
+    construction_infra: {cpv: ["45", "71"]}
+    fuel: {cpv: ["09"]}

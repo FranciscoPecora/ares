@@ -11,6 +11,8 @@ How many of Europe's defence tenders sit outside CPV 35, the code analysts use t
 - The finding, in two pages: [docs/FINDING.md](docs/FINDING.md)
 - Every number, generated from `eval/`: [docs/RESULTS.md](docs/RESULTS.md)
 - Every missed target and why: [FAILURES.md](FAILURES.md)
+- What grew, whether news events moved tenders, and a 6-month forecast:
+  [docs/TRENDS.md](docs/TRENDS.md) and the site's [trends page](https://franciscopecora.github.io/ares/trends.html)
 - The plan, fixed before any label, with dated amendments: [SPEC.md](SPEC.md)
 
 ## Results
@@ -46,7 +48,10 @@ threshold and never reach TED.
    40 queries frozen in advance; query translation is an exploratory add-on (`src/search_xl.py`).
 8. **Suppliers**: winners linked across spellings and identifiers with Splink
    (`src/suppliers.py`).
-9. **Publish** a static site from derived fields only (`src/site.py`, `src/landing.py`) to
+9. **Trends** (exploratory, A24): monthly procedures per sector and country, an event study
+   against events fixed in advance (`eval/events.yaml`) with placebo tests, and forecasts kept
+   only where they beat "same month last year" in a backtest (`src/trends.py`).
+10. **Publish** a static site from derived fields only (`src/site.py`, `src/landing.py`) to
    GitHub Pages; a daily GitHub Action refreshes the data and logs freshness.
 
 ## Run it
@@ -60,6 +65,7 @@ make data-full       # all 2.5M TED notices; hours, resumable
 make embed           # bge-m3 embeddings; long, resumable
 make gold            # draw and translate the 600-notice sample, build label pages
 make results         # every score in eval/, then docs/RESULTS.md and the site
+make trends          # growth, event study, forecasts
 make site            # site/ only
 make spain           # PLACSP, own table
 ```

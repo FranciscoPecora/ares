@@ -1,4 +1,4 @@
-.PHONY: results results-doc classify-dev classify-test share spain analytics suppliers-cities suppliers-pairs suppliers-link suppliers-score search-pool search-score tags freshness site buyers buyers-accept embed practice gold all lint test schema data data-daily data-full report checks
+.PHONY: trends results results-doc classify-dev classify-test share spain analytics suppliers-cities suppliers-pairs suppliers-link suppliers-score search-pool search-score tags freshness site buyers buyers-accept embed practice gold all lint test schema data data-daily data-full report checks
 UV ?= uv
 
 # End to end: pool, report. `data` takes a while on first run and resumes.
@@ -93,7 +93,10 @@ results:
 	$(UV) run python -m src.search score
 	$(UV) run python -m src.spain
 	$(UV) run python -m src.analytics
+	$(UV) run python -m src.trends
 	$(UV) run python -m src.site
 	$(UV) run python -m src.results
+trends:
+	$(UV) run python -m src.trends
 results-doc:
 	$(UV) run python -m src.results

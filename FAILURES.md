@@ -126,6 +126,21 @@ What goes wrong, from reading every error:
 - **Same group, different legal entity (1 false match).** Rheinmetall Electronics and
   Rheinmetall Technical Publications, both in Bremen. The rule (A13) counts these as different.
 
+## Trends: an event link that was an artefact (A24)
+
+The first run of the event study used all flagged notices. Its strongest result, Polish
+drone tenders up 475% in the six months after Russian drones entered Polish airspace
+(September 2025), was almost entirely Polish agricultural schools buying tractors and crop
+drones under a recovery-fund programme. Buyers have one CPV code for drones, 35613000, and it
+sits in the defence division, so the classifier flags them. The main trend population is now
+the defence core, defined by who buys (a buyer whose main activity is defence or public order
+and safety, the defence directive, or a reviewed defence buyer); notices are also counted once
+per procedure, because corrections republish the same call. Both changes came after seeing the
+first run and are disclosed in SPEC.md A24. In the core, the same test still shows a rise
+(0.4 to 1.2 procedures a month, from Romanian, Lithuanian, Estonian and Finnish military, border
+and rescue buyers), but on a handful of notices, and 2 of 14 tests reaching the floor p-value is
+what chance alone would produce.
+
 ## Fixed: Spain's platform firewall
 
 PLACSP's firewall blocked the client after a day of retries and answered with an HTML error

@@ -105,12 +105,29 @@ def retrieval() -> list[str]:
     out = ["## H2 and search", ""]
     if not r:
         return out + ["Pending: needs the retrieval judgements (make search-pool).", ""]
-    out += ["| System | Language | nDCG@10 | recall@10 |", "|---|---|---|---|"]
-    for x in r["per_system_lang"]:
-        out.append(
-            f"| {x['system']} | {x['lang']} | {num(x['ndcg10'] or 0)} | {num(x['recall10'] or 0)} |"
-        )
-    out += ["", "| System | H2 hit rate | Eligible ES/PT queries |", "|---|---|---|"]
+    au = load("retrieval_audit.json")
+    if au and au["passed"]:
+        out += [
+            f"nDCG@10 and recall@10 use grades by {au['model']}, human-audited (A22): "
+            f"{au['random_right']} of {au['random_audited']} random grades confirmed; blind "
+            f"agreement with the human on the {au['h2_pairs']} H2 pairs: "
+            f"{au['h2_blind_agreement']} of {au['h2_pairs']}.",
+            "",
+            "| System | Language | nDCG@10 | recall@10 |",
+            "|---|---|---|---|",
+        ]
+        for x in r["per_system_lang"]:
+            n, rc = num(x["ndcg10"] or 0), num(x["recall10"] or 0)
+            out.append(f"| {x['system']} | {x['lang']} | {n} | {rc} |")
+        out.append("")
+    elif au:
+        out += ["nDCG@10 and recall@10: not reported, the A22 audit failed.", ""]
+    out += [
+        "H2 uses only the human's grades of the 36 Spanish/Portuguese-query x German/Polish pairs.",
+        "",
+        "| System | H2 hit rate | Eligible ES/PT queries |",
+        "|---|---|---|",
+    ]
     for x in r["h2"]:
         out.append(f"| {x['system']} | {pct(x['h2'])} | {x['eligible']} |")
     hy = next((x for x in r["h2"] if x["system"] == "hybrid"), None)

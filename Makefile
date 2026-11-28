@@ -66,6 +66,7 @@ search-pool:
 	$(UV) run python -m src.search pool
 	open data/label/retrieval.html
 search-score:
+	$(UV) run python -m src.judge_llm apply
 	$(UV) run python -m src.search score
 freshness:
 	$(UV) run python -m src.freshness

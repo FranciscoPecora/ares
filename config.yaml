@@ -120,6 +120,7 @@ llm:
   verify_model: claude-sonnet-5-5
   translate_model: claude-opus-5-5  # reading aid only (A20), never a label
   pairs_model: claude-opus-5-5  # supplier pair labels, human-audited (A21)
+  judge_model: claude-opus-5-5  # retrieval grades outside H2, human-audited (A22)
   effort: low
   max_tokens: 2048
   max_chars: 4000

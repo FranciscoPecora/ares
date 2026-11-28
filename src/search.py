@@ -159,15 +159,24 @@ def pool() -> None:
     pool_page()
 
 
-def pool_page() -> None:
-    """(Re)build the judging page from the frozen pool, with English translations if cached."""
+def pool_page(h2: bool = False) -> None:
+    """(Re)build the judging page from the frozen pool, with English translations if cached.
+
+    h2=True keeps only the pairs H2 needs: Spanish/Portuguese queries x German/Polish notices.
+    """
     from src.translate import cached
 
     rows = pl.read_csv(POOL, infer_schema_length=0)
     ids = rows["publication_number"].unique().to_list()
     shown = corpus("full").filter(pl.col("publication_number").is_in(ids)).select(SHOWN)
     qs = {q["id"]: q for q in queries()}
-    items = rows.join(shown, on="publication_number", how="left").to_dicts()
+    joined = rows.join(shown, on="publication_number", how="left")
+    if h2:
+        joined = joined.filter(
+            pl.col("query_id").str.slice(0, 2).is_in(["es", "pt"])
+            & pl.col("language").is_in(["deu", "pol"])
+        )
+    items = joined.to_dicts()
     en = cached(ids)
     for r in items:
         r["query"], r["need"] = qs[r["query_id"]]["q"], qs[r["query_id"]]["need"]
@@ -175,10 +184,11 @@ def pool_page() -> None:
         r["en"] = en.get(r["publication_number"])
     data = json.dumps(items, default=str, ensure_ascii=False)
     safe = data.replace("<", "\\u003c").replace("\u2028", " ").replace("\u2029", " ")
-    out = DATA / "label/retrieval.html"
+    out = DATA / ("label/retrieval-h2.html" if h2 else "label/retrieval.html")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text((ROOT / "src/judge.html").read_text().replace("__ROWS__", safe))
-    print(f"{len(items)} query-notice pairs for {len(qs)} queries -> {out}")
+    nq = len({r["query_id"] for r in items})
+    print(f"{len(items)} query-notice pairs for {nq} queries -> {out}")
 
 
 def ndcg(grades: list[int], ideal: list[int], k: int) -> float:
@@ -251,10 +261,12 @@ def adhoc(q: str) -> None:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("step", choices=["query", "pool", "page", "score"])
+    ap.add_argument("step", choices=["query", "pool", "page", "page-h2", "score"])
     ap.add_argument("text", nargs="?")
     a = ap.parse_args()
     if a.step == "query":
         adhoc(a.text)
     else:
-        {"pool": pool, "page": pool_page, "score": score}[a.step]()
+        steps = {"pool": pool, "page": pool_page, "score": score}
+        steps["page-h2"] = lambda: pool_page(h2=True)
+        steps[a.step]()

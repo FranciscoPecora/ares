@@ -203,3 +203,17 @@ embeddings, SetFit, LLM rubric. Ship the cheapest that hits target.
   The 95% rule applies to the random 60 only, which keeps that agreement rate unbiased. Disclosed limitation: the supplier test
   labels are AI labels with a human audit, not independent human labels. H1 and H2 are
   unaffected.
+- A22 (before any retrieval pair is graded). **Retrieval grades outside H2 by the language model,
+  audited; H2 graded by the human only.** The human has no time for all 1,572 pool pairs.
+  H2 needs only the 36 pairs that join a Spanish or Portuguese query to a German or Polish
+  notice; the human grades those, on the usual judging page, without seeing any the language model
+  grade, and H2 is computed from them alone. Every pool pair is also graded by
+  `llm.judge_model`, which sees what the judging page shows (question,
+  "what counts", notice with the A20 English reading aid) and never the system or rank.
+  The human audits a random 60 of the 1,536 non-H2 pairs (seed `suppliers.seed`), seeing
+  The model's grade, and marks it right, wrong (with the correct grade) or unsure. Rule fixed
+  now: if at least 57 of the 60 are right, the model's grades (with audit fixes) are the labels
+  for nDCG@10 and recall@10; otherwise nDCG and recall are not reported. The model's grades on
+  the 36 H2 pairs are compared with the human's as a blind agreement figure, reported next
+  to nDCG. Disclosed limitation: secondary search metrics rest on AI grades with a human
+  audit, not independent human grades. H1 and H2 are unaffected.

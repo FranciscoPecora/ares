@@ -1,0 +1,427 @@
+{
+ "version": 1,
+ "kind": "retrieval-audit",
+ "saved": "2026-11-28T17:35:03.293Z",
+ "answers": {
+  "es15|196418-2026": {
+   "choice": "right",
+   "verdict": "right",
+   "fix": null,
+   "note": "",
+   "at": "2026-11-28T17:28:28.773Z"
+  },
+  "es07|98468-2025": {
+   "choice": "right",
+   "verdict": "right",
+   "fix": null,
+   "note": "",
+   "at": "2026-11-28T17:28:33.297Z"
+  },
+  "pt07|791386-2026": {
+   "choice": "right",
+   "verdict": "right",
+   "fix": null,
+   "note": "",
+   "at": "2026-11-28T17:28:36.094Z"
+  },
+  "pt05|247435-2026": {
+   "choice": 2,
+   "verdict": "wrong",
+   "fix": 2,
+   "note": "",
+   "at": "2026-11-28T17:28:53.481Z"
+  },
+  "es08|736059-2026": {
+   "choice": "right",
+   "verdict": "right",
+   "fix": null,
+   "note": "",
+   "at": "2026-11-28T17:28:57.843Z"
+  },
+  "en01|610770-2025": {
+   "choice": "right",
+   "verdict": "right",
+   "fix": null,
+   "note": "",
+   "at": "2026-11-28T17:29:14.216Z"
+  },
+  "es03|72430-2025": {
+   "choice": "right",
+   "verdict": "right",
+   "fix": null,
+   "note": "",
+   "at": "2026-11-28T17:29:27.698Z"
+  },
+  "en03|239823-2024": {
+   "choice": 1,
+   "verdict": "wrong",
+   "fix": 1,
+   "note": "",
+   "at": "2026-11-28T17:29:34.826Z"
+  },
+  "en09|368891-2024": {
+   "choice": "right",
+   "verdict": "right",
+   "fix": null,
+   "note": "",
+   "at": "2026-11-28T17:29:43.229Z"
+  },
+  "en13|383408-2025": {
+   "choice": "right",
+   "verdict": "right",
+   "fix": null,
+   "note": "",
+   "at": "2026-11-28T17:29:46.977Z"
+  },
+  "es11|379450-2025": {
+   "choice": "right",
+   "verdict": "right",
+   "fix": null,
+   "note": "",
+   "at": "2026-11-28T17:30:11.983Z"
+  },
+  "en09|699356-2026": {
+   "choice": "right",
+   "verdict": "right",
+   "fix": null,
+   "note": "",
+   "at": "2026-11-28T17:30:15.748Z"
+  },
+  "pt01|106151-2025": {
+   "choice": 1,
+   "verdict": "wrong",
+   "fix": 1,
+   "note": "",
+   "at": "2026-11-28T17:30:28.755Z"
+  },
+  "pt03|693667-2024": {
+   "choice": "right",
+   "verdict": "right",
+   "fix": null,
+   "note": "",
+   "at": "2026-11-28T17:30:33.869Z"
+  },
+  "es12|130049-2026": {
+   "choice": "right",
+   "verdict": "right",
+   "fix": null,
+   "note": "",
+   "at": "2026-11-28T17:30:46.193Z"
+  },
+  "es02|730921-2026": {
+   "choice": "right",
+   "verdict": "right",
+   "fix": null,
+   "note": "",
+   "at": "2026-11-28T17:30:54.013Z"
+  },
+  "es04|593909-2026": {
+   "choice": "right",
+   "verdict": "right",
+   "fix": null,
+   "note": "",
+   "at": "2026-11-28T17:30:58.479Z"
+  },
+  "en12|692607-2026": {
+   "choice": "right",
+   "verdict": "right",
+   "fix": null,
+   "note": "",
+   "at": "2026-11-28T17:31:02.246Z"
+  },
+  "en05|299404-2025": {
+   "choice": "right",
+   "verdict": "right",
+   "fix": null,
+   "note": "",
+   "at": "2026-11-28T17:31:06.771Z"
+  },
+  "es01|87230-2025": {
+   "choice": 1,
+   "verdict": "wrong",
+   "fix": 1,
+   "note": "",
+   "at": "2026-11-28T17:31:13.226Z"
+  },
+  "en03|644335-2024": {
+   "choice": "right",
+   "verdict": "right",
+   "fix": null,
+   "note": "",
+   "at": "2026-11-28T17:31:17.260Z"
+  },
+  "pt09|184879-2024": {
+   "choice": "right",
+   "verdict": "right",
+   "fix": null,
+   "note": "",
+   "at": "2026-11-28T17:31:24.972Z"
+  },
+  "es13|425548-2025": {
+   "choice": "right",
+   "verdict": "right",
+   "fix": null,
+   "note": "",
+   "at": "2026-11-28T17:31:33.504Z"
+  },
+  "en08|725967-2024": {
+   "choice": "right",
+   "verdict": "right",
+   "fix": null,
+   "note": "",
+   "at": "2026-11-28T17:31:37.159Z"
+  },
+  "es05|246960-2025": {
+   "choice": "right",
+   "verdict": "right",
+   "fix": null,
+   "note": "",
+   "at": "2026-11-28T17:31:42.476Z"
+  },
+  "es11|86645-2026": {
+   "choice": "right",
+   "verdict": "right",
+   "fix": null,
+   "note": "",
+   "at": "2026-11-28T17:31:49.585Z"
+  },
+  "es12|233277-2025": {
+   "choice": "right",
+   "verdict": "right",
+   "fix": null,
+   "note": "",
+   "at": "2026-11-28T17:31:59.747Z"
+  },
+  "es11|473482-2025": {
+   "choice": "right",
+   "verdict": "right",
+   "fix": null,
+   "note": "",
+   "at": "2026-11-28T17:32:09.885Z"
+  },
+  "es01|706971-2026": {
+   "choice": "right",
+   "verdict": "right",
+   "fix": null,
+   "note": "",
+   "at": "2026-11-28T17:32:14.666Z"
+  },
+  "es07|705123-2024": {
+   "choice": "right",
+   "verdict": "right",
+   "fix": null,
+   "note": "",
+   "at": "2026-11-28T17:32:21.428Z"
+  },
+  "es05|193841-2024": {
+   "choice": 1,
+   "verdict": "wrong",
+   "fix": 1,
+   "note": "",
+   "at": "2026-11-28T17:32:26.903Z"
+  },
+  "en02|849039-2025": {
+   "choice": "right",
+   "verdict": "right",
+   "fix": null,
+   "note": "",
+   "at": "2026-11-28T17:32:31.724Z"
+  },
+  "en15|126764-2024": {
+   "choice": "right",
+   "verdict": "right",
+   "fix": null,
+   "note": "",
+   "at": "2026-11-28T17:32:34.386Z"
+  },
+  "es06|486297-2024": {
+   "choice": "right",
+   "verdict": "right",
+   "fix": null,
+   "note": "",
+   "at": "2026-11-28T17:32:42.500Z"
+  },
+  "pt08|759727-2026": {
+   "choice": "right",
+   "verdict": "right",
+   "fix": null,
+   "note": "",
+   "at": "2026-11-28T17:32:44.865Z"
+  },
+  "es03|644335-2024": {
+   "choice": "right",
+   "verdict": "right",
+   "fix": null,
+   "note": "",
+   "at": "2026-11-28T17:32:48.894Z"
+  },
+  "en07|580453-2024": {
+   "choice": "right",
+   "verdict": "right",
+   "fix": null,
+   "note": "",
+   "at": "2026-11-28T17:32:51.994Z"
+  },
+  "es13|247076-2025": {
+   "choice": "right",
+   "verdict": "right",
+   "fix": null,
+   "note": "",
+   "at": "2026-11-28T17:32:55.972Z"
+  },
+  "en14|741235-2025": {
+   "choice": "right",
+   "verdict": "right",
+   "fix": null,
+   "note": "",
+   "at": "2026-11-28T17:33:06.448Z"
+  },
+  "en15|694804-2024": {
+   "choice": "right",
+   "verdict": "right",
+   "fix": null,
+   "note": "",
+   "at": "2026-11-28T17:33:17.858Z"
+  },
+  "es15|694804-2024": {
+   "choice": "right",
+   "verdict": "right",
+   "fix": null,
+   "note": "",
+   "at": "2026-11-28T17:33:20.884Z"
+  },
+  "pt04|435143-2025": {
+   "choice": "right",
+   "verdict": "right",
+   "fix": null,
+   "note": "",
+   "at": "2026-11-28T17:33:24.140Z"
+  },
+  "pt03|378415-2024": {
+   "choice": "right",
+   "verdict": "right",
+   "fix": null,
+   "note": "",
+   "at": "2026-11-28T17:33:27.643Z"
+  },
+  "en09|4561-2025": {
+   "choice": "right",
+   "verdict": "right",
+   "fix": null,
+   "note": "",
+   "at": "2026-11-28T17:33:38.851Z"
+  },
+  "es05|320234-2024": {
+   "choice": "right",
+   "verdict": "right",
+   "fix": null,
+   "note": "",
+   "at": "2026-11-28T17:33:44.886Z"
+  },
+  "es11|774306-2026": {
+   "choice": "right",
+   "verdict": "right",
+   "fix": null,
+   "note": "",
+   "at": "2026-11-28T17:33:55.349Z"
+  },
+  "es01|566446-2025": {
+   "choice": "right",
+   "verdict": "right",
+   "fix": null,
+   "note": "",
+   "at": "2026-11-28T17:33:58.703Z"
+  },
+  "en10|235806-2025": {
+   "choice": "right",
+   "verdict": "right",
+   "fix": null,
+   "note": "",
+   "at": "2026-11-28T17:34:02.120Z"
+  },
+  "en15|183059-2026": {
+   "choice": "right",
+   "verdict": "right",
+   "fix": null,
+   "note": "",
+   "at": "2026-11-28T17:34:06.425Z"
+  },
+  "es15|531852-2026": {
+   "choice": "right",
+   "verdict": "right",
+   "fix": null,
+   "note": "",
+   "at": "2026-11-28T17:34:08.865Z"
+  },
+  "en01|769513-2025": {
+   "choice": 1,
+   "verdict": "wrong",
+   "fix": 1,
+   "note": "",
+   "at": "2026-11-28T17:34:15.352Z"
+  },
+  "en07|603259-2025": {
+   "choice": "right",
+   "verdict": "right",
+   "fix": null,
+   "note": "",
+   "at": "2026-11-28T17:34:18.672Z"
+  },
+  "pt03|122560-2026": {
+   "choice": "right",
+   "verdict": "right",
+   "fix": null,
+   "note": "",
+   "at": "2026-11-28T17:34:30.932Z"
+  },
+  "es04|697948-2024": {
+   "choice": 2,
+   "verdict": "wrong",
+   "fix": 2,
+   "note": "",
+   "at": "2026-11-28T17:34:39.442Z"
+  },
+  "pt09|556489-2025": {
+   "choice": "right",
+   "verdict": "right",
+   "fix": null,
+   "note": "",
+   "at": "2026-11-28T17:34:44.981Z"
+  },
+  "en08|586637-2026": {
+   "choice": "right",
+   "verdict": "right",
+   "fix": null,
+   "note": "",
+   "at": "2026-11-28T17:34:48.876Z"
+  },
+  "pt02|488536-2026": {
+   "choice": "right",
+   "verdict": "right",
+   "fix": null,
+   "note": "",
+   "at": "2026-11-28T17:34:53.919Z"
+  },
+  "es04|665910-2024": {
+   "choice": "right",
+   "verdict": "right",
+   "fix": null,
+   "note": "",
+   "at": "2026-11-28T17:34:55.642Z"
+  },
+  "es07|557478-2024": {
+   "choice": "right",
+   "verdict": "right",
+   "fix": null,
+   "note": "",
+   "at": "2026-11-28T17:34:59.073Z"
+  },
+  "es04|558009-2025": {
+   "choice": "right",
+   "verdict": "right",
+   "fix": null,
+   "note": "",
+   "at": "2026-11-28T17:35:01.304Z"
+  }
+ }
+}

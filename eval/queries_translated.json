@@ -1,0 +1,177 @@
+{
+ "es01": {
+  "q": "sistemas antidrones",
+  "en": "anti-drone systems",
+  "de": "Drohnenabwehrsysteme",
+  "pl": "systemy antydronowe",
+  "model": "claude-opus-5-5"
+ },
+ "es02": {
+  "q": "munición de artillería",
+  "en": "artillery ammunition",
+  "de": "Artilleriemunition",
+  "pl": "amunicja artyleryjska",
+  "model": "claude-opus-5-5"
+ },
+ "es03": {
+  "q": "mantenimiento de helicópteros militares",
+  "en": "military helicopter maintenance",
+  "de": "Wartung von Militärhubschraubern",
+  "pl": "obsługa techniczna śmigłowców wojskowych",
+  "model": "claude-opus-5-5"
+ },
+ "es04": {
+  "q": "gafas de visión nocturna",
+  "en": "night vision goggles",
+  "de": "Nachtsichtbrillen",
+  "pl": "gogle noktowizyjne",
+  "model": "claude-opus-5-5"
+ },
+ "es05": {
+  "q": "repuestos para vehículos blindados",
+  "en": "spare parts for armoured vehicles",
+  "de": "Ersatzteile für gepanzerte Fahrzeuge",
+  "pl": "części zamienne do pojazdów opancerzonych",
+  "model": "claude-opus-5-5"
+ },
+ "es06": {
+  "q": "radios tácticas",
+  "en": "tactical radios",
+  "de": "taktische Funkgeräte",
+  "pl": "radiostacje taktyczne",
+  "model": "claude-opus-5-5"
+ },
+ "es07": {
+  "q": "obras en cuarteles",
+  "en": "construction works in barracks",
+  "de": "Bauarbeiten in Kasernen",
+  "pl": "roboty budowlane w koszarach",
+  "model": "claude-opus-5-5"
+ },
+ "es08": {
+  "q": "chalecos antibalas",
+  "en": "bulletproof vests",
+  "de": "schusssichere Westen",
+  "pl": "kamizelki kuloodporne",
+  "model": "claude-opus-5-5"
+ },
+ "es09": {
+  "q": "carena y modernización de buques de la armada",
+  "en": "careening and modernisation of naval vessels",
+  "de": "Dockung und Modernisierung von Marineschiffen",
+  "pl": "dokowanie i modernizacja okrętów marynarki wojennej",
+  "model": "claude-opus-5-5"
+ },
+ "es10": {
+  "q": "uniformes militares",
+  "en": "military uniforms",
+  "de": "Militäruniformen",
+  "pl": "mundury wojskowe",
+  "model": "claude-opus-5-5"
+ },
+ "es11": {
+  "q": "radar de defensa aérea",
+  "en": "air defence radar",
+  "de": "Luftverteidigungsradar",
+  "pl": "radar obrony powietrznej",
+  "model": "claude-opus-5-5"
+ },
+ "es12": {
+  "q": "fusiles y armas ligeras",
+  "en": "rifles and small arms",
+  "de": "Gewehre und Kleinwaffen",
+  "pl": "karabiny i broń strzelecka",
+  "model": "claude-opus-5-5"
+ },
+ "es13": {
+  "q": "equipos de protección NBQ",
+  "en": "CBRN protective equipment",
+  "de": "ABC-Schutzausrüstung",
+  "pl": "sprzęt ochrony przed skażeniami CBRN",
+  "model": "claude-opus-5-5"
+ },
+ "es14": {
+  "q": "simuladores de entrenamiento militar",
+  "en": "military training simulators",
+  "de": "militärische Trainingssimulatoren",
+  "pl": "symulatory szkoleniowe dla wojska",
+  "model": "claude-opus-5-5"
+ },
+ "es15": {
+  "q": "desactivación de explosivos",
+  "en": "explosive ordnance disposal",
+  "de": "Kampfmittelbeseitigung",
+  "pl": "neutralizacja materiałów wybuchowych",
+  "model": "claude-opus-5-5"
+ },
+ "pt01": {
+  "q": "sistemas anti-drone",
+  "en": "anti-drone systems",
+  "de": "Drohnenabwehrsysteme",
+  "pl": "systemy antydronowe",
+  "model": "claude-opus-5-5"
+ },
+ "pt02": {
+  "q": "munições de artilharia",
+  "en": "artillery ammunition",
+  "de": "Artilleriemunition",
+  "pl": "amunicja artyleryjska",
+  "model": "claude-opus-5-5"
+ },
+ "pt03": {
+  "q": "manutenção de helicópteros militares",
+  "en": "military helicopter maintenance",
+  "de": "Wartung von Militärhubschraubern",
+  "pl": "obsługa techniczna śmigłowców wojskowych",
+  "model": "claude-opus-5-5"
+ },
+ "pt04": {
+  "q": "óculos de visão noturna",
+  "en": "night vision goggles",
+  "de": "Nachtsichtbrillen",
+  "pl": "gogle noktowizyjne",
+  "model": "claude-opus-5-5"
+ },
+ "pt05": {
+  "q": "peças para viaturas blindadas",
+  "en": "spare parts for armoured vehicles",
+  "de": "Ersatzteile für gepanzerte Fahrzeuge",
+  "pl": "części zamienne do pojazdów opancerzonych",
+  "model": "claude-opus-5-5"
+ },
+ "pt06": {
+  "q": "rádios táticos",
+  "en": "tactical radios",
+  "de": "taktische Funkgeräte",
+  "pl": "radiostacje taktyczne",
+  "model": "claude-opus-5-5"
+ },
+ "pt07": {
+  "q": "coletes balísticos",
+  "en": "ballistic vests",
+  "de": "ballistische Schutzwesten",
+  "pl": "kamizelki balistyczne",
+  "model": "claude-opus-5-5"
+ },
+ "pt08": {
+  "q": "fardamento militar",
+  "en": "military uniforms",
+  "de": "Militäruniformen",
+  "pl": "umundurowanie wojskowe",
+  "model": "claude-opus-5-5"
+ },
+ "pt09": {
+  "q": "radar de defesa aérea",
+  "en": "air defence radar",
+  "de": "Luftverteidigungsradar",
+  "pl": "radar obrony powietrznej",
+  "model": "claude-opus-5-5"
+ },
+ "pt10": {
+  "q": "simuladores de treino militar",
+  "en": "military training simulators",
+  "de": "militärische Trainingssimulatoren",
+  "pl": "symulatory do szkolenia wojskowego",
+  "model": "claude-opus-5-5"
+ }
+}

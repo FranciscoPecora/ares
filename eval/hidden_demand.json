@@ -28,6 +28,164 @@
    "seed_inside": 0.5555555555555556
   }
  },
+ "H_core": {
+  "share": 0.6974298134225756,
+  "ci95": [
+   0.5702864680290142,
+   0.8227521990764329
+  ],
+  "merged": {
+   "expansion": "seed_outside"
+  },
+  "precision": {
+   "seed_outside": 0.4489795918367347,
+   "seed_inside": 0.37037037037037035
+  }
+ },
+ "H_main_code": {
+  "share": 0.7521482091112,
+  "ci95": [
+   0.6779051262111947,
+   0.8222310583469259
+  ],
+  "merged": {
+   "expansion": "seed_outside"
+  },
+  "precision": {
+   "seed_outside": 0.5102040816326531,
+   "seed_inside": 0.5555555555555556
+  }
+ },
+ "H_per_procedure": {
+  "share": 0.6335836936751863,
+  "ci95": [
+   0.5243359971770682,
+   0.7369252242983257
+  ],
+  "merged": {
+   "expansion": "seed_outside"
+  },
+  "precision": {
+   "seed_outside": 0.5102040816326531,
+   "seed_inside": 0.5555555555555556
+  }
+ },
+ "stratum_sizes": {
+  "seed_outside": 50755,
+  "seed_inside": 36545,
+  "expansion": 20000
+ },
+ "n_pos_per_procedure": {
+  "seed_outside": 18791,
+  "seed_inside": 10447,
+  "expansion": 879
+ },
+ "hidden_estimated": {
+  "seed_outside": 18195,
+  "expansion": 1059
+ },
+ "expansion_share_of_hidden": 0.05498436589114421,
+ "label_only": {
+  "all_600": {
+   "outside_35": {
+    "share": 0.6985220566896849,
+    "ci95": [
+     0.6469238801778903,
+     0.7479469672457205
+    ]
+   },
+   "outside_all": {
+    "share": 0.6180397074030306,
+    "ci95": [
+     0.5534622260804897,
+     0.6812028233698173
+    ]
+   },
+   "n": 598,
+   "relevant_rate": {
+    "seed_outside": 0.6148648648648649,
+    "seed_inside": 0.38666666666666666,
+    "expansion": 0.07666666666666666
+   }
+  },
+  "train": {
+   "outside_35": {
+    "share": 0.7298644721401695,
+    "ci95": [
+     0.6771581512113035,
+     0.7819621639667749
+    ]
+   },
+   "outside_all": {
+    "share": 0.652066791852818,
+    "ci95": [
+     0.573721057367753,
+     0.7236455224055063
+    ]
+   },
+   "n": 396,
+   "relevant_rate": {
+    "seed_outside": 0.7325581395348837,
+    "seed_inside": 0.3925233644859813,
+    "expansion": 0.07881773399014778
+   }
+  },
+  "test": {
+   "outside_35": {
+    "share": 0.6418059394374372,
+    "ci95": [
+     0.5398528914094763,
+     0.7522631633763046
+    ]
+   },
+   "outside_all": {
+    "share": 0.5555505935773097,
+    "ci95": [
+     0.4327758478016166,
+     0.6837981595401115
+    ]
+   },
+   "n": 202,
+   "relevant_rate": {
+    "seed_outside": 0.45161290322580644,
+    "seed_inside": 0.37209302325581395,
+    "expansion": 0.07216494845360824
+   }
+  },
+  "all_600_core_only": {
+   "outside_35": {
+    "share": 0.7460587258048652,
+    "ci95": [
+     0.6890198911942852,
+     0.8078134199009808
+    ]
+   },
+   "outside_all": {
+    "share": 0.6566965545015245,
+    "ci95": [
+     0.5805345014249947,
+     0.734747106562228
+    ]
+   },
+   "n": 598,
+   "relevant_rate": {
+    "seed_outside": 0.49324324324324326,
+    "seed_inside": 0.24,
+    "expansion": 0.03666666666666667
+   }
+  }
+ },
+ "by_value": {
+  "share": 0.46543813268348866,
+  "value_eur_bn": {
+   "seed_inside": 46.49,
+   "seed_outside": 43.03,
+   "expansion": 1.05
+  },
+  "result_notices": 25240,
+  "with_eur_value": 9406,
+  "coverage": 0.372662440570523
+ },
  "n_pos": {
   "seed_outside": 35663,
   "seed_inside": 19847,

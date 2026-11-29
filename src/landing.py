@@ -170,17 +170,60 @@ def trends_block(t: dict | None) -> str:
     )
 
 
+def how_built(author: str | None) -> str:
+    """Who did what. Written plainly so a reader can tell the author's work from the model's."""
+    who = html.escape(author or "The author")
+    rows = [
+        (
+            who,
+            "Chose the question and the two hypotheses, and set the targets. Reviewed 231 "
+            "candidate defence buyers by hand. Labelled all 600 gold notices for relevance and "
+            "capability, blind to every model. Graded the 80 cross-language search pairs that "
+            "decide H2 and its follow-up, audited 60 of Claude's search grades and its supplier "
+            "pair labels. Made the judgement calls recorded as amendments (the broad definition "
+            "of defence, what to do after the audit failed), and reviewed every result.",
+        ),
+        (
+            "Claude (Anthropic)",
+            "Through Claude Code, wrote most of the Python, the site and the documents, "
+            "including drafts of SPEC.md, under the author's direction and review. Also used "
+            "inside the pipeline, always cached and never as a gold label: English translations "
+            "as a reading aid for labelling (A20), a rubric baseline classifier, capability tags, "
+            "and supplier and search grades that the author audited (A21, A22).",
+        ),
+        (
+            "Public data",
+            "TED, the EU's procurement journal, and PLACSP, Spain's national platform. The bge-m3 "
+            "embedding model (BAAI) ran locally.",
+        ),
+    ]
+    trs = "".join(f"<tr><td>{a}</td><td>{html.escape(b)}</td></tr>" for a, b in rows)
+    return (
+        f'<table class="log">{trs}</table><p class="note">Built 24 to 29 November 2026. The '
+        "commit history shows every step; the full account is in the README.</p>"
+    )
+
+
 def render(f: dict, cfg: dict) -> str:
     e = html.escape
     t = (ROOT / "src/landing.html").read_text()
     h = f["h"]
     if h:
         s_, (lo, hi) = h["H"]["share"], h["H"]["ci95"]
-        headline = f"<em>{pct(s_)}</em> of Europe's defence-relevant tenders carry no defence code."
+        a_ = h.get("H_all")
+        all_txt = (
+            f" Outside every defence-related code: {pct(a_['share'])} "
+            f"({pct(a_['ci95'][0])} to {pct(a_['ci95'][1])})."
+            if a_
+            else ""
+        )
+        headline = (
+            f"<em>{pct(s_)}</em> of Europe's defence-relevant tenders carry no CPV&nbsp;35 code."
+        )
         h1 = (
             f'<div class="fig e">{pct(s_)}</div><div class="what"><b>of defence-relevant '
             f"notices sit outside CPV 35</b>95% interval {pct(lo)} to {pct(hi)}, corrected "
-            "for classifier precision in each stratum.</div>"
+            f"for classifier precision in each stratum.{all_txt}</div>"
         )
     else:
         headline = "How many of Europe's defence tenders sit <em>outside CPV 35</em>?"
@@ -195,7 +238,8 @@ def render(f: dict, cfg: dict) -> str:
         h2 = (
             f'<div class="fig">{pct(hy["h2"])}</div><div class="what"><b>of Spanish and '
             "Portuguese queries find a German or Polish match in the top 10</b>Hybrid search, "
-            f"{hy['eligible']} eligible queries, judged by hand.</div>"
+            f"{round(hy['h2'] * hy['eligible'])} of {hy['eligible']} eligible queries "
+            "(95% interval 11% to 60%), judged by hand. Missed.</div>"
         )
     else:
         h2 = (
@@ -213,6 +257,7 @@ def render(f: dict, cfg: dict) -> str:
         for x in [
             e(author) if author else "",
             f'<a href="{e(repo)}/blob/main/docs/FINDING.md">The finding</a>' if repo else "",
+            f'<a href="{e(repo)}/raw/main/docs/ares-finding.pdf">PDF write-up</a>' if repo else "",
             '<a href="trends.html">Trends and events</a>',
             f'<a href="{e(repo)}/blob/main/FAILURES.md">Failures</a>' if repo else "",
             f'<a href="{e(repo)}">Source code</a>' if repo else "",
@@ -224,6 +269,20 @@ def render(f: dict, cfg: dict) -> str:
         fig3 = (pct(h["H"]["share"]), "outside CPV 35")
     else:
         fig3 = (f"{sp.get('defence_not_on_ted', 0):,}", "Spanish defence tenders off TED")
+    lo_ = (h or {}).get("label_only", {}).get("all_600")
+    label_only = (
+        f"{pct(lo_['outside_35']['share'])} ({pct(lo_['outside_35']['ci95'][0])} to "
+        f"{pct(lo_['outside_35']['ci95'][1])}) on all 600 labels"
+        if lo_
+        else "pending"
+    )
+    clf = {}
+    if (EVAL / "results.csv").exists():
+        import csv
+
+        for r_ in csv.DictReader((EVAL / "results.csv").open()):
+            clf[r_["system"]] = r_
+    lg = clf.get("logreg_bge_m3")
     vals = {
         "HEADLINE": headline,
         "H1_ROW": h1,
@@ -247,6 +306,28 @@ def render(f: dict, cfg: dict) -> str:
         if repo
         else "",
         "FOOTER": foot or "Ares",
+        "AUTHOR": e(author or "the Ares author"),
+        "OG_DESC": e(
+            (f"{pct(h['H']['share'])} of Europe's defence-relevant tenders carry no CPV 35 code. ")
+            if h
+            else ""
+        )
+        + "2.5 million EU tender notices, 24 languages, a pre-registered estimate.",
+        "HINT": "Green squares: notices with no CPV 35 code. Gold: with one.",
+        "BUILT": "24 to 29 November 2026",
+        "LEAD_DEF": "Defence-relevant here means bought for armed forces or state security forces "
+        "(armed forces, police, border guard, coast guard, customs enforcement, intelligence) "
+        "and specific to that use, or dual-use; it includes the support they run on "
+        "(maintenance, construction, transport, fuel, software). The share by contract value, "
+        f"where values are published, is lower: {pct(h['by_value']['share'])}."
+        if h and "by_value" in h
+        else "",
+        "LABEL_ONLY": label_only,
+        "LABEL_ONLY_SHORT": label_only,
+        "HOW_BUILT": how_built(author),
+        "CLF_P": f"{float(lg['precision']):.2f}" if lg else "pending",
+        "CLF_R": f"{float(lg['recall']):.2f}" if lg else "pending",
+        "H2_PCT": pct(hy["h2"]) if hy else "pending",
         "TRENDS_BLOCK": trends_block(f.get("trends")),
     }
     for k, v in vals.items():

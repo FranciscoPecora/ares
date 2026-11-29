@@ -1,6 +1,6 @@
 # Finding: most European defence tenders sit outside CPV 35
 
-Ares, November 2026. Questions, estimator and targets fixed in [SPEC.md](../SPEC.md) on
+Francisco Pecora, Ares, November 2026. Questions, estimator and targets fixed in [SPEC.md](../SPEC.md) on
 24 November 2026, before any notice was labelled. Every number below is generated from `eval/`
 into [RESULTS.md](RESULTS.md); later changes to the plan are listed as amendments in SPEC.md.
 
@@ -13,6 +13,13 @@ equipment"). That filter misses most of them.
 **64% of defence-relevant notices on TED carry no CPV 35 code** (95% interval 53% to 74%).
 H1 asked for at least 20%: **met**, by a wide margin. Even against every defence-related code
 the project knows (A9), 55% (45% to 64%) carry none.
+
+Four checks point the same way. From the 600 hand labels alone, with no classifier, the share
+is 70% (65% to 75%): each stratum's sample is random, so its labelled rate estimates the
+stratum's. For defence_core alone (excluding dual-use) it is 70% (57% to 82%). Counting each
+procedure once instead of each notice: 63% (52% to 74%). Judging by the main code only: 75%
+(68% to 82%). By contract value, where values are published (37% of award notices), the share
+is lower, about 47%: the notices outside CPV 35 are smaller contracts on average.
 
 Population: all 2,490,139 TED notices published from 1 January 2024 to 24 November 2026, in
 24 languages; the estimate covers the 2,461,216 eForms notices.
@@ -58,9 +65,11 @@ notices are wrong.
 
 ## Limits
 
-- **One labeller.** All relevance labels come from one person. No inter-annotator agreement
-  was measured, and the test set contains a few labels that look inconsistent with the
-  guideline ([FAILURES.md](../FAILURES.md)).
+- **One labeller, possibly drifting.** All relevance labels come from one person. No
+  agreement was measured. In the seed-outside stratum, 73% of train notices (2024 to 2025)
+  were labelled relevant against 45% of test notices (2026), p = 0.0006: newer notices may
+  differ, or the labelling drifted. The label-only estimate is 73% on train labels and 64% on
+  test labels, so H1 holds either way ([FAILURES.md](../FAILURES.md)).
 - **An imprecise classifier.** Test precision 0.53 against a 0.90 target. The share is
   corrected for it, but the country chart on the site shows raw flagged notices.
 - **Only what reaches TED.** Notices below the EU thresholds and contracts exempt under
@@ -90,6 +99,14 @@ September 2025 incursion; Polish security buying after the November 2025 rail sa
 what chance alone gives. Big policy moves (ReArm Europe, the German debt-brake reform, the NATO
 5% pledge) show no visible step in tender counts within 12 months. Details, forecasts and the
 artefact that nearly became a headline: [TRENDS.md](TRENDS.md).
+
+## Related work and method
+
+The European Commission's 2016 evaluation of the defence directive (COM(2016) 762) and FFI's
+survey of TED award notices (Andås, 2016) describe notices that use the directive or defence
+codes; Ares measures what lies outside them. The estimator is a classify, count and correct
+quantifier (Forman, 2008); prediction-powered inference (Angelopoulos et al., 2023) addresses
+the same setting of few labels beside many predictions and is a natural next estimator.
 
 ## What would make it stronger
 

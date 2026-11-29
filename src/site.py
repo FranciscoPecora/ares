@@ -1,9 +1,8 @@
 """Static site (week 6). Publishes derived records only: ids, dates, countries, language,
-TED's own English title, capability tags and LLM summaries when they exist, values, and the
-TED link. No original-language text, no supplier names.
+TED's own title field, classifier score, why each notice is included, award values, and the
+TED link. No supplier names, no notice body text.
 
-Scope: the classifier-positive set when data/positives.parquet exists, else the eForms seed,
-labelled as such on the page.
+Scope: the classifier-positive set (data/positives.parquet, written by classify share).
 """
 
 import json
@@ -11,39 +10,78 @@ import shutil
 
 import duckdb
 
-from src.config import DATA, ROOT
+from src.config import DATA, ROOT, load
 
 SITE = ROOT / "site"
 
 
 def records() -> tuple[list[dict], str]:
+    """One record per flagged notice: id, date, country, language, form, TED title, outside 35,
+    classifier score (s), why it is in the set (w), defence core (k), award value (v).
+
+    w letters: b = defence or security buyer (declared main activity, or reviewed by hand),
+    d = defence directive, c = a defence CPV code (config defence_codes), m = model only.
+    v: EUR total on award notices only, once per procedure, under the A17 cap.
+    """
+    import polars as pl
+
+    from src import buyers
+
+    cfg = load()
     full = f"{DATA}/ted/full/day/*.parquet"
     pos = DATA / "positives.parquet"
-    if pos.exists():
-        scope = f"publication_number in (select publication_number from '{pos}')"
-        label = "classifier-positive notices"
-    else:
-        scope = "list_has_any(routes, ['cpv35','cpv506','cpv734','cpv7522','directive'])"
-        label = "seed notices: a defence code, the defence directive or a defence buyer"
-    tags = DATA / "tags.parquet"
-    join = (
-        f"left join (select publication_number, list(capability) caps, any_value(summary) summary "
-        f"from '{tags}' group by 1) t using (publication_number)"
-        if tags.exists()
-        else ""
-    )
-    cols = "t.caps, t.summary" if tags.exists() else "null as caps, null as summary"
-    rel = duckdb.sql(
+    cap = float(cfg["analytics"]["value_cap_eur"])
+    df = duckdb.sql(
         f"""select n.publication_number as id, n.publication_date::varchar as d,
                    n.buyer_countries[1] as c, n.language as l, n.form_type as f,
-                   n.title_en as t, n.outside_35 as o,
-                   if(n.total_value_cur = ['EUR'] and n.total_value <= 5e9,
-                      round(n.total_value), null) as v, {cols}
-            from read_parquet('{full}') n {join}
-            where n.schema_era = 'eforms' and {scope}
-            order by n.publication_date desc"""
+                   n.title_en as t, n.outside_35 as o, p.score, n.cpv, n.legal_basis,
+                   n.main_activities, n.buyer_names, n.buyer_countries,
+                   coalesce(n.procedure_id, n.publication_number) as proc,
+                   if(n.form_type = 'result' and n.total_value_cur = ['EUR']
+                      and n.total_value <= {cap}, round(n.total_value), null) as v
+            from read_parquet('{full}') n join read_parquet('{pos}') p using (publication_number)
+            where n.schema_era = 'eforms'
+            order by n.publication_date desc, n.publication_number"""
+    ).pl()
+    kept = buyers.reviewed()
+    codes = "^(" + "|".join(cfg["defence_codes"]) + ")"
+    reviewed = [
+        any((buyers.norm(b), c) in kept for b in bs or [] for c in cs or [])
+        for bs, cs in df.select("buyer_names", "buyer_countries").iter_rows()
+    ]
+    act = df["main_activities"].list.eval(pl.element().is_in(["defence", "pub-os"])).list.any()
+    df = df.with_columns(
+        buyer=pl.Series(reviewed) | act.fill_null(False),
+        directive=pl.col("legal_basis").list.contains("32009L0081").fill_null(False),
+        code=pl.col("cpv").list.eval(pl.element().str.contains(codes)).list.any().fill_null(False),
     )
-    return [dict(zip(rel.columns, r, strict=True)) for r in rel.fetchall()], label
+    # award value once per procedure: the oldest award notice in the file carries it
+    first = df.filter(pl.col("v").is_not_null()).group_by("proc").agg(pl.col("id").last())
+    df = df.with_columns(
+        v=pl.when(pl.col("id").is_in(first["id"].implode())).then("v").otherwise(None)
+    )
+    out = []
+    for r in df.iter_rows(named=True):
+        w = (
+            ("b" if r["buyer"] else "")
+            + ("d" if r["directive"] else "")
+            + ("c" if r["code"] else "")
+        )
+        rec = {
+            "id": r["id"],
+            "d": r["d"],
+            "c": r["c"],
+            "f": r["f"],
+            "t": r["t"],
+            "o": int(bool(r["o"])),
+            "s": round(r["score"], 2),
+            "w": w or "m",
+            "k": int(bool(r["buyer"] or r["directive"])),
+        }
+        if r["v"] is not None:
+            rec["v"] = r["v"]
+        out.append(rec)
+    return out, "notices the classifier flags as defence-relevant"
 
 
 def main() -> None:
@@ -59,6 +97,9 @@ def main() -> None:
     agg = [{"c": c, "n": n, "out": o} for c, (n, o) in sorted(counts.items())]
     (SITE / "countries.json").write_text(json.dumps(agg, separators=(",", ":")))
     shutil.copy(ROOT / "src/ares.js", SITE / "ares.js")
+    (SITE / "synonyms.json").write_text(
+        json.dumps(load()["explorer_synonyms"], ensure_ascii=False, separators=(",", ":"))
+    )
     html = (ROOT / "src/site.html").read_text().replace("__SCOPE__", label)
     (SITE / "explore.html").write_text(html)
     print(f"site/explore.html with {len(rows)} records ({label})")

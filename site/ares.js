@@ -146,12 +146,11 @@
       }
       return bd < 400 ? best : null;
     }
+    let focus = 0; // 0: every square shown; 1: the cursor lens is on
     function draw() {
       t += 0.01;
-      if (o.lens && performance.now() - lastMove > 2500) {
-        mx = box.x + box.w * (0.55 + 0.3 * Math.sin(t * 0.6));
-        my = box.y + box.h * (0.6 + 0.22 * Math.sin(t * 1.1));
-      }
+      const want = o.lens && performance.now() - lastMove < 2500 ? 1 : 0;
+      focus += (want - focus) * 0.08;
       lx += (mx - lx) * 0.16; ly += (my - ly) * 0.16;
       ctx.clearRect(0, 0, W, H);
       if (geo) {
@@ -184,9 +183,11 @@
         if (d.o) {
           // Same size and opacity as brass, so the eye reads the real two-to-one ratio.
           let a = 0.58;
-          if (o.lens) {
+          if (o.lens && focus > 0.01) {
+            // With the cursor on the map, squares outside the lens dim so the lens reads.
             const q = (x - lx) ** 2 + (y - ly) ** 2;
-            a = q < R2 ? 0.3 + 0.45 * (1 - q / R2) ** 0.5 : 0.05;
+            const la = q < R2 ? 0.3 + 0.45 * (1 - q / R2) ** 0.5 : 0.12;
+            a = 0.58 + (la - 0.58) * focus;
           }
           ctx.globalAlpha = Math.min(1, a * dim * hot); ctx.fillStyle = o.ember;
           ctx.fillRect(x - sz / 2, y - sz / 2, sz, sz);
@@ -198,7 +199,16 @@
       ctx.globalAlpha = 1;
       if (o.onFrame) o.onFrame({ lx, ly, hover: hoverC });
     }
-    function loop() { draw(); requestAnimationFrame(loop); }
+    // Animate only while the canvas is on screen and the tab is visible.
+    let visible = true, running = false;
+    function loop() {
+      if (!visible || document.hidden) { running = false; return; }
+      draw(); requestAnimationFrame(loop);
+    }
+    function wake() { if (!still && !running && visible && !document.hidden) { running = true; requestAnimationFrame(loop); } }
+    if ("IntersectionObserver" in window)
+      new IntersectionObserver((es) => { visible = es[0].isIntersecting; wake(); }).observe(canvas);
+    document.addEventListener("visibilitychange", wake);
     canvas.addEventListener("pointermove", (e) => {
       const b = canvas.getBoundingClientRect();
       mx = e.clientX - b.left; my = e.clientY - b.top; lastMove = performance.now();
@@ -214,7 +224,7 @@
     addEventListener("resize", fit);
     fit();
     geography().then((g) => { geo = g; rebuild(); }).catch(() => {});
-    if (!still) requestAnimationFrame(loop);
+    wake();
     return {
       set(c, n) { counts = c; maxDots = n || maxDots; byC = Object.fromEntries(c.map((x) => [x.c, x])); rebuild(); },
       select(k) { selected = k; if (still) draw(); },

@@ -8,10 +8,11 @@ from the test split, scored once; nothing was retuned after it. H1 was met (64%,
 |---|---|---|
 | Relevance precision >= 0.90 | 0.53 (0.42 to 0.63) | missed |
 | Relevance recall >= 0.85 | 0.78 (0.67 to 0.89) | missed |
-| H2: cross-language hit rate >= 75% | 30% (3 of 10 queries) | missed |
+| H2: cross-language hit rate >= 75% | 30% (3 of 10 queries; 95% interval 11% to 60%) | missed |
 | Capability tags micro-F1 >= 0.80 | 0.63 (0.50 to 0.74) | missed |
 | Supplier resolution F1 >= 0.90 | 0.81 (0.65 to 0.93) | missed |
 | nDCG@10, recall@10 | not reported | A22 audit failed |
+| Label agreement | not measured | one labeller; possible drift, see below |
 
 ## Relevance classifier: precision 0.53
 
@@ -92,12 +93,34 @@ During labelling, the space class was found late and two satellite tenders were 
 communications; they were corrected in the train split before any scoring. Next: fewer, broader
 classes or a primary-tag rule.
 
-## Single labeller
+## Single labeller, fast labelling, and possible drift
 
 All relevance and capability labels come from one person, so agreement between labellers was
 never measured. The guideline was revised once (v2, before the test set) to settle generic
-goods and the meaning of security. A second labeller on the 202 test notices is the most useful
-next step: it would measure agreement and settle the possible slips listed above.
+goods and the meaning of security.
+
+The label timestamps raise two concerns, found on 2026-11-29 in an outside review:
+
+- **Pace.** The 398 train labels took about 3.5 hours in three sittings (median 12 seconds
+  between labels). The 202 test labels took about an hour; 182 of them in one 39-minute
+  sitting, median 7 seconds per label. Many notices are obvious at a glance (food, cleaning),
+  but borderline ones deserve more.
+- **Drift between train and test.** In the stratum that carries the headline (seed notices
+  outside CPV 35), 73% of train notices were labelled relevant (63 of 86) against 45% of test
+  notices (28 of 62); Fisher's exact test p = 0.0006. The split is by date (train 2024 to
+  December 2025, test December 2025 to November 2026), so the notices themselves may differ:
+  within train, 2024 notices were 78% relevant and 2025 notices 70%. Date and labeller drift
+  cannot be separated with one labeller.
+
+Effect on the headline: the classifier-free estimate is 73% on train labels and 64% on test
+labels; the classifier-based H, which uses test precision, is 64%. Both clear the 20% target by
+a wide margin, so H1 holds either way, but the point estimate is not certain to within ten
+points.
+
+What would settle it, both built and waiting for labels (`make agreement-pages`): a blind
+re-label of 100 gold notices by the same person (self-agreement) and the 202 test notices by a
+second labeller who reads the guideline first. `python -m src.agreement` reports Cohen's kappa
+in RESULTS.md.
 
 ## Supplier resolution: F1 0.81 against 0.90 (A13, A21)
 

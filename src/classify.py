@@ -209,6 +209,85 @@ def estimate(
     }
 
 
+def by_value(pos: pl.DataFrame, h: dict, cfg: dict) -> dict:
+    """Share by awarded value instead of count (added 2026-11-29). Result notices with a EUR
+    total at or under the A17 cap, one per procedure, weighted by each stratum's count
+    precision (assumes precision does not depend on value)."""
+    cap = float(cfg["analytics"]["value_cap_eur"])
+    r = pos.filter(
+        (pl.col("form_type") == "result")
+        & pl.col("total_value").is_not_null()
+        & (pl.col("total_value_cur").list.first() == "EUR")
+        & (pl.col("total_value") <= cap)
+    )
+    r = r.with_columns(key=pl.coalesce("procedure_id", "publication_number")).unique(
+        "key", keep="first"
+    )
+    results = pos.filter(pl.col("form_type") == "result").height
+    prec = {s: h["precision"][h["merged"].get(s, s)] for s in ("seed_inside", "seed_outside")}
+    prec["expansion"] = (
+        prec["seed_outside"] if "expansion" in h["merged"] else h["precision"]["expansion"]
+    )
+    v = dict(r.group_by("stratum").agg(pl.col("total_value").sum()).iter_rows())
+    w = {s: v.get(s, 0.0) * prec[s] for s in prec}
+    return {
+        "share": sum(w[s] for s in ("seed_outside", "expansion")) / sum(w.values()),
+        "value_eur_bn": {s: round(x / 1e9, 2) for s, x in v.items()},
+        "result_notices": results,
+        "with_eur_value": r.height,
+        "coverage": r.height / max(results, 1),
+    }
+
+
+def label_only(sizes: dict, pop: pl.DataFrame, cfg: dict, n: int = 2000) -> dict:
+    """Share estimated from the hand labels alone, no classifier (design-based).
+
+    Each stratum's sample is random, so its labelled-relevant rate estimates the stratum's
+    relevant rate. Share = sum over strata N_s * mean(relevant and outside) / sum N_s *
+    mean(relevant). Stratified bootstrap over labelled notices.
+    """
+    lab = pl.concat([scored(labels("train")), scored(labels("test"))]).join(
+        pop.select("publication_number", "outside_35", "outside_all"), on="publication_number"
+    )
+    rng = np.random.default_rng(0)
+    out = {}
+    for name, split, pos_set in [
+        ("all_600", None, POSITIVE),
+        ("train", "train", POSITIVE),
+        ("test", "test", POSITIVE),
+        ("all_600_core_only", None, {"defence_core"}),
+    ]:
+        d = lab if split is None else lab.filter(pl.col("split") == split)
+        by = {}
+        for s in sizes:
+            x = d.filter(pl.col("stratum") == s)
+            rel = x["label"].is_in(list(pos_set)).to_numpy()
+            by[s] = (rel, x["outside_35"].to_numpy(), x["outside_all"].to_numpy())
+
+        def share(b, k):
+            num = sum(sizes[s] * (r & o[k]).mean() for s, (r, *o) in b.items() if len(r))
+            den = sum(sizes[s] * r.mean() for s, (r, *_) in b.items() if len(r))
+            return num / den
+
+        res = {}
+        for k, key in ((0, "outside_35"), (1, "outside_all")):
+            boots = []
+            for _ in range(n):
+                bb = {}
+                for s, (r, a, c) in by.items():
+                    i = rng.integers(0, len(r), len(r))
+                    bb[s] = (r[i], a[i], c[i])
+                boots.append(share(bb, k))
+            res[key] = {
+                "share": float(share(by, k)),
+                "ci95": [float(np.quantile(boots, 0.025)), float(np.quantile(boots, 0.975))],
+            }
+        res["n"] = d.height
+        res["relevant_rate"] = {s: float(r.mean()) for s, (r, *_) in by.items() if len(r)}
+        out[name] = res
+    return out
+
+
 def share_cmd(system: str = "logreg_bge_m3") -> None:
     cfg = load()
     full = mark_seed(corpus("full"), cfg["routes"], reviewed())
@@ -225,8 +304,12 @@ def share_cmd(system: str = "logreg_bge_m3") -> None:
     )
     tr, te = scored(labels("train")), scored(labels("test"))
     pred_pop = systems(tr, pop, full)[system]
+    clf = logreg().fit(
+        vectors(tr["publication_number"].to_list()), tr["label"].is_in(list(POSITIVE)).to_numpy()
+    )
+    score_pop = clf.predict_proba(vectors(pop["publication_number"].to_list()))[:, 1]
     pred_te = systems(tr, te, full)[system]
-    pop = pop.with_columns(pred=pl.Series(pred_pop))
+    pop = pop.with_columns(pred=pl.Series(pred_pop), score=pl.Series(score_pop))
     pos = pop.filter("pred")
     n_pos = dict(pos.group_by("stratum").len().iter_rows())
     n_out35 = {s: (n if s != "seed_inside" else 0) for s, n in n_pos.items()}
@@ -234,10 +317,35 @@ def share_cmd(system: str = "logreg_bge_m3") -> None:
     gold = te["label"].is_in(list(POSITIVE)).to_numpy()
     st = te["stratum"].to_numpy()
     test = {s: gold[(st == s) & pred_te] for s in n_pos}
+    # SPEC 3 sensitivity: outside by the main code only, and the procedure as the unit
+    main_out = ~pos["cpv_main"].list.eval(pl.element().str.starts_with("35")).list.any().fill_null(
+        False
+    )
+    n_outmain = dict(pos.filter(main_out).group_by("stratum").len().iter_rows())
+    proc = pos.with_columns(key=pl.coalesce("procedure_id", "publication_number")).unique(
+        "key", keep="first"
+    )
+    n_pos_p = dict(proc.group_by("stratum").len().iter_rows())
+    n_out_p = {s: (n if s != "seed_inside" else 0) for s, n in n_pos_p.items()}
+    core = te["label"].eq("defence_core").to_numpy()
+    test_core = {s: core[(st == s) & pred_te] for s in n_pos}
+    sizes = dict(pop.group_by("stratum").len().iter_rows())
+    h = estimate(n_pos, n_out35, test)
+    prec = lambda s: h["precision"][h["merged"].get(s, s)]  # noqa: E731
+    hidden = {s: n_pos[s] * prec(s) for s in n_pos if s != "seed_inside"}
     res = {
         "system": system,
-        "H": estimate(n_pos, n_out35, test),
+        "H": h,
         "H_all": estimate(n_pos, {s: n_outall.get(s, 0) for s in n_pos}, test),
+        "H_core": estimate(n_pos, n_out35, test_core),
+        "H_main_code": estimate(n_pos, {s: n_outmain.get(s, 0) for s in n_pos}, test),
+        "H_per_procedure": estimate(n_pos_p, n_out_p, test),
+        "stratum_sizes": sizes,
+        "n_pos_per_procedure": n_pos_p,
+        "hidden_estimated": {s: round(v) for s, v in hidden.items()},
+        "expansion_share_of_hidden": hidden.get("expansion", 0) / sum(hidden.values()),
+        "label_only": label_only(sizes, pop, cfg),
+        "by_value": by_value(pos, h, cfg),
         "n_pos": n_pos,
         "recall_by_stratum": {
             s: float(pred_te[(st == s) & gold].mean()) if ((st == s) & gold).any() else None
@@ -245,7 +353,7 @@ def share_cmd(system: str = "logreg_bge_m3") -> None:
         },
     }
     (ROOT / "eval/hidden_demand.json").write_text(json.dumps(res, indent=1) + "\n")
-    pos.select("publication_number").write_parquet(DATA / "positives.parquet")
+    pos.select("publication_number", "score", "stratum").write_parquet(DATA / "positives.parquet")
     print(json.dumps(res, indent=1))
 
 
@@ -285,9 +393,29 @@ def caps_cmd() -> None:
     print(json.dumps(res, indent=1))
 
 
+def seed_baseline() -> None:
+    """B2: "the notice is in the seed" as a classifier. A rule, no fitting; added 2026-11-29
+    after the test set was scored, as the honest baseline for what the embedding adds."""
+    te = scored(labels("test"))
+    gold = te["label"].is_in(list(POSITIVE)).to_numpy()
+    pred = (te["stratum"] != "expansion").to_numpy()
+    m = boot_prf(pred, gold)
+    row = {
+        "run_at": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
+        "commit": git_sha(),
+        "system": "B2_in_seed",
+        "n_test": len(gold),
+        **{k: json.dumps(v) if isinstance(v, list) else v for k, v in m.items()},
+        "llm_model": "",
+    }
+    df = pl.read_csv(RESULTS, infer_schema_length=0).filter(pl.col("system") != "B2_in_seed")
+    pl.concat([df, pl.DataFrame([row]).cast(pl.String)]).write_csv(RESULTS)
+    print(m)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("step", choices=["dev", "test", "share", "caps"])
+    ap.add_argument("step", choices=["dev", "test", "share", "caps", "seed-baseline"])
     ap.add_argument("--system", default="logreg_bge_m3")
     a = ap.parse_args()
     if a.step == "share":
@@ -295,4 +423,4 @@ if __name__ == "__main__":
     elif a.step == "caps":
         caps_cmd()
     else:
-        {"dev": dev, "test": test}[a.step]()
+        {"dev": dev, "test": test, "seed-baseline": seed_baseline}[a.step]()

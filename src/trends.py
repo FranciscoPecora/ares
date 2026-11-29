@@ -441,6 +441,14 @@ def markdown(r: dict) -> str:
             f"| {x['country']} | {x['sector']} | {x['earlier']} | {x['recent']} | "
             f"{pc(x['change'])} | {b} |"
         )
+    cells = g["sector"] + g["country"] + g["country_sector"]
+    clear = sum(1 for x in cells if x["ci95"][0] > 0 or x["ci95"][1] < 0)
+    L += [
+        "",
+        f"Of {len(cells)} intervals in these tables, {clear} exclude zero; with no "
+        f"correction for multiple comparisons about {round(0.05 * len(cells))} would by "
+        "chance alone. Counts are procedures, not money.",
+    ]
     fall = [x for x in g["country_sector"] if x["ci95"][1] < 0][-5:]
     if fall:
         L += [

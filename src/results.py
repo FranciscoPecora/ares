@@ -22,6 +22,17 @@ def load(name: str):
     return json.loads(f.read_text())
 
 
+def wilson(k: int, n: int, z: float = 1.96) -> list[float]:
+    """95% Wilson interval for k of n."""
+    if n == 0:
+        return [0.0, 1.0]
+    p = k / n
+    d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * (p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5 / d
+    return [max(0.0, c - h), min(1.0, c + h)]
+
+
 def pct(x: float) -> str:
     return f"{100 * x:.1f}%"
 
@@ -57,9 +68,118 @@ def h1() -> list[str]:
         "|---|---|---|",
         f"| H: outside CPV division 35 | {pct(h['share'])} | {ci(h['ci95'])} |",
         f"| H_all: outside every defence code (A9) | {pct(a['share'])} | {ci(a['ci95'])} |",
+    ]
+    for key, label in [
+        ("H_core", "H, defence_core alone (SPEC 3)"),
+        ("H_main_code", "H, sensitivity: main code only (SPEC 3)"),
+        ("H_per_procedure", "H, sensitivity: one per procedure (SPEC 3)"),
+    ]:
+        if key in r:
+            out.append(f"| {label} | {pct(r[key]['share'])} | {ci(r[key]['ci95'])} |")
+    out += [
         "",
         f"H1 says H is at least 20%: **{verdict(h['share'], 0.20, h['ci95'][0])}**.",
         f"Strata merged for having under 15 positive test items: {h['merged'] or 'none'}.",
+        "",
+    ]
+    if "stratum_sizes" in r:
+        sz, rec = r["stratum_sizes"], r["recall_by_stratum"]
+        out += [
+            "| Stratum | Notices | Classifier-positive | Test precision | Test recall |",
+            "|---|---:|---:|---:|---:|",
+        ]
+        for s in ("seed_inside", "seed_outside", "expansion"):
+            p_ = h["precision"].get(h["merged"].get(s, s))
+            out.append(
+                f"| {s} | {sz[s]:,} | {r['n_pos'][s]:,} | "
+                f"{num(p_) if p_ is not None else ''}"
+                f"{' (merged)' if s in h['merged'] else ''} | "
+                f"{num(rec[s]) if rec.get(s) is not None else ''} |"
+            )
+        out += [
+            "",
+            f"Estimated relevant notices outside CPV 35: "
+            f"{sum(r['hidden_estimated'].values()):,}, of which the embedding expansion adds "
+            f"{r['hidden_estimated'].get('expansion', 0):,} "
+            f"({pct(r['expansion_share_of_hidden'])}); the rest are seed notices.",
+            "",
+            '`B2_in_seed` in the classifier table is the rule "the notice is in the seed", '
+            "added 2026-11-29 as the honest baseline for what the embedding model adds.",
+            "",
+        ]
+    bv = r.get("by_value")
+    if bv:
+        out += [
+            "### By value instead of count",
+            "",
+            f"Share of awarded value outside CPV 35: **{pct(bv['share'])}** (no interval). "
+            f"Result notices of flagged procedures with a EUR total under the A17 cap, one per "
+            f"procedure: {bv['with_eur_value']:,} of {bv['result_notices']:,} result notices "
+            f"({pct(bv['coverage'])}) carry one, so most value is unobserved. Weighted by each "
+            "stratum's count precision, which assumes precision does not depend on value. Fewer "
+            "euros than notices sit outside CPV 35: the hidden notices are smaller contracts.",
+            "",
+        ]
+    lo = r.get("label_only")
+    if lo:
+        out += [
+            "### Without the classifier: labels alone",
+            "",
+            "Each stratum's labelled sample is random, so its relevant rate estimates the "
+            "stratum's; weighting by stratum size gives the share with no model involved "
+            "(added 2026-11-29, after the main result).",
+            "",
+            "| Labels used | n | Outside CPV 35 | 95% | Outside every defence code | 95% |",
+            "|---|---:|---:|---|---:|---|",
+        ]
+        names = {
+            "all_600": "all",
+            "train": "train only",
+            "test": "test only",
+            "all_600_core_only": "all, defence_core alone",
+        }
+        for k, v in lo.items():
+            out.append(
+                f"| {names.get(k, k)} | {v['n']} | {pct(v['outside_35']['share'])} | "
+                f"{ci(v['outside_35']['ci95'])} | {pct(v['outside_all']['share'])} | "
+                f"{ci(v['outside_all']['ci95'])} |"
+            )
+        a6 = lo["all_600"]["relevant_rate"]
+        sz = r.get("stratum_sizes", {})
+        if sz:
+            hid = {s: sz[s] * a6[s] for s in ("seed_outside", "expansion")}
+            out += [
+                "",
+                f"From the labels alone, about {round(sum(hid.values()), -2):,.0f} relevant "
+                f"notices lie outside CPV 35, {round(hid['expansion'], -2):,.0f} of them "
+                f"({pct(hid['expansion'] / sum(hid.values()))}) in the embedding expansion.",
+            ]
+        out += [""]
+    return out
+
+
+def agreement() -> list[str]:
+    r = load("agreement.json") or {}
+    out = ["## Label agreement", ""]
+    rows = []
+    for key, what in (
+        ("self", "same labeller, blind re-label of 100"),
+        ("second", "second labeller, 202 test notices"),
+    ):
+        x = r.get(key)
+        if x:
+            rows.append(
+                f"| {what} | {x['n']} | {pct(x['agreement_3way'])} | {num(x['kappa_3way'])} | "
+                f"{num(x['kappa_relevance'])} ({ci(x['kappa_relevance_ci95'], num)}) |"
+            )
+        else:
+            rows.append(f"| {what} | pending | | | |")
+    out += [
+        "Cohen's kappa. Pages: `make agreement-pages`; score: `python -m src.agreement`.",
+        "",
+        "| Comparison | n | Same label | kappa, 3 labels | kappa, relevant or not |",
+        "|---|---|---|---|---|",
+        *rows,
         "",
     ]
     return out
@@ -125,11 +245,15 @@ def retrieval() -> list[str]:
     out += [
         "H2 uses only the human's grades of the 36 Spanish/Portuguese-query x German/Polish pairs.",
         "",
-        "| System | H2 hit rate | Eligible ES/PT queries |",
-        "|---|---|---|",
+        "| System | H2 hit rate | 95% (Wilson) | Eligible ES/PT queries |",
+        "|---|---|---|---|",
     ]
     for x in r["h2"]:
-        out.append(f"| {x['system']} | {pct(x['h2'])} | {x['eligible']} |")
+        k = round(x["h2"] * x["eligible"])
+        out.append(
+            f"| {x['system']} | {pct(x['h2'])} ({k} of {x['eligible']}) | "
+            f"{ci(wilson(k, x['eligible']))} | {x['eligible']} |"
+        )
     hy = next((x for x in r["h2"] if x["system"] == "hybrid"), None)
     out += [
         "",
@@ -232,6 +356,7 @@ def main() -> None:
         "",
         *h1(),
         *classifiers(),
+        *agreement(),
         *capabilities(),
         *retrieval(),
         *suppliers(),

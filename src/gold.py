@@ -185,6 +185,35 @@ def pages(cfg: dict) -> None:
         page(d.sample(fraction=1, shuffle=True, seed=seed), DATA / f"label/{s}.html", s)
 
 
+def agreement(cfg: dict) -> None:
+    """Label pages for measuring agreement (added 2026-11-29). Neither shows any earlier label.
+
+    relabel: 100 gold notices for the same person, at least a week later if possible,
+      60 from seed_outside (the stratum behind the headline), 20 seed_inside, 20 expansion,
+      half train and half test. Saved as gold/labels-relabel.json.
+    second: the 202 test notices for a second labeller who has read
+      docs/labelling_guideline.md. Saved as gold/labels-second.json.
+    Score with: python -m src.agreement
+    """
+    picked = pl.read_csv(SAMPLE)
+    rng = np.random.default_rng(20261129)
+    want = {"seed_outside": 30, "seed_inside": 10, "expansion": 10}
+    ids_ = []
+    for st, sp in sorted(picked.select("stratum", "split").unique().iter_rows()):
+        g = picked.filter((pl.col("stratum") == st) & (pl.col("split") == sp))
+        p = sorted(g["publication_number"].to_list())
+        ids_ += [p[i] for i in rng.choice(len(p), want[st], replace=False)]
+    full = corpus("full")
+    rel = full.filter(pl.col("publication_number").is_in(ids_)).sort("publication_number")
+    page(rel.sample(fraction=1, shuffle=True, seed=7), DATA / "label/relabel.html", "relabel")
+    (ROOT / "gold/relabel_ids.json").write_text(json.dumps(sorted(ids_)) + "\n")
+    te = picked.filter(pl.col("split") == "test")["publication_number"].to_list()
+    sec = full.filter(pl.col("publication_number").is_in(te)).sort("publication_number")
+    page(sec.sample(fraction=1, shuffle=True, seed=11), DATA / "label/second.html", "second")
+    print(f"{len(ids_)} -> data/label/relabel.html; {sec.height} -> data/label/second.html")
+    _ = cfg
+
+
 def ids(cfg: dict) -> None:
     """One id file per split, for the LLM systems (python -m src.llm ... --ids FILE)."""
     d = DATA / "ids"
@@ -198,5 +227,5 @@ def ids(cfg: dict) -> None:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("what", choices=["practice", "sample", "pages", "ids"])
+    ap.add_argument("what", choices=["practice", "sample", "pages", "ids", "agreement"])
     globals()[ap.parse_args().what](load())

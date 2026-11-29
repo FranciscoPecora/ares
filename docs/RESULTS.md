@@ -116,11 +116,11 @@ Target F1 0.90: **missed**. See FAILURES.md.
 
 ## Freshness and reliability
 
-Daily job (GitHub Actions, 12:30 Brussels): 1 run logged, first 2026-11-28, latest 2026-11-28.
+Daily job (GitHub Actions, 12:30 Brussels): 2 runs logged, first 2026-11-28, latest 2026-11-29.
 
 | Measure | Target | Now |
 |---|---|---|
-| Reliability: consecutive successful runs | 30 | 1 (still running) |
+| Reliability: consecutive successful runs | 30 | 2 (still running) |
 | Freshness: notices ingested within 24 h | 95% | no notices yet (TED publishes Monday to Friday) |
 
 Only successful runs append a row, so a day without one breaks the streak. Freshness counts publication dates since the first run.

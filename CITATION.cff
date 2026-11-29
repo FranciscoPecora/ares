@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use Ares or its estimate, please cite it as below."
+title: "Ares: European defence tenders outside CPV 35"
+abstract: >-
+  An estimate, fixed in advance, of the share of defence-relevant notices on TED (the EU's
+  procurement journal, January 2024 to November 2026, 24 languages) that carry no CPV 35
+  code: 64% (95% interval 53% to 74%).
+authors:
+  - family-names: Pecora
+    given-names: Francisco
+version: 1.0.0
+date-released: 2026-11-29
+license: MIT
+repository-code: "https://github.com/FranciscoPecora/ares"
+url: "https://franciscopecora.github.io/ares/"
+keywords: [public procurement, defence, TED, CPV, quantification, multilingual retrieval]

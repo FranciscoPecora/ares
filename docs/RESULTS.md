@@ -10,9 +10,39 @@ Classifier: `logreg_bge_m3`. Precision-corrected, stratified, 95% bootstrap inte
 |---|---|---|
 | H: outside CPV division 35 | 63.6% | 52.7% to 73.9% |
 | H_all: outside every defence code (A9) | 54.9% | 45.4% to 63.7% |
+| H, defence_core alone (SPEC 3) | 69.7% | 57.0% to 82.3% |
+| H, sensitivity: main code only (SPEC 3) | 75.2% | 67.8% to 82.2% |
+| H, sensitivity: one per procedure (SPEC 3) | 63.4% | 52.4% to 73.7% |
 
 H1 says H is at least 20%: **met**.
 Strata merged for having under 15 positive test items: {'expansion': 'seed_outside'}.
+
+| Stratum | Notices | Classifier-positive | Test precision | Test recall |
+|---|---:|---:|---:|---:|
+| seed_inside | 36,545 | 19,847 | 0.56 | 0.94 |
+| seed_outside | 50,755 | 35,663 | 0.51 | 0.79 |
+| expansion | 20,000 | 2,075 | 0.51 (merged) | 0.43 |
+
+Estimated relevant notices outside CPV 35: 19,254, of which the embedding expansion adds 1,059 (5.5%); the rest are seed notices.
+
+`B2_in_seed` in the classifier table is the rule "the notice is in the seed", added 2026-11-29 as the honest baseline for what the embedding model adds.
+
+### By value instead of count
+
+Share of awarded value outside CPV 35: **46.5%** (no interval). Result notices of flagged procedures with a EUR total under the A17 cap, one per procedure: 9,406 of 25,240 result notices (37.3%) carry one, so most value is unobserved. Weighted by each stratum's count precision, which assumes precision does not depend on value. Fewer euros than notices sit outside CPV 35: the hidden notices are smaller contracts.
+
+### Without the classifier: labels alone
+
+Each stratum's labelled sample is random, so its relevant rate estimates the stratum's; weighting by stratum size gives the share with no model involved (added 2026-11-29, after the main result).
+
+| Labels used | n | Outside CPV 35 | 95% | Outside every defence code | 95% |
+|---|---:|---:|---|---:|---|
+| all | 598 | 69.9% | 64.7% to 74.8% | 61.8% | 55.3% to 68.1% |
+| train only | 396 | 73.0% | 67.7% to 78.2% | 65.2% | 57.4% to 72.4% |
+| test only | 202 | 64.2% | 54.0% to 75.2% | 55.6% | 43.3% to 68.4% |
+| all, defence_core alone | 598 | 74.6% | 68.9% to 80.8% | 65.7% | 58.1% to 73.5% |
+
+From the labels alone, about 32,700 relevant notices lie outside CPV 35, 1,500 of them (4.7%) in the embedding expansion.
 
 ## Relevance classifiers (test split, scored once)
 
@@ -22,8 +52,18 @@ Strata merged for having under 15 positive test items: {'expansion': 'seed_outsi
 | B1_keywords | 0.41 | 0.21 to 0.62 | 0.18 | 0.08 to 0.29 |
 | logreg_bge_m3 | 0.53 | 0.42 to 0.63 | 0.78 | 0.67 to 0.89 |
 | llm_rubric | 0.68 | 0.54 to 0.83 | 0.51 | 0.37 to 0.64 |
+| B2_in_seed | 0.42 | 0.32 to 0.51 | 0.86 | 0.76 to 0.95 |
 
 Targets: precision at least 0.90, recall at least 0.85.
+
+## Label agreement
+
+Cohen's kappa. Pages: `make agreement-pages`; score: `python -m src.agreement`.
+
+| Comparison | n | Same label | kappa, 3 labels | kappa, relevant or not |
+|---|---|---|---|---|
+| same labeller, blind re-label of 100 | pending | | | |
+| second labeller, 202 test notices | pending | | | |
 
 ## Capability tags (12 classes)
 
@@ -40,11 +80,11 @@ nDCG@10 and recall@10: not reported, the A22 audit failed.
 
 H2 uses only the human's grades of the 36 Spanish/Portuguese-query x German/Polish pairs.
 
-| System | H2 hit rate | Eligible ES/PT queries |
-|---|---|---|
-| bm25_title_en | 0.0% | 10 |
-| dense | 50.0% | 10 |
-| hybrid | 30.0% | 10 |
+| System | H2 hit rate | 95% (Wilson) | Eligible ES/PT queries |
+|---|---|---|---|
+| bm25_title_en | 0.0% (0 of 10) | 0.0% to 27.8% | 10 |
+| dense | 50.0% (5 of 10) | 23.7% to 76.3% | 10 |
+| hybrid | 30.0% (3 of 10) | 10.8% to 60.3% | 10 |
 
 ES/PT queries excluded (no German or Polish grade-2 notice): 15.
 H2 says the hybrid hits at least 75%: **missed**.

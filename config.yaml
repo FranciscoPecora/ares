@@ -126,7 +126,7 @@ llm:
   max_chars: 4000
 
 site:  # landing page footer; empty values are left off the page
-  author: ""
+  author: "Francisco Pecora"
   repo: "https://github.com/FranciscoPecora/ares"
 
 classifier:  # chosen by 5-fold CV on train only (2026-11-27), before any test label
@@ -168,3 +168,27 @@ trends:
     maintenance_repair: {cpv: ["50"]}
     construction_infra: {cpv: ["45", "71"]}
     fuel: {cpv: ["09"]}
+
+# Explorer search: a query word in a group also searches the group's other words (prefixes).
+# Added 2026-11-29 so English searches reach notices titled in the buyer's language.
+explorer_synonyms:
+  - [helicopter, hubschrauber, helicóptero, hélicoptère, elicotter, śmigłow, vrtulník, helikopter]
+  - [drone, uav, uas, rpas, unmanned, drohne, dron, bezzałog, bepiloči, mehitamata, miehittämät]
+  - [radar, radary, radaru, radare, radarów]
+  - [ammunition, munition, amunic, munición, munições, munizion, munitie, ammus, náboj, патрон]
+  - [missile, rakete, rakiet, misil, míssil, missil, flugkörper, ohjus]
+  - [frigate, fregatte, fregata, frégate, fragata, korvette, corvette]
+  - [ship, vessel, schiff, buque, navio, navire, nave, statek, laiva, alus]
+  - [tank, panzer, czołg, carro, char, tanque]
+  - [armoured, armored, gepanzert, blindé, blindado, opancerz]
+  - [vehicle, fahrzeug, vehículo, veículo, véhicule, veicol, pojazd, vozidl, ajoneuvo]
+  - [uniform, uniforme, umundurow, bekleidung, vestuario, fardamento, vaatetus]
+  - [rifle, gewehr, karabin, fusil, fucil, kivääri, puška]
+  - [fuel, kraftstoff, paliw, combustible, combustível, carburant, carburant, polttoaine]
+  - [satellite, satellit, satelit, satélite]
+  - [simulator, simulation, simulat, symulat, simulador]
+  - [maintenance, wartung, instandsetzung, mantenimiento, manutenção, maintenance, manutenzione, remont, serwis, kunnossapito]
+  - [barracks, kaserne, koszar, cuartel, quartel, caserma, caserne, kasarmi]
+  - [body armour, schutzweste, kamizel, chaleco, gilet pare-balles, luotiliivi]
+  - [night vision, nachtsicht, noktowiz, visión nocturna, vision nocturne, pimeänäkö]
+  - [cyber, cyberbezpiecz, kyber, ciber]

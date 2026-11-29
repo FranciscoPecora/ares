@@ -51,7 +51,7 @@
   .bars .t i.neg { background: var(--down); }
   .bars .p { color: var(--bone); text-align: right; font-variant-numeric: tabular-nums; }
   .bars .n { color: var(--faint); text-align: right; font-variant-numeric: tabular-nums; }
-  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .cols { display: grid; grid-template-columns: 1fr; gap: 36px; max-width: 720px; }
   .cols h3 { font: 500 10.5px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--faint); margin-bottom: 14px; }
   .chart { width: 100%; height: auto; display: block; }
   .chart text { font: 10px var(--mono); fill: var(--faint); }
@@ -79,6 +79,7 @@
     .cols { grid-template-columns: 1fr; }
     .bars { grid-template-columns: 128px 1fr 48px; } .bars .n { display: none; }
     table.t .hide { display: none; }
+    table.t .ph { display: none; }
   }
 </style>
 </head>
@@ -100,7 +101,7 @@
         <div><h3>By sector</h3><div class="bars" id="bars-sector"></div></div>
         <div><h3>By country</h3><div class="bars" id="bars-country"></div></div>
       </div>
-      <p class="note">Bars: change in new procurements (one per procedure), last 12 months against the 12 before. Thin line: 95% interval. Scale clipped at ±100%.</p>
+      <p class="note" id="growth-note">Bars: change in new procurements (one per procedure), last 12 months against the 12 before. Thin line: 95% interval. Scale clipped at ±100%. Counts of procedures, not money.</p>
       <h3 style="font:500 10.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin:34px 0 12px">Fastest-rising country × sector, and who drove it</h3>
       <div class="scroll"><table class="t" id="risers"></table></div>
     </div>
@@ -191,6 +192,12 @@ fetch("trends.json").then(r => r.json()).then(D => {
     document.querySelectorAll("#pop-tabs button").forEach(x => x.classList.toggle("on", x === b)); drawGrowth(b.dataset.p);
   });
   drawGrowth("core");
+  {
+    const all = [...G.sector, ...G.country, ...G.country_sector];
+    const clear = all.filter((r) => r.ci95[0] > 0 || r.ci95[1] < 0).length;
+    document.getElementById("growth-note").textContent +=
+      ` Of ${all.length} intervals on this page and in the full tables, ${clear} exclude zero; with no correction for multiple comparisons, about ${Math.round(all.length * 0.05)} would by chance alone, so read single cells with care.`;
+  }
   const drv = {}; G.drivers.forEach(d => drv[d.country + d.sector] = d.buyers);
   const rs = G.country_sector.filter(r => r.ci95[0] > 0).slice(0, 8);
   document.getElementById("risers").innerHTML =
@@ -285,13 +292,13 @@ fetch("trends.json").then(r => r.json()).then(D => {
       `${nice(e.sector)} procedures went from ${e.before_per_month.toFixed(1)} to ${e.after_per_month.toFixed(1)} a month (${pc(e.raw_change)}; ${pc(e.net_change)} net of the control). ` +
       `Placebo p ${e.placebo_p.toFixed(2)}, the lowest this test allows. Few notices, so a handful of tenders makes the difference.</p></div>`).join("");
   document.getElementById("ev").innerHTML =
-    `<tr><th>Event</th><th>Sector</th><th class="r">Before /m</th><th class="r">After /m</th><th class="r">Raw</th><th class="r">Net</th><th class="r">p</th></tr>` +
+    `<tr><th>Event</th><th>Sector</th><th class="r ph">Before /m</th><th class="r ph">After /m</th><th class="r ph">Raw</th><th class="r">Net</th><th class="r">p</th></tr>` +
     D.events.map(e => {
       const head = `<td><b>${nice(e.id)}</b> <span style="color:var(--faint)">${e.date}</span><small>${h(e.what)} · <a href="${h(e.source)}" rel="noopener">source</a></small></td><td>${nice(e.sector)}<small>${e.countries === "all" ? "all countries" : e.countries.join(" ")} · months +${e.window[0]}..+${e.window[1]}</small></td>`;
-      if (e.status !== "measured") return `<tr>${head}<td class="r">${e.before_per_month.toFixed(1)}</td><td colspan="4" class="r" style="color:var(--faint)">too early: ${e.after_months_available} of ${e.window[1]} months</td></tr>`;
+      if (e.status !== "measured") return `<tr>${head}<td class="r ph">${e.before_per_month.toFixed(1)}</td><td class="r ph"></td><td class="r ph"></td><td colspan="2" class="r" style="color:var(--faint)">too early</td></tr>`;
       const hit = e.placebo_p <= 0.1 && e.net_change > 0;
-      return `<tr class="${hit ? "hit" : ""}">${head}<td class="r">${e.before_per_month.toFixed(1)}</td><td class="r">${e.after_per_month.toFixed(1)}</td>` +
-        `<td class="r">${pc(e.raw_change)}</td><td class="r ${e.net_change > 0 ? "up" : "dn"}">${pc(e.net_change)}</td><td class="r">${e.placebo_p.toFixed(2)}</td></tr>`;
+      return `<tr class="${hit ? "hit" : ""}">${head}<td class="r ph">${e.before_per_month.toFixed(1)}</td><td class="r ph">${e.after_per_month.toFixed(1)}</td>` +
+        `<td class="r ph">${pc(e.raw_change)}</td><td class="r ${e.net_change > 0 ? "up" : "dn"}">${pc(e.net_change)}</td><td class="r">${e.placebo_p.toFixed(2)}</td></tr>`;
     }).join("");
   document.getElementById("events-note").textContent =
     "Raw: monthly procedures after the event against the 12 months before. Net: minus the same change in a control (the same sector in other countries, or all non-defence TED tenders). p: share of other months that, used as a fake event date, give a net change at least as large.";

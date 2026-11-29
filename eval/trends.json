@@ -969,9 +969,9 @@
       "earlier": 0
      },
      {
-      "buyer": "Norwegian Defence Materiel Agency",
-      "recent": 2,
-      "earlier": 1
+      "buyer": "Norwegian Defense Material Agency",
+      "recent": 1,
+      "earlier": 0
      }
     ]
    },
@@ -985,7 +985,7 @@
       "earlier": 54
      },
      {
-      "buyer": "Norwegian Nuclear Decommissioning (NND)",
+      "buyer": "Norsk nukle\u00e6r dekommisjonering",
       "recent": 1,
       "earlier": 0
      },
@@ -1011,9 +1011,9 @@
       "earlier": 7
      },
      {
-      "buyer": "3 Regionalna Baza Logistyczna",
-      "recent": 9,
-      "earlier": 3
+      "buyer": "12 WOJSKOWY ODDZIA\u0141 GOSPODARCZY",
+      "recent": 7,
+      "earlier": 1
      }
     ]
    }
@@ -3147,8 +3147,8 @@
    ],
    "country_sector": [
     {
-     "country": "ITA",
-     "sector": "naval",
+     "country": "LTU",
+     "sector": "surveillance_security",
      "recent": 30,
      "earlier": 11,
      "change": 1.652173913043478,
@@ -3159,8 +3159,8 @@
      "share_change": 1.654911783204052
     },
     {
-     "country": "LTU",
-     "sector": "surveillance_security",
+     "country": "ITA",
+     "sector": "naval",
      "recent": 30,
      "earlier": 11,
      "change": 1.652173913043478,
@@ -3833,27 +3833,6 @@
    ],
    "drivers": [
     {
-     "country": "ITA",
-     "sector": "naval",
-     "buyers": [
-      {
-       "buyer": "AGENZIA INDUSTRIE DIFESA",
-       "recent": 11,
-       "earlier": 0
-      },
-      {
-       "buyer": "Ministero della Difesa Direzione Nazionale degli Armamenti Navali",
-       "recent": 2,
-       "earlier": 0
-      },
-      {
-       "buyer": "MARINARSEN TA",
-       "recent": 2,
-       "earlier": 0
-      }
-     ]
-    },
-    {
      "country": "LTU",
      "sector": "surveillance_security",
      "buyers": [
@@ -3863,12 +3842,33 @@
        "earlier": 1
       },
       {
-       "buyer": "V\u0161\u012e Vilniaus pirkim\u0173 agent\u016bra",
+       "buyer": "Lietuvos oro uostai (PV)",
        "recent": 2,
        "earlier": 0
       },
       {
        "buyer": "Lietuvos sveikatos moksl\u0173 universitetas (PV)",
+       "recent": 2,
+       "earlier": 0
+      }
+     ]
+    },
+    {
+     "country": "ITA",
+     "sector": "naval",
+     "buyers": [
+      {
+       "buyer": "AGENZIA INDUSTRIE DIFESA",
+       "recent": 11,
+       "earlier": 0
+      },
+      {
+       "buyer": "DIREZIONE DEGLI ARMAMENTI NAVALI (NAVARM)",
+       "recent": 2,
+       "earlier": 0
+      },
+      {
+       "buyer": "Ministero della Difesa Direzione Nazionale degli Armamenti Navali",
        "recent": 2,
        "earlier": 0
       }
@@ -3900,17 +3900,17 @@
      "sector": "surveillance_security",
      "buyers": [
       {
-       "buyer": "Freistaat Bayern, vertreten durch das Logistikzentrum der Bayerischen Polizei (LZBP)",
-       "recent": 4,
-       "earlier": 0
-      },
-      {
        "buyer": "FraAlliance GmbH",
        "recent": 4,
        "earlier": 0
       },
       {
-       "buyer": "Stadt Essen, vertreten durch die GVE Grundst\u00fccksverwaltung Stadt Essen GmbH",
+       "buyer": "Freistaat Bayern, vertreten durch das Logistikzentrum der Bayerischen Polizei (LZBP)",
+       "recent": 4,
+       "earlier": 0
+      },
+      {
+       "buyer": "Alfred-Wegener-Institut Helmholtz-Zentrum f\u00fcr Polar- und Meeresforschung",
        "recent": 2,
        "earlier": 0
       }
@@ -3973,9 +3973,9 @@
        "earlier": 7
       },
       {
-       "buyer": "3 Regionalna Baza Logistyczna",
-       "recent": 9,
-       "earlier": 3
+       "buyer": "12 WOJSKOWY ODDZIA\u0141 GOSPODARCZY",
+       "recent": 7,
+       "earlier": 1
       }
      ]
     },

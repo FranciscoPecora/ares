@@ -116,7 +116,7 @@ Target F1 0.90: **missed**. See FAILURES.md.
 
 ## Freshness and reliability
 
-Daily job (GitHub Actions, 12:30 Brussels): 9 runs logged, first 2026-11-28, latest 2026-12-08.
+Daily job (GitHub Actions, 12:30 Brussels): 10 runs logged, first 2026-11-28, latest 2026-12-08.
 
 | Measure | Target | Now |
 |---|---|---|

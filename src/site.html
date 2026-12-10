@@ -50,6 +50,7 @@
   .r { border-top: 1px solid var(--line2); padding: 13px 0; }
   .r a.t { text-decoration: none; font-size: 15px; line-height: 1.5; color: var(--bone); font-weight: 400; }
   .r a.t:hover { color: var(--ember); }
+  .orig { font-size: 12.5px; color: var(--faint); line-height: 1.5; margin-top: 4px; }
   .meta { font-size: 10px; letter-spacing: .1em; color: var(--faint); margin-top: 5px; text-transform: uppercase; }
   .sum { font-size: 13.5px; color: var(--muted); margin-top: 6px; line-height: 1.6; }
   .tags { margin-top: 7px; display: flex; flex-wrap: wrap; gap: 5px; }
@@ -87,7 +88,7 @@
 <aside>
   <a class="back" href="index.html">← Ares</a> <a class="back" href="trends.html" style="margin-left:18px">Trends →</a>
   <h1>Tender explorer</h1>
-  <p class="desc">TED notices since January 2024: __SCOPE__. Titles are TED's own title field: country and product category in English, then the buyer's title in its own language. Each record links to the original notice.</p>
+  <p class="desc">TED notices since January 2024: __SCOPE__. Titles are in English: TED gives the country and product category, and the buyer's own title is machine-translated (Claude Haiku), with the original underneath. Each record links to the original notice.</p>
   <div class="tiles">
     <div class="tile"><b id="t-n">–</b><span>notices shown</span></div>
     <div class="tile"><b id="t-o" class="e">–</b><span>without CPV 35</span></div>
@@ -157,6 +158,8 @@
   }
   const fmtEur = (v) => v >= 1e9 ? (v / 1e9).toFixed(1) + " bn" : v >= 1e6 ? Math.round(v / 1e6) + " m" : Math.round(v).toLocaleString("en-GB");
   function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  // TED titles read "Country – CPV label – buyer's title"; keep the first two parts
+  const prefix = (t) => { const p = (t || "").split(" – "); return p.length > 2 ? p.slice(0, 2).join(" – ") + " – " : ""; };
   let shown = 100;
   function match(r, groups) {
     // every query word must match: some token starts with one of its expansions
@@ -194,9 +197,11 @@
     }
     $("out").replaceChildren(...hits.slice(0, shown).map((r) => {
       const d = el("div", "r");
-      const a = el("a", "t", r.t || r.id);
+      const a = el("a", "t", r.e ? prefix(r.t) + r.e : r.t || r.id);
       a.href = `https://ted.europa.eu/en/notice/-/detail/${encodeURIComponent(r.id)}`; a.target = "_blank"; a.rel = "noopener noreferrer";
-      d.append(a, el("div", "meta", [r.d, Ares.name(r.c), FORMS[r.f] || r.f, r.v != null ? "EUR " + fmtEur(r.v) : ""].filter(Boolean).join(" · ")));
+      d.append(a);
+      if (r.e) d.append(el("div", "orig", r.t.split(" – ").slice(2).join(" – ") || r.t));
+      d.append(el("div", "meta", [r.d, Ares.name(r.c), FORMS[r.f] || r.f, r.v != null ? "EUR " + fmtEur(r.v) : ""].filter(Boolean).join(" · ")));
       const t = el("div", "tags");
       t.append(el("span", "badge sc", "score " + r.s.toFixed(2)));
       for (const ch of r.w) t.append(el("span", "badge" + (ch === "m" ? " m" : ""), WHY[ch]));
@@ -210,8 +215,8 @@
   $("more").addEventListener("click", () => { shown += 100; render(true); });
   $("csv").addEventListener("click", () => {
     const esc = (x) => x == null ? "" : /[",\n]/.test(String(x)) ? '"' + String(x).replaceAll('"', '""') + '"' : String(x);
-    const rows = [["publication_number", "date", "country", "notice_type", "title", "outside_cpv35", "score", "why", "defence_core", "award_eur", "url"]]
-      .concat(hits.map((r) => [r.id, r.d, r.c, r.f, r.t, r.o, r.s, r.w.split("").map((ch) => WHY[ch]).join("+"), r.k, r.v, `https://ted.europa.eu/en/notice/-/detail/${r.id}`]));
+    const rows = [["publication_number", "date", "country", "notice_type", "title", "title_english", "outside_cpv35", "score", "why", "defence_core", "award_eur", "url"]]
+      .concat(hits.map((r) => [r.id, r.d, r.c, r.f, r.t, r.e ? prefix(r.t) + r.e : "", r.o, r.s, r.w.split("").map((ch) => WHY[ch]).join("+"), r.k, r.v, `https://ted.europa.eu/en/notice/-/detail/${r.id}`]));
     const blob = new Blob([rows.map((x) => x.map(esc).join(",")).join("\n")], {type: "text/csv"});
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "ares-notices.csv"; document.body.append(a); a.click(); a.remove();
   });
@@ -220,7 +225,7 @@
   for (const id of ["q", "c", "f", "o", "k", "sort"]) $(id).addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(render, 140); });
   Promise.all([fetch("data.json").then((r) => r.json()), fetch("synonyms.json").then((r) => r.json()).catch(() => [])]).then(([j, syn]) => {
     D = j; SYN = syn;
-    for (const r of D) { r._t = fold(r.t); r._w = words(r.t).map(stem); }
+    for (const r of D) { const s = (r.t || "") + " " + (r.e || ""); r._t = fold(s); r._w = words(s).map(stem); }
     opts($("c"), D.map((r) => r.c), Ares.name); opts($("f"), D.map((r) => r.f), (v) => FORMS[v] || v);
     const p = new URLSearchParams(location.search);
     if (p.get("q")) $("q").value = p.get("q"); if (p.get("c")) $("c").value = p.get("c");

@@ -13,8 +13,11 @@ Classifier: `logreg_bge_m3`. Precision-corrected, stratified, 95% bootstrap inte
 | H, defence_core alone (SPEC 3) | 69.7% | 57.0% to 82.3% |
 | H, sensitivity: main code only (SPEC 3) | 75.2% | 67.8% to 82.2% |
 | H, sensitivity: one per procedure (SPEC 3) | 63.4% | 52.4% to 73.7% |
+| Prediction-powered inference, outside CPV 35 | 72.4% | 60.8% to 85.1% |
+| Prediction-powered inference, outside every defence code | 67.4% | 55.3% to 81.8% |
 
 H1 says H is at least 20%: **met**.
+Prediction-powered inference (Angelopoulos et al., 2023; added 2026-12-10) corrects the classifier's mean prediction in each stratum by its mean error on the test labels, so it uses every notice and is unbiased whatever the classifier's precision.
 Strata merged for having under 15 positive test items: {'expansion': 'seed_outside'}.
 
 | Stratum | Notices | Classifier-positive | Test precision | Test recall |
@@ -116,7 +119,7 @@ Target F1 0.90: **missed**. See FAILURES.md.
 
 ## Freshness and reliability
 
-Daily job (GitHub Actions, 12:30 Brussels): 11 runs logged, first 2026-11-28, latest 2026-12-10.
+Daily job (GitHub Actions, 12:30 Brussels): 10 runs logged, first 2026-11-28, latest 2026-12-10.
 
 | Measure | Target | Now |
 |---|---|---|

@@ -10,7 +10,9 @@
 <meta property="og:description" content="64% of Europe&#x27;s defence-relevant tenders carry no CPV 35 code. 2.5 million EU tender notices, 24 languages, a pre-registered estimate.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://franciscopecora.github.io/ares/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://franciscopecora.github.io/ares/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23060708'/%3E%3Crect x='7' y='7' width='8' height='8' fill='%23d6b54a'/%3E%3Crect x='17' y='7' width='8' height='8' fill='%233ff2a2'/%3E%3Crect x='7' y='17' width='8' height='8' fill='%233ff2a2'/%3E%3Crect x='17' y='17' width='8' height='8' fill='%233ff2a2'/%3E%3C/svg%3E">
 <meta name="color-scheme" content="dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -191,7 +193,7 @@
     </div>
     <p class="hint" id="hint">Green squares: notices with no CPV 35 code. Gold: with one.</p>
     <div class="figures">
-      <div><b>2,490,139</b>notices</div>
+      <div><b>2,529,743</b>notices</div>
       <div><b>24</b>languages</div>
       <div><b>64%</b>outside CPV 35</div>
     </div>
@@ -238,7 +240,7 @@
   <section class="s" id="trends">
     <div class="side"><b>02</b><h2>Trends</h2></div>
     <div>
-      <p class="txt">Which defence sectors and countries are buying more, whether news events (drone incursions, sabotage, ReArm Europe, the NATO 5% pledge) moved tenders, and what the next six months look like.</p><div class="row"><div class="id">Sector<small>last 12 months</small></div><div class="fig e">+27%</div><div class="what"><b>Ammunition missiles, the fastest clear riser</b>Procedures by defence and security buyers, 2025-11 to 2026-10 against the year before. All defence buying moved +3%.</div></div><div class="row"><div class="id">Country<small>last 12 months</small></div><div class="fig e">+58%</div><div class="what"><b>Norway leads</b>Portugal +55%, Lithuania +43% also grew beyond noise.</div></div><div class="row"><div class="id">Events<small>fixed in advance</small></div><div class="fig">2/14</div><div class="what"><b>event tests show a rise few other months match</b>About what chance alone gives: leads, not effects. The first run's biggest link, Polish drones +475%, was farm drones.</div></div><div class="tbar"><div class="c">ammunition missiles</div><div class="t"><i style="width:100%"></i></div><div class="p">+27%</div><div class="c">naval</div><div class="t"><i style="width:95%"></i></div><div class="p">+26%</div><div class="c">cyber software</div><div class="t"><i style="width:67%"></i></div><div class="p">+18%</div></div><a class="btn line" href="trends.html"><span>Open trends</span><span class="arrow">→</span></a>
+      <p class="txt">Which defence sectors and countries are buying more, whether news events (drone incursions, sabotage, ReArm Europe, the NATO 5% pledge) moved tenders, and what the next six months look like.</p><div class="row"><div class="id">Sector<small>last 12 months</small></div><div class="fig e">+23%</div><div class="what"><b>Cyber software, the fastest clear riser</b>Procedures by defence and security buyers, 2025-12 to 2026-11 against the year before. All defence buying moved +2%.</div></div><div class="row"><div class="id">Country<small>last 12 months</small></div><div class="fig e">+55%</div><div class="what"><b>Portugal leads</b>Norway +48%, Lithuania +43% also grew beyond noise.</div></div><div class="row"><div class="id">Events<small>fixed in advance</small></div><div class="fig">2/14</div><div class="what"><b>event tests show a rise few other months match</b>About what chance alone gives: leads, not effects. The first run's biggest link, Polish drones +475%, was farm drones.</div></div><div class="tbar"><div class="c">cyber software</div><div class="t"><i style="width:100%"></i></div><div class="p">+23%</div></div><a class="btn line" href="trends.html"><span>Open trends</span><span class="arrow">→</span></a>
     </div>
   </section>
 
@@ -259,13 +261,13 @@
       <p class="txt">Fixed in SPEC.md before any pipeline code. Later changes are listed under <a href="#amendments">Amendments</a>.
         The design, a small hand-labelled random sample beside a large set of model predictions, is the setting of
         quantification by classify, count and correct (Forman, 2008) and of prediction-powered inference
-        (Angelopoulos et al., 2023); Ares uses the former and reports a label-only estimate beside it.</p>
+        (Angelopoulos et al., 2023); Ares uses the former and reports the latter and a label-only estimate beside it.</p>
       <table class="log">
-        <tr><td class="k">I</td><td>Collect</td><td>2,490,139 notices from the TED API, one window per day, each window checked against the server's own count.</td></tr>
+        <tr><td class="k">I</td><td>Collect</td><td>2,529,743 notices from the TED API, one window per day, each window checked against the server's own count.</td></tr>
         <tr><td class="k">II</td><td>Seed</td><td>87,300 notices carry a defence code, fall under the defence directive, or come from one of 231 defence buyers reviewed by hand.</td></tr>
         <tr><td class="k">III</td><td>Expand</td><td>Every eForms notice embedded with bge-m3; the 20,000 closest to 256 seed centroids, with no defence code, form the expansion.</td></tr>
         <tr><td class="k">IV</td><td>Label</td><td>600 notices, 150 · 150 · 300 across the three strata, labelled by hand to a written guideline, blind to every model. The newest 202 are the test set.</td></tr>
-        <tr><td class="k">V</td><td>Estimate</td><td>Classifier positives per stratum, each weighted by its precision on the test set; 2,000 bootstrap draws give the 95% interval. A second estimate uses the labels alone: 70% (65% to 75%) on all 600 labels.</td></tr>
+        <tr><td class="k">V</td><td>Estimate</td><td>Classifier positives per stratum, each weighted by its precision on the test set; 2,000 bootstrap draws give the 95% interval. A second estimate uses the labels alone: 70% (65% to 75%) on all 600 labels; prediction-powered inference, which corrects the classifier by its errors on the labels, gives 72% (61% to 85%).</td></tr>
       </table>
     </div>
   </section>
@@ -274,14 +276,14 @@
     <div class="side"><b>05</b><h2>Build</h2></div>
     <div>
       <table class="log">
-        <tr><td>Ingestion</td><td>2,490,139 TED notices and 439,872 Spanish platform tenders, resumable, gap-checked.</td><td class="tool">httpx · Parquet · DuckDB</td></tr>
-        <tr><td>Embeddings</td><td>2,461,216 notices on a laptop GPU. Identical texts are embedded once.</td><td class="tool">bge-m3 · PyTorch MPS</td></tr>
+        <tr><td>Ingestion</td><td>2,529,743 TED notices and 439,872 Spanish platform tenders, resumable, gap-checked.</td><td class="tool">httpx · Parquet · DuckDB</td></tr>
+        <tr><td>Embeddings</td><td>2,500,820 notices on a laptop GPU. Identical texts are embedded once.</td><td class="tool">bge-m3 · PyTorch MPS</td></tr>
         <tr><td>Classification</td><td>Logistic regression against code, keyword and LLM baselines; test split scored once.</td><td class="tool">scikit-learn · Claude</td></tr>
         <tr><td>Estimation</td><td>Stratified, precision-corrected share with a stratified bootstrap.</td><td class="tool">NumPy</td></tr>
         <tr><td>Search</td><td>BM25 and dense retrieval fused by reciprocal rank; 40 frozen queries in English, Spanish, Portuguese.</td><td class="tool">SciPy · bge-m3</td></tr>
         <tr><td>Entity resolution</td><td>17,443 supplier records linked across legal forms, cities and identifiers.</td><td class="tool">Splink</td></tr>
         <tr><td>LLM work</td><td>Translation for the labeller, capability tags, a rubric classifier. Cached per notice; never used as a label.</td><td class="tool">Anthropic API</td></tr>
-        <tr><td>Operations</td><td>A daily job fetches new TED notices and logs freshness against a 24-hour target. The estimates and this site are rebuilt by hand; this build covers notices to 24 November 2026.</td><td class="tool">GitHub Actions</td></tr>
+        <tr><td>Operations</td><td>A daily job fetches new TED notices and logs freshness against a 24-hour target. The estimate stays on notices to 24 November 2026, as fixed in advance; the explorer and trends are refreshed by hand with later notices, flagged the same way (this build: to 9 December 2026).</td><td class="tool">GitHub Actions</td></tr>
       </table>
     </div>
   </section>
@@ -336,7 +338,7 @@
     <div class="side"><b>08</b><h2>Amendments</h2></div>
     <div>
       <p class="txt">Changes to SPEC.md after 24 November 2026, in order. The note after each says when it was made.</p>
-      <ol class="amend"><li><b>A1</b>Non-seed means no CPV 35 code, so the expansion is always outside 35</li><li><b>A2</b>The 300 seed labels are drawn 150 inside and 150 outside</li><li><b>A3</b>Expansion distance: highest cosine between the notice and any of 256 k-means centroids…</li><li><b>A4</b>Embedded text is title, lot titles and description in the original language</li><li><b>A5</b>At most one gold notice per procedure, so a procedure cannot straddle the date split</li><li><b>A6</b>Labels are made blind to CPV, legal basis and route</li><li><b>A7</b>cannot_tell labels are excluded from scoring and their count per stratum is reported</li><li><b>A8</b>eForms notices only</li><li><b>A9</b>Second measure: outside every defence-labelled code <i>· 2026-11-26</i></li><li><b>A10</b>B1 keyword baseline</li><li><b>A11</b>Capability tags</li><li><b>A12</b>Retrieval</li><li><b>A13</b>Supplier resolution</li><li><b>A14</b>Analytics</li><li><b>A15</b>Freshness</li><li><b>A16</b>Spain</li><li><b>A17</b>Value outliers <i>· added after a result was seen, disclosed</i></li><li><b>A18</b>Supplier records, made concrete <i>· before any pair is drawn</i></li><li><b>A19</b>Pool depth 20 <i>· before the judging pool is drawn; no retrieval result seen</i></li><li><b>A20</b>English reading aid <i>· before any gold notice is labelled</i></li><li><b>A21</b>Supplier pair labels by Claude, audited <i>· before any supplier pair is labelled</i></li><li><b>A22</b>Retrieval grades outside H2 by Claude, audited; H2 graded by the human only <i>· before any retrieval pair is graded</i></li><li><b>A23</b>Query translation before the keyword search <i>· exploratory, added after H2 was seen; disclosed</i></li><li><b>A24</b>Trends, events and forecasts <i>· exploratory, added 2026-11-28 after all confirmatory results</i></li></ol>
+      <ol class="amend"><li><b>A1</b>Non-seed means no CPV 35 code, so the expansion is always outside 35</li><li><b>A2</b>The 300 seed labels are drawn 150 inside and 150 outside</li><li><b>A3</b>Expansion distance: highest cosine between the notice and any of 256 k-means centroids…</li><li><b>A4</b>Embedded text is title, lot titles and description in the original language</li><li><b>A5</b>At most one gold notice per procedure, so a procedure cannot straddle the date split</li><li><b>A6</b>Labels are made blind to CPV, legal basis and route</li><li><b>A7</b>cannot_tell labels are excluded from scoring and their count per stratum is reported</li><li><b>A8</b>eForms notices only</li><li><b>A9</b>Second measure: outside every defence-labelled code <i>· 2026-11-26</i></li><li><b>A10</b>B1 keyword baseline</li><li><b>A11</b>Capability tags</li><li><b>A12</b>Retrieval</li><li><b>A13</b>Supplier resolution</li><li><b>A14</b>Analytics</li><li><b>A15</b>Freshness</li><li><b>A16</b>Spain</li><li><b>A17</b>Value outliers <i>· added after a result was seen, disclosed</i></li><li><b>A18</b>Supplier records, made concrete <i>· before any pair is drawn</i></li><li><b>A19</b>Pool depth 20 <i>· before the judging pool is drawn; no retrieval result seen</i></li><li><b>A20</b>English reading aid <i>· before any gold notice is labelled</i></li><li><b>A21</b>Supplier pair labels by Claude, audited <i>· before any supplier pair is labelled</i></li><li><b>A22</b>Retrieval grades outside H2 by Claude, audited; H2 graded by the human only <i>· before any retrieval pair is graded</i></li><li><b>A23</b>Query translation before the keyword search <i>· exploratory, added after H2 was seen; disclosed</i></li><li><b>A24</b>Trends, events and forecasts <i>· exploratory, added 2026-11-28 after all confirmatory results</i></li><li><b>A25</b>Checks and site work after an outside review <i>· added 2026-11-29 to 2026-12-10, after all results; disclosed</i></li></ol>
     </div>
   </section>
 </main>

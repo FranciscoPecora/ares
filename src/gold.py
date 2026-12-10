@@ -214,6 +214,56 @@ def agreement(cfg: dict) -> None:
     _ = cfg
 
 
+CONFIRM = ROOT / "gold/confirm_sample.csv"
+
+
+def confirm(cfg: dict) -> None:
+    """Confirmation sample (added 2026-12-10; plan in docs/CONFIRMATION.md, to be registered
+    before any label). Drawn from notices published after the estimate freeze, which no model
+    was fit on and no one has labelled: data/new_population.parquet from src.refresh. Same
+    strata as the gold set at a third of its size, one notice per procedure. Two pages: one
+    for the original labeller, one for a second labeller; neither shows any model output."""
+    if CONFIRM.exists():
+        raise SystemExit("gold/confirm_sample.csv is frozen")
+    c = cfg["confirm"]
+    pop = pl.read_parquet(DATA / "new_population.parquet").filter(
+        pl.col("publication_date").is_between(c["first_day"], c["last_day"])
+    )
+    rng = np.random.default_rng(c["seed"])
+    used: set = set()
+    picked = pl.concat(
+        [
+            draw(
+                pop.filter(pl.col("stratum") == k).sort("publication_number"), n, rng, used
+            ).with_columns(stratum=pl.lit(k))
+            for k, n in c["strata"].items()
+        ]
+    ).select("publication_number", "publication_date", "stratum")
+    picked.write_csv(CONFIRM)
+    confirm_pages(cfg)
+
+
+def confirm_pages(cfg: dict) -> None:
+    """(Re)build the two confirmation label pages from the frozen sample, with translations."""
+    c = cfg["confirm"]
+    picked = pl.read_csv(CONFIRM)
+    ids = picked["publication_number"].to_list()
+    full = corpus("full").filter(pl.col("publication_number").is_in(ids))
+    full = full.sort("publication_number")
+    page(
+        full.sample(fraction=1, shuffle=True, seed=c["seed"]),
+        DATA / "label/confirm.html",
+        "confirm",
+    )
+    page(
+        full.sample(fraction=1, shuffle=True, seed=c["seed"] + 1),
+        DATA / "label/confirm-second.html",
+        "confirm-second",
+    )
+    print(f"{picked.height} -> data/label/confirm.html, data/label/confirm-second.html")
+    print(dict(picked.group_by("stratum").len().iter_rows()))
+
+
 def ids(cfg: dict) -> None:
     """One id file per split, for the LLM systems (python -m src.llm ... --ids FILE)."""
     d = DATA / "ids"
@@ -227,5 +277,8 @@ def ids(cfg: dict) -> None:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("what", choices=["practice", "sample", "pages", "ids", "agreement"])
+    ap.add_argument(
+        "what",
+        choices=["practice", "sample", "pages", "ids", "agreement", "confirm", "confirm_pages"],
+    )
     globals()[ap.parse_args().what](load())

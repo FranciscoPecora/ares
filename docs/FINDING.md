@@ -19,7 +19,10 @@ is 70% (65% to 75%): each stratum's sample is random, so its labelled rate estim
 stratum's. For defence_core alone (excluding dual-use) it is 70% (57% to 82%). Counting each
 procedure once instead of each notice: 63% (52% to 74%). Judging by the main code only: 75%
 (68% to 82%). By contract value, where values are published (37% of award notices), the share
-is lower, about 47%: the notices outside CPV 35 are smaller contracts on average.
+is lower, about 47%: the notices outside CPV 35 are smaller contracts on average. Prediction-powered
+inference (Angelopoulos et al., 2023), which keeps the classifier's predictions for every notice
+but corrects them by the classifier's measured errors on the test labels, gives 72% (61% to
+85%).
 
 Population: all 2,490,139 TED notices published from 1 January 2024 to 24 November 2026, in
 24 languages; the estimate covers the 2,461,216 eForms notices.
@@ -90,13 +93,15 @@ search: the hybrid rose to 40% on the same queries. Still short of the target; d
 
 ## What grew, and whether events moved it (exploratory)
 
-Among procedures by defence and security buyers, the last 12 months (to October 2026) were up
-3% on the 12 before, the same as TED overall. Ammunition and missiles (+27%), naval (+26%) and
-defence software (+18%) grew beyond noise; Norway (+58%), Portugal (+55%) and Lithuania (+43%)
-led the countries, and France (−19%) and the Netherlands (−18%) fell. Of 14 pre-registered
-event tests, two show a rise few other months match (drones around the Baltic after the
-September 2025 incursion; Polish security buying after the November 2025 rail sabotage), about
-what chance alone gives. Big policy moves (ReArm Europe, the German debt-brake reform, the NATO
+Among procedures by defence and security buyers, the 12 months to November 2026 were up 2% on
+the 12 before, against 3% for TED overall. Only defence software (+23%) grew beyond noise;
+training and simulation fell (−27%). Ammunition and missiles (+16%) and naval (+15%) cleared
+zero in the window to October and no longer do one month later, which shows how fragile
+12-month comparisons of a few hundred procedures are. Portugal (+55%), Norway (+48%) and
+Lithuania (+43%) led the countries; France fell (−20%). Of 14 event tests fixed in advance, two
+show a rise few other months match (drones around the Baltic after the September 2025
+incursion; Polish security buying after the November 2025 rail sabotage), about what chance
+alone gives. Big policy moves (ReArm Europe, the German debt-brake reform, the NATO
 5% pledge) show no visible step in tender counts within 12 months. Details, forecasts and the
 artefact that nearly became a headline: [TRENDS.md](TRENDS.md).
 
@@ -106,11 +111,13 @@ The European Commission's 2016 evaluation of the defence directive (COM(2016) 76
 survey of TED award notices (Andås, 2016) describe notices that use the directive or defence
 codes; Ares measures what lies outside them. The estimator is a classify, count and correct
 quantifier (Forman, 2008); prediction-powered inference (Angelopoulos et al., 2023) addresses
-the same setting of few labels beside many predictions and is a natural next estimator.
+the same setting of few labels beside many predictions and is reported beside it.
 
 ## What would make it stronger
 
-- A second labeller on the test set, to measure agreement and settle borderline cases.
+- A second labeller and a fresh test set: the confirmation round in
+  [CONFIRMATION.md](CONFIRMATION.md) is drawn from notices published after the freeze and is
+  planned before any label.
 - A stronger classifier (an LLM rubric on a larger model, or the classifier and the rubric
   combined), confirmed on a fresh, unseen test set.
 - National platforms beyond Spain, where most defence tenders by count actually appear.

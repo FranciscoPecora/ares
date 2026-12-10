@@ -7,7 +7,8 @@ By Francisco Pecora, November 2026. [Who did what](#who-did-what) is set out bel
 **64%** of defence-relevant notices on TED, the EU's procurement journal, carry no CPV 35 code
 (95% interval 53% to 74%), across all 2,490,139 notices from January 2024 to November 2026 in
 24 languages. Against every defence-related code, not just CPV 35, the share is 55% (45% to
-64%). Estimated from the hand labels alone, with no classifier, it is 70% (65% to 75%). By
+64%). Estimated from the hand labels alone, with no classifier, it is 70% (65% to 75%); by
+prediction-powered inference, which corrects the classifier with the labels, 72% (61% to 85%). By
 contract value, where values are published, it is lower: about 47%.
 
 "Defence-relevant" means bought for armed forces or state security forces (police, border
@@ -20,6 +21,8 @@ including the support they run on: maintenance, construction, transport, fuel, s
   [PDF](docs/ares-finding.pdf)
 - Every number, generated from `eval/`: [docs/RESULTS.md](docs/RESULTS.md)
 - Every missed target and why: [FAILURES.md](FAILURES.md)
+- What only the embedding expansion finds: [docs/EXPANSION.md](docs/EXPANSION.md)
+- The confirmation round, planned before any draw: [docs/CONFIRMATION.md](docs/CONFIRMATION.md)
 - What grew, whether news events moved tenders, and a 6-month forecast:
   [docs/TRENDS.md](docs/TRENDS.md) and the site's [trends page](https://franciscopecora.github.io/ares/trends.html)
 - The plan, fixed before any label, with dated amendments: [SPEC.md](SPEC.md)
@@ -81,6 +84,9 @@ make embed           # bge-m3 embeddings; long, resumable
 make gold            # draw and translate the 600-notice sample, build label pages
 make results         # every score in eval/, then docs/RESULTS.md and the site
 make trends          # growth, event study, forecasts
+make refresh         # fetch, embed and flag notices after the freeze (site only), translate titles
+make confirm-sample  # draw the confirmation sample (once), then label it
+make confirm-score   # score the confirmation round
 make site            # site/ only
 make spain           # PLACSP, own table
 ```

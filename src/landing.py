@@ -323,6 +323,12 @@ def render(f: dict, cfg: dict) -> str:
         if h and "by_value" in h
         else "",
         "LABEL_ONLY": label_only,
+        "PPI": (
+            f"{pct(h['ppi']['outside_35']['share'])} ({pct(h['ppi']['outside_35']['ci95'][0])} "
+            f"to {pct(h['ppi']['outside_35']['ci95'][1])})"
+            if h and "ppi" in h
+            else "pending"
+        ),
         "LABEL_ONLY_SHORT": label_only,
         "HOW_BUILT": how_built(author),
         "CLF_P": f"{float(lg['precision']):.2f}" if lg else "pending",

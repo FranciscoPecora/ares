@@ -10,7 +10,9 @@
 <meta property="og:description" content="{{OG_DESC}}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://franciscopecora.github.io/ares/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://franciscopecora.github.io/ares/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23060708'/%3E%3Crect x='7' y='7' width='8' height='8' fill='%23d6b54a'/%3E%3Crect x='17' y='7' width='8' height='8' fill='%233ff2a2'/%3E%3Crect x='7' y='17' width='8' height='8' fill='%233ff2a2'/%3E%3Crect x='17' y='17' width='8' height='8' fill='%233ff2a2'/%3E%3C/svg%3E">
 <meta name="color-scheme" content="dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -259,13 +261,13 @@
       <p class="txt">Fixed in SPEC.md before any pipeline code. Later changes are listed under <a href="#amendments">Amendments</a>.
         The design, a small hand-labelled random sample beside a large set of model predictions, is the setting of
         quantification by classify, count and correct (Forman, 2008) and of prediction-powered inference
-        (Angelopoulos et al., 2023); Ares uses the former and reports a label-only estimate beside it.</p>
+        (Angelopoulos et al., 2023); Ares uses the former and reports the latter and a label-only estimate beside it.</p>
       <table class="log">
         <tr><td class="k">I</td><td>Collect</td><td>{{N_NOTICES}} notices from the TED API, one window per day, each window checked against the server's own count.</td></tr>
         <tr><td class="k">II</td><td>Seed</td><td>{{N_SEED}} notices carry a defence code, fall under the defence directive, or come from one of 231 defence buyers reviewed by hand.</td></tr>
         <tr><td class="k">III</td><td>Expand</td><td>Every eForms notice embedded with bge-m3; the 20,000 closest to 256 seed centroids, with no defence code, form the expansion.</td></tr>
         <tr><td class="k">IV</td><td>Label</td><td>600 notices, 150 · 150 · 300 across the three strata, labelled by hand to a written guideline, blind to every model. The newest 202 are the test set.</td></tr>
-        <tr><td class="k">V</td><td>Estimate</td><td>Classifier positives per stratum, each weighted by its precision on the test set; 2,000 bootstrap draws give the 95% interval. A second estimate uses the labels alone: {{LABEL_ONLY}}.</td></tr>
+        <tr><td class="k">V</td><td>Estimate</td><td>Classifier positives per stratum, each weighted by its precision on the test set; 2,000 bootstrap draws give the 95% interval. A second estimate uses the labels alone: {{LABEL_ONLY}}; prediction-powered inference, which corrects the classifier by its errors on the labels, gives {{PPI}}.</td></tr>
       </table>
     </div>
   </section>
@@ -281,7 +283,7 @@
         <tr><td>Search</td><td>BM25 and dense retrieval fused by reciprocal rank; 40 frozen queries in English, Spanish, Portuguese.</td><td class="tool">SciPy · bge-m3</td></tr>
         <tr><td>Entity resolution</td><td>17,443 supplier records linked across legal forms, cities and identifiers.</td><td class="tool">Splink</td></tr>
         <tr><td>LLM work</td><td>Translation for the labeller, capability tags, a rubric classifier. Cached per notice; never used as a label.</td><td class="tool">Anthropic API</td></tr>
-        <tr><td>Operations</td><td>A daily job fetches new TED notices and logs freshness against a 24-hour target. The estimates and this site are rebuilt by hand; this build covers notices to 24 November 2026.</td><td class="tool">GitHub Actions</td></tr>
+        <tr><td>Operations</td><td>A daily job fetches new TED notices and logs freshness against a 24-hour target. The estimate stays on notices to 24 November 2026, as fixed in advance; the explorer and trends are refreshed by hand with later notices, flagged the same way (this build: to 9 December 2026).</td><td class="tool">GitHub Actions</td></tr>
       </table>
     </div>
   </section>

@@ -76,9 +76,20 @@ def h1() -> list[str]:
     ]:
         if key in r:
             out.append(f"| {label} | {pct(r[key]['share'])} | {ci(r[key]['ci95'])} |")
+    if "ppi" in r:
+        p_ = r["ppi"]
+        out += [
+            f"| Prediction-powered inference, outside CPV 35 | {pct(p_['outside_35']['share'])} "
+            f"| {ci(p_['outside_35']['ci95'])} |",
+            f"| Prediction-powered inference, outside every defence code "
+            f"| {pct(p_['outside_all']['share'])} | {ci(p_['outside_all']['ci95'])} |",
+        ]
     out += [
         "",
         f"H1 says H is at least 20%: **{verdict(h['share'], 0.20, h['ci95'][0])}**.",
+        "Prediction-powered inference (Angelopoulos et al., 2023; added 2026-12-10) corrects the "
+        "classifier's mean prediction in each stratum by its mean error on the test labels, so "
+        "it uses every notice and is unbiased whatever the classifier's precision.",
         f"Strata merged for having under 15 positive test items: {h['merged'] or 'none'}.",
         "",
     ]

@@ -139,7 +139,7 @@ classifier:  # chosen by 5-fold CV on train only (2026-11-27), before any test l
 trends:
   forms: [competition, dir-awa-pre]   # new procurements: tender calls and direct awards
   first_month: "2024-01"
-  last_month: "2026-10"               # last complete month
+  last_month: "2026-11"               # last complete month (data refreshed 2026-12-10)
   pre_months: 12
   min_count: 30                       # growth tables skip cells with fewer notices in both years
   horizon: 6                          # forecast months
@@ -192,3 +192,13 @@ explorer_synonyms:
   - [body armour, schutzweste, kamizel, chaleco, gilet pare-balles, luotiliivi]
   - [night vision, nachtsicht, noktowiz, visión nocturna, vision nocturne, pimeänäkö]
   - [cyber, cyberbezpiecz, kyber, ciber]
+
+estimate:  # SPEC freeze: the estimate's population ends here; later notices feed only the site
+  last_day: 2026-11-24
+
+# Confirmation round (docs/CONFIRMATION.md). Notices published after the estimate freeze.
+confirm:
+  first_day: 2026-11-25
+  last_day: 2026-12-09
+  strata: {seed_inside: 50, seed_outside: 50, expansion: 100}
+  seed: 20261210

@@ -5,7 +5,7 @@
    "dir-awa-pre"
   ],
   "first_month": "2024-01",
-  "last_month": "2026-10",
+  "last_month": "2026-11",
   "pre_months": 12,
   "min_count": 30,
   "horizon": 6,
@@ -45,250 +45,229 @@
   "2026-07",
   "2026-08",
   "2026-09",
-  "2026-10"
+  "2026-10",
+  "2026-11"
  ],
- "n": 15101,
+ "n": 15466,
  "growth": {
   "recent": [
-   "2025-11",
-   "2026-10"
+   "2025-12",
+   "2026-11"
   ],
   "earlier": [
-   "2024-11",
-   "2025-10"
+   "2024-12",
+   "2025-11"
   ],
-  "ted_change": 0.02725549847887887,
+  "ted_change": 0.030439269367210864,
   "total": {
-   "recent": 5369,
-   "earlier": 5190,
-   "change": 0.03448608033908096,
+   "recent": 5327,
+   "earlier": 5230,
+   "change": 0.01854507217283241,
    "ci95": [
-    -0.004238160596186646,
-    0.07471627056530594
+    -0.01958219066374456,
+    0.05815505814802058
    ]
   },
   "sector": [
    {
     "sector": "weapons_firearms",
     "recent": 45,
-    "earlier": 34,
-    "change": 0.318840579710145,
+    "earlier": 30,
+    "change": 0.4918032786885247,
     "ci95": [
-     -0.15271573284947937,
-     1.0528416992088396
+     -0.0570025117235089,
+     1.3600031282939242
     ],
-    "share_change": 0.28841307126078974
-   },
-   {
-    "sector": "ammunition_missiles",
-    "recent": 269,
-    "earlier": 211,
-    "change": 0.2742316784869976,
-    "ci95": [
-     0.06427414548130139,
-     0.5256091462463492
-    ],
-    "share_change": 0.24105591887848177
-   },
-   {
-    "sector": "naval",
-    "recent": 198,
-    "earlier": 157,
-    "change": 0.2603174603174603,
-    "ci95": [
-     0.022460888715497784,
-     0.5535069539691988
-    ],
-    "share_change": 0.2276853214051855
-   },
-   {
-    "sector": "drones_counter_uas",
-    "recent": 59,
-    "earlier": 47,
-    "change": 0.2526315789473683,
-    "ci95": [
-     -0.14454348246962623,
-     0.8342088001222869
-    ],
-    "share_change": 0.22201258673718405
+    "share_change": 0.4556898641112004
    },
    {
     "sector": "cyber_software",
-    "recent": 475,
-    "earlier": 401,
-    "change": 0.1843088418430885,
+    "recent": 491,
+    "earlier": 400,
+    "change": 0.2272159800249689,
     "ci95": [
-     0.03698411011399716,
-     0.35256405492416776
+     0.07552453019081828,
+     0.40030191720633423
     ],
-    "share_change": 0.15311006377732084
+    "share_change": 0.19123953879766575
    },
    {
-    "sector": "radar_air_defence",
-    "recent": 30,
-    "earlier": 27,
-    "change": 0.10909090909090913,
+    "sector": "drones_counter_uas",
+    "recent": 58,
+    "earlier": 50,
+    "change": 0.15841584158415833,
     "ci95": [
-     -0.33758992197754556,
-     0.8569805705558753
+     -0.20501327782242784,
+     0.6879870123584209
     ],
-    "share_change": 0.0816307264905396
+    "share_change": 0.12573349491266161
    },
    {
-    "sector": "soldier_equipment",
-    "recent": 445,
-    "earlier": 413,
-    "change": 0.07738814993954057,
+    "sector": "ammunition_missiles",
+    "recent": 259,
+    "earlier": 224,
+    "change": 0.15590200445434288,
     "ci95": [
-     -0.05757773794698351,
-     0.23168273115862204
+     -0.03320474971405596,
+     0.3819983533290978
     ],
-    "share_change": 0.048893719030172145
+    "share_change": 0.12209427025238373
+   },
+   {
+    "sector": "naval",
+    "recent": 190,
+    "earlier": 165,
+    "change": 0.1510574018126889,
+    "ci95": [
+     -0.06535899160407732,
+     0.4175850731626831
+    ],
+    "share_change": 0.11749928962071965
    },
    {
     "sector": "fuel",
-    "recent": 100,
-    "earlier": 97,
-    "change": 0.03076923076923066,
+    "recent": 108,
+    "earlier": 94,
+    "change": 0.14814814814814814,
     "ci95": [
-     -0.21988107441910987,
-     0.36195286674970295
+     -0.12858448496562103,
+     0.5127618769147284
     ],
-    "share_change": 0.0035749008675109994
-   },
-   {
-    "sector": "surveillance_security",
-    "recent": 104,
-    "earlier": 103,
-    "change": 0.009661835748792313,
-    "ci95": [
-     -0.23063576861836776,
-     0.3250122386596288
-    ],
-    "share_change": -0.017081203888208774
+    "share_change": 0.11499649165964287
    },
    {
     "sector": "c4isr_comms",
-    "recent": 64,
-    "earlier": 64,
-    "change": 0.0,
+    "recent": 66,
+    "earlier": 62,
+    "change": 0.06400000000000006,
     "ci95": [
-     -0.29187649278241956,
-     0.41218302994810285
+     -0.24668168036062055,
+     0.5028122514555933
     ],
-    "share_change": -0.026532346158514408
+    "share_change": 0.03307022614343236
+   },
+   {
+    "sector": "surveillance_security",
+    "recent": 105,
+    "earlier": 104,
+    "change": 0.009569377990430672,
+    "ci95": [
+     -0.22970743731684484,
+     0.32317301029845913
+    ],
+    "share_change": -0.020208745309768905
    },
    {
     "sector": "maintenance_repair",
-    "recent": 822,
-    "earlier": 843,
-    "change": -0.024896265560165998,
+    "recent": 840,
+    "earlier": 845,
+    "change": -0.005913660555884048,
     "ci95": [
-     -0.11419483589267176,
-     0.07340454926869633
+     -0.09642803072451056,
+     0.09366789129345854
     ],
-    "share_change": -0.050782430062038864
+    "share_change": -0.035282456920387895
+   },
+   {
+    "sector": "soldier_equipment",
+    "recent": 422,
+    "earlier": 425,
+    "change": -0.007050528789659172,
+    "ci95": [
+     -0.13210947563155462,
+     0.13602882471191835
+    ],
+    "share_change": -0.03639039583540926
    },
    {
     "sector": "construction_infra",
-    "recent": 625,
-    "earlier": 657,
-    "change": -0.048669201520912586,
+    "recent": 624,
+    "earlier": 648,
+    "change": -0.037008481110254454,
     "ci95": [
-     -0.14731633223027318,
-     0.06139043392498489
+     -0.13722243612164942,
+     0.07484559668537405
     ],
-    "share_change": -0.07394629581289425
-   },
-   {
-    "sector": "medical_cbrn",
-    "recent": 101,
-    "earlier": 109,
-    "change": -0.0730593607305936,
-    "ci95": [
-     -0.29243363891160634,
-     0.21432984378667608
-    ],
-    "share_change": -0.09797951341293532
+    "share_change": -0.06548305020021694
    },
    {
     "sector": "land_vehicles",
-    "recent": 296,
-    "earlier": 335,
-    "change": -0.11624441132637853,
+    "recent": 289,
+    "earlier": 332,
+    "change": -0.12932330827067673,
     "ci95": [
-     -0.24406637497518024,
-     0.03319116210264572
+     -0.25624171860277023,
+     0.019253056378193634
     ],
-    "share_change": -0.1398614163072247
-   },
-   {
-    "sector": "training_simulation",
-    "recent": 148,
-    "earlier": 186,
-    "change": -0.20375335120643434,
-    "ci95": [
-     -0.35815605452453136,
-     -0.012207359461310463
-    ],
-    "share_change": -0.22541283457774264
+    "share_change": -0.15523218729289778
    },
    {
     "sector": "military_aircraft",
-    "recent": 90,
-    "earlier": 114,
-    "change": -0.20960698689956336,
+    "recent": 93,
+    "earlier": 112,
+    "change": -0.16888888888888887,
     "ci95": [
-     -0.4000478771763788,
-     0.041284948235190466
+     -0.36826185301547576,
+     0.0934050481350257
     ],
-    "share_change": -0.23147290486198513
+    "share_change": -0.1941716823670141
+   },
+   {
+    "sector": "medical_cbrn",
+    "recent": 96,
+    "earlier": 117,
+    "change": -0.17872340425531918,
+    "ci95": [
+     -0.37259349289115795,
+     0.07505299845569002
+    ],
+    "share_change": -0.20372520253746307
+   },
+   {
+    "sector": "training_simulation",
+    "recent": 140,
+    "earlier": 191,
+    "change": -0.26631853785900783,
+    "ci95": [
+     -0.4098641082419633,
+     -0.0878567201093926
+    ],
+    "share_change": -0.28866812923012886
    }
   ],
   "country": [
    {
     "country": "AUT",
     "recent": 38,
-    "earlier": 23,
-    "change": 0.6382978723404256,
+    "earlier": 24,
+    "change": 0.5714285714285714,
     "ci95": [
-     -0.01923772077858865,
-     1.736667157148319
+     -0.053092564111781204,
+     1.6078449291991292
     ],
-    "share_change": 0.6083378628685414
-   },
-   {
-    "country": "NOR",
-    "recent": 322,
-    "earlier": 203,
-    "change": 0.5847665847665848,
-    "ci95": [
-     0.3297188580305839,
-     0.8887339327596271
-    ],
-    "share_change": 0.544121106093391
+    "share_change": 0.5365615232284893
    },
    {
     "country": "PRT",
-    "recent": 155,
-    "earlier": 100,
-    "change": 0.5472636815920398,
+    "recent": 157,
+    "earlier": 101,
+    "change": 0.5517241379310345,
     "ci95": [
-     0.2039768012622203,
-     0.9884310875956372
+     0.20911468960040525,
+     0.9914139005569196
     ],
-    "share_change": 0.5088748634543028
+    "share_change": 0.508536690861112
    },
    {
-    "country": "BGR",
-    "recent": 42,
-    "earlier": 29,
-    "change": 0.44067796610169485,
+    "country": "NOR",
+    "recent": 312,
+    "earlier": 210,
+    "change": 0.48456057007125897,
     "ci95": [
-     -0.09929921716918322,
-     1.3043757056451653
+     0.24651699152051498,
+     0.7680626106202819
     ],
-    "share_change": 0.4098497055635306
+    "share_change": 0.4418261511196653
    },
    {
     "country": "LTU",
@@ -299,54 +278,376 @@
      0.047507919272157695,
      0.9511459916552025
     ],
-    "share_change": 0.3948193249072034
+    "share_change": 0.3905097209420425
    },
    {
     "country": "HRV",
-    "recent": 59,
-    "earlier": 45,
-    "change": 0.3076923076923077,
+    "recent": 61,
+    "earlier": 44,
+    "change": 0.3820224719101124,
     "ci95": [
-     -0.11106870818248016,
-     0.9237248000362606
+     -0.060294866384473234,
+     1.0325377020298303
     ],
-    "share_change": 0.27632425725883647
-   },
-   {
-    "country": "ITA",
-    "recent": 136,
-    "earlier": 108,
-    "change": 0.25806451612903225,
-    "ci95": [
-     -0.022265280504612295,
-     0.6187686651444948
-    ],
-    "share_change": 0.22584815668927827
-   },
-   {
-    "country": "DNK",
-    "recent": 136,
-    "earlier": 110,
-    "change": 0.23529411764705888,
-    "ci95": [
-     -0.038737709555228816,
-     0.5874455622173378
-    ],
-    "share_change": 0.20356000838583688
-   },
-   {
-    "country": "FIN",
-    "recent": 186,
-    "earlier": 151,
-    "change": 0.23102310231023093,
-    "ci95": [
-     -0.0065054428670758835,
-     0.5253408964763466
-    ],
-    "share_change": 0.19910585175176365
+    "share_change": 0.3454103289512609
    },
    {
     "country": "HUN",
+    "recent": 35,
+    "earlier": 27,
+    "change": 0.290909090909091,
+    "ci95": [
+     -0.21538140532976435,
+     1.1238934334612858
+    ],
+    "share_change": 0.2580035862689387
+   },
+   {
+    "country": "ITA",
+    "recent": 138,
+    "earlier": 110,
+    "change": 0.25339366515837103,
+    "ci95": [
+     -0.023861488598134195,
+     0.6093983195099786
+    ],
+    "share_change": 0.21748606816573135
+   },
+   {
+    "country": "DNK",
+    "recent": 133,
+    "earlier": 111,
+    "change": 0.19730941704035865,
+    "ci95": [
+     -0.06889065502951952,
+     0.5396149204999894
+    ],
+    "share_change": 0.16280331487561384
+   },
+   {
+    "country": "SVK",
+    "recent": 57,
+    "earlier": 49,
+    "change": 0.16161616161616155,
+    "ci95": [
+     -0.20563488718356915,
+     0.6986547938185761
+    ],
+    "share_change": 0.12890234359644137
+   },
+   {
+    "country": "ROU",
+    "recent": 216,
+    "earlier": 187,
+    "change": 0.15466666666666673,
+    "ci95": [
+     -0.05040527824381258,
+     0.404025402168811
+    ],
+    "share_change": 0.1209590397433844
+   },
+   {
+    "country": "BGR",
+    "recent": 38,
+    "earlier": 33,
+    "change": 0.14925373134328357,
+    "ci95": [
+     -0.2767364648858782,
+     0.8261450700650312
+    ],
+    "share_change": 0.11749928962071965
+   },
+   {
+    "country": "FIN",
+    "recent": 180,
+    "earlier": 161,
+    "change": 0.11764705882352944,
+    "ci95": [
+     -0.09613165098292564,
+     0.3819877081162064
+    ],
+    "share_change": 0.0849862341201495
+   },
+   {
+    "country": "LVA",
+    "recent": 127,
+    "earlier": 119,
+    "change": 0.06694560669456062,
+    "ci95": [
+     -0.1686917071705064,
+     0.36937516137386983
+    ],
+    "share_change": 0.03570091172057399
+   },
+   {
+    "country": "EST",
+    "recent": 41,
+    "earlier": 39,
+    "change": 0.05063291139240511,
+    "ci95": [
+     -0.32043040657429533,
+     0.6243068041589175
+    ],
+    "share_change": 0.02022708424887565
+   },
+   {
+    "country": "SWE",
+    "recent": 128,
+    "earlier": 126,
+    "change": 0.015810276679841806,
+    "ci95": [
+     -0.20530817151989345,
+     0.2984536662241615
+    ],
+    "share_change": -0.014135965046382704
+   },
+   {
+    "country": "IRL",
+    "recent": 79,
+    "earlier": 78,
+    "change": 0.01273885350318471,
+    "ci95": [
+     -0.2585935621072234,
+     0.3833707572192335
+    ],
+    "share_change": -0.017098296882180786
+   },
+   {
+    "country": "DEU",
+    "recent": 1019,
+    "earlier": 1008,
+    "change": 0.010907288051561714,
+    "ci95": [
+     -0.07336886372924045,
+     0.10284826942957004
+    ],
+    "share_change": -0.018949754279554587
+   },
+   {
+    "country": "BEL",
+    "recent": 161,
+    "earlier": 162,
+    "change": -0.006153846153846176,
+    "ci95": [
+     -0.20064623712708596,
+     0.23566088431840893
+    ],
+    "share_change": -0.03553058386048025
+   },
+   {
+    "country": "POL",
+    "recent": 852,
+    "earlier": 905,
+    "change": -0.05853119823302044,
+    "ci95": [
+     -0.14259856757996037,
+     0.033778894209176125
+    ],
+    "share_change": -0.08637365434788746
+   },
+   {
+    "country": "ESP",
+    "recent": 439,
+    "earlier": 471,
+    "change": -0.06786850477200423,
+    "ci95": [
+     -0.18146324416044113,
+     0.06149066391624047
+    ],
+    "share_change": -0.09547367254802963
+   },
+   {
+    "country": "NLD",
+    "recent": 187,
+    "earlier": 205,
+    "change": -0.08759124087591241,
+    "ci95": [
+     -0.25144662126494643,
+     0.1121314356140426
+    ],
+    "share_change": -0.11475120458928623
+   },
+   {
+    "country": "CZE",
+    "recent": 280,
+    "earlier": 312,
+    "change": -0.10240000000000005,
+    "ci95": [
+     -0.23604068426270275,
+     0.05461867327638048
+    ],
+    "share_change": -0.1290744402753501
+   },
+   {
+    "country": "GRC",
+    "recent": 53,
+    "earlier": 62,
+    "change": -0.14400000000000002,
+    "ci95": [
+     -0.40580527606399686,
+     0.23315803806921398
+    ],
+    "share_change": -0.17041330324845572
+   },
+   {
+    "country": "SVN",
+    "recent": 136,
+    "earlier": 167,
+    "change": -0.18507462686567167,
+    "ci95": [
+     -0.3499228956100622,
+     0.02157630117022724
+    ],
+    "share_change": -0.20968534323703292
+   },
+   {
+    "country": "FRA",
+    "recent": 304,
+    "earlier": 379,
+    "change": -0.19762845849802368,
+    "ci95": [
+     -0.3099406640441107,
+     -0.06703661979958864
+    ],
+    "share_change": -0.22158360828530355
+   }
+  ],
+  "country_sector": [
+   {
+    "country": "ITA",
+    "sector": "naval",
+    "recent": 30,
+    "earlier": 11,
+    "change": 1.652173913043478,
+    "ci95": [
+     0.34600645374001027,
+     4.225848988675815
+    ],
+    "share_change": 1.646708843838546
+   },
+   {
+    "country": "NOR",
+    "sector": "cyber_software",
+    "recent": 80,
+    "earlier": 37,
+    "change": 1.1466666666666665,
+    "ci95": [
+     0.45703817502027033,
+     2.162702156183154
+    ],
+    "share_change": 1.0982916960161448
+   },
+   {
+    "country": "ROU",
+    "sector": "cyber_software",
+    "recent": 34,
+    "earlier": 17,
+    "change": 0.9714285714285715,
+    "ci95": [
+     0.10909548992919471,
+     2.504234439266376
+    ],
+    "share_change": 0.9409198188149339
+   },
+   {
+    "country": "ITA",
+    "sector": "maintenance_repair",
+    "recent": 32,
+    "earlier": 19,
+    "change": 0.6666666666666667,
+    "ci95": [
+     -0.04934916309907034,
+     1.92197478817058
+    ],
+    "share_change": 0.6344587947915235
+   },
+   {
+    "country": "NLD",
+    "sector": "maintenance_repair",
+    "recent": 34,
+    "earlier": 24,
+    "change": 0.40816326530612246,
+    "ci95": [
+     -0.16100162747139102,
+     1.3634417499301947
+    ],
+    "share_change": 0.3748182049939115
+   },
+   {
+    "country": "ESP",
+    "sector": "ammunition_missiles",
+    "recent": 32,
+    "earlier": 23,
+    "change": 0.38297872340425543,
+    "ci95": [
+     -0.18656670519885243,
+     1.3513054624306067
+    ],
+    "share_change": 0.3502050913495194
+   },
+   {
+    "country": "NOR",
+    "sector": "maintenance_repair",
+    "recent": 34,
+    "earlier": 26,
+    "change": 0.3018867924528301,
+    "ci95": [
+     -0.21530703579798516,
+     1.159964849546903
+    ],
+    "share_change": 0.2690629584559183
+   },
+   {
+    "country": "POL",
+    "sector": "maintenance_repair",
+    "recent": 195,
+    "earlier": 151,
+    "change": 0.2904290429042904,
+    "ci95": [
+     0.043755946743880836,
+     0.595398924399609
+    ],
+    "share_change": 0.2532429293672589
+   },
+   {
+    "country": "NOR",
+    "sector": "construction_infra",
+    "recent": 91,
+    "earlier": 72,
+    "change": 0.26206896551724146,
+    "ci95": [
+     -0.07264917021228645,
+     0.717600311077937
+    ],
+    "share_change": 0.22655349661221513
+   },
+   {
+    "country": "DEU",
+    "sector": "soldier_equipment",
+    "recent": 63,
+    "earlier": 52,
+    "change": 0.20952380952380945,
+    "ci95": [
+     -0.16086499414694255,
+     0.7433998529447217
+    ],
+    "share_change": 0.1757495056282774
+   },
+   {
+    "country": "CZE",
+    "sector": "construction_infra",
+    "recent": 43,
+    "earlier": 36,
+    "change": 0.19178082191780832,
+    "ci95": [
+     -0.23241656219178797,
+     0.8504066887461588
+    ],
+    "share_change": 0.15916044734780788
+   },
+   {
+    "country": "FIN",
+    "sector": "cyber_software",
     "recent": 34,
     "earlier": 29,
     "change": 0.1694915254237288,
@@ -354,592 +655,311 @@
      -0.28461411377551116,
      0.9118498902125822
     ],
-    "share_change": 0.14130690450381067
-   },
-   {
-    "country": "EST",
-    "recent": 45,
-    "earlier": 39,
-    "change": 0.1518987341772151,
-    "ci95": [
-     -0.24786187837680695,
-     0.7641316875889024
-    ],
-    "share_change": 0.12323190827863706
-   },
-   {
-    "country": "ROU",
-    "recent": 213,
-    "earlier": 186,
-    "change": 0.14477211796246658,
-    "ci95": [
-     -0.05940483568503108,
-     0.3932701886881429
-    ],
-    "share_change": 0.11477747456041087
-   },
-   {
-    "country": "SWE",
-    "recent": 130,
-    "earlier": 119,
-    "change": 0.09205020920502083,
-    "ci95": [
-     -0.14794657714713888,
-     0.39964658017772225
-    ],
-    "share_change": 0.06345205881842952
-   },
-   {
-    "country": "SVK",
-    "recent": 57,
-    "earlier": 53,
-    "change": 0.07476635514018692,
-    "ci95": [
-     -0.2593361943546101,
-     0.5595776509354156
-    ],
-    "share_change": 0.04693691073518269
-   },
-   {
-    "country": "DEU",
-    "recent": 1047,
-    "earlier": 990,
-    "change": 0.057546693589096476,
-    "ci95": [
-     -0.030442047839153608,
-     0.15352053647608122
-    ],
-    "share_change": 0.02951579148690464
-   },
-   {
-    "country": "LVA",
-    "recent": 122,
-    "earlier": 117,
-    "change": 0.042553191489361764,
-    "ci95": [
-     -0.19056365630094607,
-     0.3428074555159415
-    ],
-    "share_change": 0.015068835629583166
-   },
-   {
-    "country": "IRL",
-    "recent": 77,
-    "earlier": 77,
-    "change": 0.0,
-    "ci95": [
-     -0.2701103910782108,
-     0.37007019661127183
-    ],
-    "share_change": -0.026532346158514408
-   },
-   {
-    "country": "BEL",
-    "recent": 161,
-    "earlier": 163,
-    "change": -0.012232415902140636,
-    "ci95": [
-     -0.20527126943050233,
-     0.22769539172863684
-    ],
-    "share_change": -0.038476734549207414
+    "share_change": 0.1377805834432373
    },
    {
     "country": "POL",
-    "recent": 860,
-    "earlier": 900,
-    "change": -0.04441976679622428,
-    "ci95": [
-     -0.12966184234721223,
-     0.04917103089264696
-    ],
-    "share_change": -0.06979757521813601
-   },
-   {
-    "country": "ESP",
-    "recent": 444,
-    "earlier": 469,
-    "change": -0.053248136315228956,
-    "ci95": [
-     -0.1684208950815833,
-     0.07787591834516316
-    ],
-    "share_change": -0.0784229460434549
-   },
-   {
-    "country": "CZE",
-    "recent": 287,
-    "earlier": 316,
-    "change": -0.09162717219589256,
-    "ci95": [
-     -0.225693188063412,
-     0.06565147248169345
-    ],
-    "share_change": -0.1158695675553596
-   },
-   {
-    "country": "NLD",
-    "recent": 176,
-    "earlier": 216,
-    "change": -0.184757505773672,
-    "ci95": [
-     -0.33171447508568164,
-     -0.005484482882408437
-    ],
-    "share_change": -0.20680413390693764
-   },
-   {
-    "country": "FRA",
-    "recent": 309,
-    "earlier": 383,
-    "change": -0.1929595827900913,
-    "ci95": [
-     -0.30521046283479447,
-     -0.0625733403128731
-    ],
-    "share_change": -0.21461748032109917
-   },
-   {
-    "country": "SVN",
-    "recent": 130,
-    "earlier": 166,
-    "change": -0.21621621621621623,
-    "ci95": [
-     -0.37672856783644937,
-     -0.014366794271385541
-    ],
-    "share_change": -0.2376458132566679
-   },
-   {
-    "country": "GRC",
-    "recent": 44,
-    "earlier": 66,
-    "change": -0.3308270676691729,
-    "ci95": [
-     -0.5421955818771224,
-     -0.02186961148101607
-    ],
-    "share_change": -0.3510215641056762
-   }
-  ],
-  "country_sector": [
-   {
-    "country": "ROU",
-    "sector": "cyber_software",
-    "recent": 32,
-    "earlier": 17,
-    "change": 0.8571428571428572,
-    "ci95": [
-     0.038627099209600724,
-     2.320710189885688
-    ],
-    "share_change": 0.8324097013486784
-   },
-   {
-    "country": "NOR",
-    "sector": "cyber_software",
-    "recent": 74,
-    "earlier": 41,
-    "change": 0.7951807228915662,
-    "ci95": [
-     0.22808513478206338,
-     1.6241452946284407
-    ],
-    "share_change": 0.7569903996163398
-   },
-   {
-    "country": "ITA",
-    "sector": "maintenance_repair",
-    "recent": 32,
-    "earlier": 18,
-    "change": 0.7567567567567568,
-    "ci95": [
-     -0.007342524874513701,
-     2.1090223765457257
-    ],
-    "share_change": 0.7306091623848632
-   },
-   {
-    "country": "ESP",
     "sector": "ammunition_missiles",
     "recent": 34,
-    "earlier": 21,
-    "change": 0.6046511627906976,
+    "earlier": 31,
+    "change": 0.09523809523809534,
     "ci95": [
-     -0.06352996509687792,
-     1.7495864878494616
+     -0.32432704194439965,
+     0.7753359387250507
     ],
-    "share_change": 0.576090487171929
+    "share_change": 0.06437538451141522
    },
    {
     "country": "DEU",
-    "sector": "soldier_equipment",
-    "recent": 69,
-    "earlier": 48,
-    "change": 0.4329896907216495,
-    "ci95": [
-     -0.006932236573617412,
-     1.067793890146505
-    ],
-    "share_change": 0.3993597523971357
-   },
-   {
-    "country": "NLD",
-    "sector": "maintenance_repair",
-    "recent": 36,
-    "earlier": 26,
-    "change": 0.37735849056603765,
-    "ci95": [
-     -0.16476969588650625,
-     1.2713692285721563
-    ],
-    "share_change": 0.34787828993436465
-   },
-   {
-    "country": "NOR",
     "sector": "construction_infra",
-    "recent": 95,
-    "earlier": 69,
-    "change": 0.3741007194244603,
+    "recent": 139,
+    "earlier": 132,
+    "change": 0.05283018867924527,
     "ci95": [
-     0.008805681041432978,
-     0.871671445360616
+     -0.1699602649770523,
+     0.33541969067749555
     ],
-    "share_change": 0.340281552390451
-   },
-   {
-    "country": "POL",
-    "sector": "maintenance_repair",
-    "recent": 187,
-    "earlier": 140,
-    "change": 0.3345195729537367,
-    "ci95": [
-     0.07236729645846407,
-     0.6607579291892407
-    ],
-    "share_change": 0.30027465191684155
-   },
-   {
-    "country": "POL",
-    "sector": "ammunition_missiles",
-    "recent": 37,
-    "earlier": 28,
-    "change": 0.3157894736842106,
-    "ci95": [
-     -0.19154606522602224,
-     1.1414973254378409
-    ],
-    "share_change": 0.28636797114767765
-   },
-   {
-    "country": "DEU",
-    "sector": "cyber_software",
-    "recent": 31,
-    "earlier": 25,
-    "change": 0.23529411764705888,
-    "ci95": [
-     -0.2671456235744578,
-     1.0822029671654176
-    ],
-    "share_change": 0.20709989076344226
-   },
-   {
-    "country": "DEU",
-    "sector": "medical_cbrn",
-    "recent": 31,
-    "earlier": 26,
-    "change": 0.18867924528301883,
-    "ci95": [
-     -0.2909305052957538,
-     0.9926937468321837
-    ],
-    "share_change": 0.16067297188792518
-   },
-   {
-    "country": "FIN",
-    "sector": "cyber_software",
-    "recent": 33,
-    "earlier": 28,
-    "change": 0.17543859649122817,
-    "ci95": [
-     -0.2866805867950043,
-     0.936938583955522
-    ],
-    "share_change": 0.1473011634560366
-   },
-   {
-    "country": "CZE",
-    "sector": "construction_infra",
-    "recent": 42,
-    "earlier": 37,
-    "change": 0.1333333333333333,
-    "ci95": [
-     -0.2694551777789824,
-     0.7582007364578254
-    ],
-    "share_change": 0.1050173367930376
-   },
-   {
-    "country": "NOR",
-    "sector": "maintenance_repair",
-    "recent": 32,
-    "earlier": 29,
-    "change": 0.10169491525423724,
-    "ci95": [
-     -0.3307345404188088,
-     0.8135280536613416
-    ],
-    "share_change": 0.07417120423888046
+    "share_change": 0.02192369248210535
    },
    {
     "country": "ESP",
     "sector": "cyber_software",
-    "recent": 91,
-    "earlier": 85,
-    "change": 0.07017543859649122,
+    "recent": 92,
+    "earlier": 90,
+    "change": 0.022099447513812098,
     "ci95": [
-     -0.20307290637079278,
-     0.43711448453785917
+     -0.23504116083709004,
+     0.36567776869045043
     ],
-    "share_change": 0.04218301764206123
+    "share_change": -0.007974314827922657
    },
    {
     "country": "POL",
     "sector": "soldier_equipment",
-    "recent": 85,
-    "earlier": 81,
-    "change": 0.04907975460122693,
+    "recent": 81,
+    "earlier": 80,
+    "change": 0.012422360248447228,
     "ci95": [
-     -0.22548046913842812,
-     0.42096911396140446
+     -0.2559479738484087,
+     0.37759054408139714
     ],
-    "share_change": 0.02154013057439852
-   },
-   {
-    "country": "DEU",
-    "sector": "construction_infra",
-    "recent": 142,
-    "earlier": 140,
-    "change": 0.014234875444839812,
-    "ci95": [
-     -0.1965908124037853,
-     0.2803841410457084
-    ],
-    "share_change": -0.012625665389350282
-   },
-   {
-    "country": "POL",
-    "sector": "cyber_software",
-    "recent": 45,
-    "earlier": 46,
-    "change": -0.021505376344086002,
-    "ci95": [
-     -0.3497851180211611,
-     0.47251586369364107
-    ],
-    "share_change": -0.04769468645941621
-   },
-   {
-    "country": "POL",
-    "sector": "land_vehicles",
-    "recent": 77,
-    "earlier": 82,
-    "change": -0.06060606060606055,
-    "ci95": [
-     -0.3110420212121393,
-     0.2808632754680467
-    ],
-    "share_change": -0.08589012992933676
+    "share_change": -0.017409341724939797
    },
    {
     "country": "DEU",
     "sector": "ammunition_missiles",
-    "recent": 37,
-    "earlier": 40,
-    "change": -0.07407407407407407,
+    "recent": 38,
+    "earlier": 39,
+    "change": -0.025316455696202556,
     "ci95": [
-     -0.40615818306629625,
-     0.4437158109353829
+     -0.3747048555134008,
+     0.5192953598202334
     ],
-    "share_change": -0.09954242019662585
+    "share_change": -0.05442367801323722
    },
    {
-    "country": "CZE",
-    "sector": "maintenance_repair",
-    "recent": 28,
-    "earlier": 31,
-    "change": -0.09523809523809523,
+    "country": "POL",
+    "sector": "land_vehicles",
+    "recent": 75,
+    "earlier": 82,
+    "change": -0.08484848484848484,
     "ci95": [
-     -0.4549005687608636,
-     0.5017335506066063
+     -0.33023649451510506,
+     0.25044480451018236
     ],
-    "share_change": -0.12073889330446463
+    "share_change": -0.11238422920048763
+   },
+   {
+    "country": "POL",
+    "sector": "cyber_software",
+    "recent": 43,
+    "earlier": 49,
+    "change": -0.12121212121212122,
+    "ci95": [
+     -0.41523510917826345,
+     0.3206472345138154
+    ],
+    "share_change": -0.1483719162342636
    },
    {
     "country": "ROU",
     "sector": "construction_infra",
-    "recent": 41,
+    "recent": 40,
     "earlier": 46,
-    "change": -0.10752688172043012,
+    "change": -0.12903225806451613,
     "ci95": [
-     -0.41275222161401426,
-     0.35634104745498196
+     -0.42846038472781434,
+     0.3272654899537155
     ],
-    "share_change": -0.13234404766302366
+    "share_change": -0.15612181790655033
    },
    {
     "country": "DEU",
     "sector": "maintenance_repair",
     "recent": 142,
-    "earlier": 161,
-    "change": -0.11764705882352944,
+    "earlier": 165,
+    "change": -0.13897280966767367,
     "ci95": [
-     -0.29561554348173713,
-     0.10528661670231276
+     -0.31175976430732366,
+     0.0771933752833176
     ],
-    "share_change": -0.14141362207769592
+    "share_change": -0.1648163203887254
+   },
+   {
+    "country": "CZE",
+    "sector": "maintenance_repair",
+    "recent": 29,
+    "earlier": 34,
+    "change": -0.14492753623188404,
+    "ci95": [
+     -0.47694638312382986,
+     0.3978469791703423
+    ],
+    "share_change": -0.1722547831524548
    },
    {
     "country": "FRA",
     "sector": "construction_infra",
-    "recent": 59,
+    "recent": 57,
     "earlier": 69,
-    "change": -0.14388489208633093,
+    "change": -0.17266187050359716,
     "ci95": [
-     -0.39439595636838276,
-     0.21025129489371275
+     -0.4166388460927596,
+     0.17335269229710537
     ],
-    "share_change": -0.16761461483119355
-   },
-   {
-    "country": "ESP",
-    "sector": "construction_infra",
-    "recent": 59,
-    "earlier": 73,
-    "change": -0.19047619047619047,
-    "ci95": [
-     -0.4248446719279041,
-     0.13939446650452547
-    ],
-    "share_change": -0.21322477292263498
+    "share_change": -0.1983157270112228
    },
    {
     "country": "CZE",
     "sector": "soldier_equipment",
-    "recent": 33,
-    "earlier": 41,
-    "change": -0.19277108433734935,
+    "recent": 31,
+    "earlier": 38,
+    "change": -0.18181818181818177,
     "ci95": [
-     -0.487978067030136,
-     0.272637909283177
+     -0.4890894106289253,
+     0.31025173783803606
     ],
-    "share_change": -0.21647725422514574
+    "share_change": -0.2083090212728559
    },
    {
-    "country": "DEU",
-    "sector": "land_vehicles",
-    "recent": 50,
-    "earlier": 63,
-    "change": -0.20472440944881887,
+    "country": "ESP",
+    "sector": "construction_infra",
+    "recent": 58,
+    "earlier": 72,
+    "change": -0.19310344827586212,
     "ci95": [
-     -0.4504298765267867,
-     0.15083269252237064
+     -0.4282334813612214,
+     0.13872013131226102
     ],
-    "share_change": -0.22740662393532884
+    "share_change": -0.21824062853287385
    },
    {
     "country": "POL",
     "sector": "fuel",
-    "recent": 42,
-    "earlier": 56,
-    "change": -0.24778761061946908,
+    "recent": 43,
+    "earlier": 54,
+    "change": -0.2018348623853211,
     "ci95": [
-     -0.4947544945388652,
-     0.1198980943356307
+     -0.4641697362646552,
+     0.18893543351279862
     ],
-    "share_change": -0.2698992596188857
+    "share_change": -0.22722636843479482
+   },
+   {
+    "country": "FRA",
+    "sector": "maintenance_repair",
+    "recent": 71,
+    "earlier": 90,
+    "change": -0.2099447513812155,
+    "ci95": [
+     -0.4206086004203984,
+     0.07731543188765166
+    ],
+    "share_change": -0.23441496035633158
+   },
+   {
+    "country": "DEU",
+    "sector": "land_vehicles",
+    "recent": 48,
+    "earlier": 63,
+    "change": -0.2362204724409449,
+    "ci95": [
+     -0.474417765386696,
+     0.10992938554618137
+    ],
+    "share_change": -0.260601973784787
+   },
+   {
+    "country": "SVN",
+    "sector": "maintenance_repair",
+    "recent": 30,
+    "earlier": 41,
+    "change": -0.2650602409638554,
+    "ci95": [
+     -0.5394947110123959,
+     0.17292127219552023
+    ],
+    "share_change": -0.2899073833603901
+   },
+   {
+    "country": "DNK",
+    "sector": "maintenance_repair",
+    "recent": 24,
+    "earlier": 33,
+    "change": -0.26865671641791045,
+    "ci95": [
+     -0.5656499884762167,
+     0.231410116841555
+    ],
+    "share_change": -0.2942109749763876
+   },
+   {
+    "country": "ESP",
+    "sector": "maintenance_repair",
+    "recent": 74,
+    "earlier": 102,
+    "change": -0.2731707317073171,
+    "ci95": [
+     -0.46069084204972477,
+     -0.020449073672906715
+    ],
+    "share_change": -0.2959408500377201
    },
    {
     "country": "POL",
     "sector": "construction_infra",
     "recent": 48,
-    "earlier": 65,
-    "change": -0.2595419847328244,
+    "earlier": 68,
+    "change": -0.291970802919708,
     "ci95": [
-     -0.48920121299796615,
-     0.07337387308874277
+     -0.5098715777661069,
+     0.022804067622375523
     ],
-    "share_change": -0.28113157870167205
-   },
-   {
-    "country": "DNK",
-    "sector": "maintenance_repair",
-    "recent": 25,
-    "earlier": 34,
-    "change": -0.26086956521739135,
-    "ci95": [
-     -0.5569806777534094,
-     0.23316020811806148
-    ],
-    "share_change": -0.2842149604106724
-   },
-   {
-    "country": "ESP",
-    "sector": "maintenance_repair",
-    "recent": 74,
-    "earlier": 105,
-    "change": -0.29383886255924174,
-    "ci95": [
-     -0.4750872962497886,
-     -0.05000669926837409
-    ],
-    "share_change": -0.31393708205457205
-   },
-   {
-    "country": "FRA",
-    "sector": "maintenance_repair",
-    "recent": 68,
-    "earlier": 97,
-    "change": -0.2974358974358975,
-    "ci95": [
-     -0.4841924297261415,
-     -0.04306112073997481
-    ],
-    "share_change": -0.3175690674100926
+    "share_change": -0.3149694757123762
    },
    {
     "country": "DEU",
     "sector": "training_simulation",
-    "recent": 51,
-    "earlier": 77,
-    "change": -0.3354838709677419,
+    "recent": 42,
+    "earlier": 79,
+    "change": -0.46540880503144655,
     "ci95": [
-     -0.5328309652895553,
-     -0.054771072278554045
+     -0.6316399239266524,
+     -0.22416199718397278
     ],
-    "share_change": -0.35523570979330177
-   },
-   {
-    "country": "SVN",
-    "sector": "maintenance_repair",
-    "recent": 25,
-    "earlier": 43,
-    "change": -0.4137931034482759,
-    "ci95": [
-     -0.6404570161643268,
-     -0.04423520687623361
-    ],
-    "share_change": -0.4340304338130897
+    "share_change": -0.4840592886694479
    }
   ],
   "drivers": [
+   {
+    "country": "ITA",
+    "sector": "naval",
+    "buyers": [
+     {
+      "buyer": "AGENZIA INDUSTRIE DIFESA",
+      "recent": 11,
+      "earlier": 0
+     },
+     {
+      "buyer": "DIREZIONE DEGLI ARMAMENTI NAVALI (NAVARM)",
+      "recent": 2,
+      "earlier": 0
+     },
+     {
+      "buyer": "Ministero della Difesa Direzione Nazionale degli Armamenti Navali",
+      "recent": 2,
+      "earlier": 0
+     }
+    ]
+   },
+   {
+    "country": "NOR",
+    "sector": "cyber_software",
+    "buyers": [
+     {
+      "buyer": "FORSVARSMATERIELL",
+      "recent": 60,
+      "earlier": 16
+     },
+     {
+      "buyer": "STATENS GRADERTE PLATTFORMTJENESTER",
+      "recent": 2,
+      "earlier": 0
+     },
+     {
+      "buyer": "Norwegian Defense Material Agency",
+      "recent": 1,
+      "earlier": 0
+     }
+    ]
+   },
    {
     "country": "ROU",
     "sector": "cyber_software",
     "buyers": [
      {
       "buyer": "UM 02499 BUCURESTI",
-      "recent": 18,
+      "recent": 19,
       "earlier": 4
      },
      {
@@ -955,55 +975,13 @@
     ]
    },
    {
-    "country": "NOR",
-    "sector": "cyber_software",
-    "buyers": [
-     {
-      "buyer": "FORSVARSMATERIELL",
-      "recent": 59,
-      "earlier": 20
-     },
-     {
-      "buyer": "STATENS GRADERTE PLATTFORMTJENESTER",
-      "recent": 2,
-      "earlier": 0
-     },
-     {
-      "buyer": "Norwegian Defense Material Agency",
-      "recent": 1,
-      "earlier": 0
-     }
-    ]
-   },
-   {
-    "country": "NOR",
-    "sector": "construction_infra",
-    "buyers": [
-     {
-      "buyer": "Forsvarsbygg",
-      "recent": 86,
-      "earlier": 54
-     },
-     {
-      "buyer": "Norsk nukle\u00e6r dekommisjonering",
-      "recent": 1,
-      "earlier": 0
-     },
-     {
-      "buyer": "Norwegian Defense Material Agency",
-      "recent": 1,
-      "earlier": 0
-     }
-    ]
-   },
-   {
     "country": "POL",
     "sector": "maintenance_repair",
     "buyers": [
      {
       "buyer": "Agencja Mienia Wojskowego",
-      "recent": 24,
-      "earlier": 13
+      "recent": 29,
+      "earlier": 14
      },
      {
       "buyer": "1 REGIONALNA BAZA LOGISTYCZNA",
@@ -1012,7 +990,7 @@
      },
      {
       "buyer": "12 WOJSKOWY ODDZIA\u0141 GOSPODARCZY",
-      "recent": 7,
+      "recent": 8,
       "earlier": 1
      }
     ]
@@ -1048,9 +1026,9 @@
    "raw_change": 0.2941176470588236,
    "control_change": 0.05736434108527133,
    "net_change": 0.2239089184060723,
-   "placebo_p": 0.47058823529411764,
-   "placebo_n": 16,
-   "min_p": 0.058823529411764705
+   "placebo_p": 0.4444444444444444,
+   "placebo_n": 17,
+   "min_p": 0.05555555555555555
   },
   {
    "id": "baltic_cables",
@@ -1080,9 +1058,9 @@
    "raw_change": 0.30107526881720426,
    "control_change": 0.2222222222222221,
    "net_change": 0.06451612903225823,
-   "placebo_p": 0.47058823529411764,
-   "placebo_n": 16,
-   "min_p": 0.058823529411764705
+   "placebo_p": 0.5,
+   "placebo_n": 17,
+   "min_p": 0.05555555555555555
   },
   {
    "id": "rearm_europe",
@@ -1103,9 +1081,9 @@
    "raw_change": -0.0018867924528302993,
    "control_change": 0.07041474521972724,
    "net_change": -0.06754534912326526,
-   "placebo_p": 0.8,
-   "placebo_n": 9,
-   "min_p": 0.1
+   "placebo_p": 0.8181818181818182,
+   "placebo_n": 10,
+   "min_p": 0.09090909090909091
   },
   {
    "id": "germany_debt_brake",
@@ -1128,9 +1106,9 @@
    "raw_change": -0.0029527559055118058,
    "control_change": -0.0016317016317015653,
    "net_change": -0.0013232133632140597,
-   "placebo_p": 0.5,
-   "placebo_n": 9,
-   "min_p": 0.1
+   "placebo_p": 0.5454545454545454,
+   "placebo_n": 10,
+   "min_p": 0.09090909090909091
   },
   {
    "id": "safe_adopted",
@@ -1151,9 +1129,9 @@
    "raw_change": 0.22966507177033502,
    "control_change": 0.058006655841850385,
    "net_change": 0.16224700948775883,
-   "placebo_p": 0.5,
-   "placebo_n": 9,
-   "min_p": 0.1
+   "placebo_p": 0.5454545454545454,
+   "placebo_n": 10,
+   "min_p": 0.09090909090909091
   },
   {
    "id": "safe_adopted",
@@ -1174,9 +1152,9 @@
    "raw_change": 0.16129032258064502,
    "control_change": 0.058006655841850385,
    "net_change": 0.09762099904429467,
-   "placebo_p": 0.9,
-   "placebo_n": 9,
-   "min_p": 0.1
+   "placebo_p": 0.8181818181818182,
+   "placebo_n": 10,
+   "min_p": 0.09090909090909091
   },
   {
    "id": "safe_adopted",
@@ -1197,9 +1175,9 @@
    "raw_change": 0.18181818181818188,
    "control_change": 0.058006655841850385,
    "net_change": 0.11702339044154253,
-   "placebo_p": 0.8,
-   "placebo_n": 9,
-   "min_p": 0.1
+   "placebo_p": 0.8181818181818182,
+   "placebo_n": 10,
+   "min_p": 0.09090909090909091
   },
   {
    "id": "nato_hague",
@@ -1220,9 +1198,9 @@
    "raw_change": 0.03246878001921227,
    "control_change": 0.05844605904013811,
    "net_change": -0.02454284637280768,
-   "placebo_p": 0.5,
-   "placebo_n": 9,
-   "min_p": 0.1
+   "placebo_p": 0.5454545454545454,
+   "placebo_n": 10,
+   "min_p": 0.09090909090909091
   },
   {
    "id": "poland_drones",
@@ -1250,9 +1228,9 @@
    "raw_change": 0.8181818181818181,
    "control_change": 0.04761904761904767,
    "net_change": 0.7355371900826444,
-   "placebo_p": 0.0625,
-   "placebo_n": 15,
-   "min_p": 0.0625
+   "placebo_p": 0.058823529411764705,
+   "placebo_n": 16,
+   "min_p": 0.058823529411764705
   },
   {
    "id": "poland_drones",
@@ -1280,9 +1258,9 @@
    "raw_change": -0.11111111111111105,
    "control_change": 0.5,
    "net_change": -0.40740740740740733,
-   "placebo_p": 0.75,
-   "placebo_n": 15,
-   "min_p": 0.0625
+   "placebo_p": 0.7647058823529411,
+   "placebo_n": 16,
+   "min_p": 0.058823529411764705
   },
   {
    "id": "airport_drones",
@@ -1311,8 +1289,8 @@
    "control_change": 0.2727272727272727,
    "net_change": -0.1357142857142858,
    "placebo_p": 1.0,
-   "placebo_n": 15,
-   "min_p": 0.0625
+   "placebo_n": 16,
+   "min_p": 0.058823529411764705
   },
   {
    "id": "airport_drones",
@@ -1340,9 +1318,9 @@
    "raw_change": 0.8000000000000003,
    "control_change": 0.0,
    "net_change": 0.8000000000000003,
-   "placebo_p": 0.3125,
-   "placebo_n": 15,
-   "min_p": 0.0625
+   "placebo_p": 0.29411764705882354,
+   "placebo_n": 16,
+   "min_p": 0.058823529411764705
   },
   {
    "id": "poland_rail_sabotage",
@@ -1365,9 +1343,9 @@
    "raw_change": 0.19999999999999996,
    "control_change": -0.09999999999999987,
    "net_change": 0.33333333333333304,
-   "placebo_p": 0.0625,
-   "placebo_n": 15,
-   "min_p": 0.0625
+   "placebo_p": 0.058823529411764705,
+   "placebo_n": 16,
+   "min_p": 0.058823529411764705
   },
   {
    "id": "poland_rail_sabotage",
@@ -1390,9 +1368,9 @@
    "raw_change": -0.23943661971830987,
    "control_change": 0.010033444816053505,
    "net_change": -0.24699188508534653,
-   "placebo_p": 0.75,
-   "placebo_n": 15,
-   "min_p": 0.0625
+   "placebo_p": 0.7647058823529411,
+   "placebo_n": 16,
+   "min_p": 0.058823529411764705
   },
   {
    "id": "leipzig_drone",
@@ -1411,372 +1389,372 @@
    "before_months": 12,
    "before_per_month": 0.6666666666666666,
    "status": "too early",
-   "after_months_available": 2,
-   "after_per_month_so_far": 1.5
+   "after_months_available": 3,
+   "after_per_month_so_far": 1.0
   }
  ],
  "forecast": {
   "all": {
-   "growth_per_year": 0.0069684919596593176,
+   "growth_per_year": 0.004360704457321507,
    "model": "poisson_trend_season",
    "backtest_mape": {
-    "seasonal_naive": 0.09312559156255025,
-    "mean12": 0.12799520373300402,
-    "poisson_trend_season": 0.0691705189703598
+    "seasonal_naive": 0.09213753401360633,
+    "mean12": 0.11650692970911727,
+    "poisson_trend_season": 0.0687405327039836
    },
-   "skill_vs_naive": 0.25723404480174916,
+   "skill_vs_naive": 0.2539356144062592,
    "months": [
-    "2026-11",
     "2026-12",
     "2027-01",
     "2027-02",
     "2027-03",
-    "2027-04"
+    "2027-04",
+    "2027-05"
    ],
    "mean": [
-    391.04979567358515,
-    378.41865944683826,
-    316.36351043935304,
-    399.84148892357723,
-    501.2383419456162,
-    469.1294467203614
+    376.95106890432794,
+    314.72976419864824,
+    397.7771950134817,
+    498.65034218953224,
+    466.70718957092527,
+    468.7246449014639
    ],
    "lo80": [
-    347.8027620191165,
-    336.56853017522803,
-    281.3761928793231,
-    355.62216310051855,
-    445.80532118238256,
-    417.2474173852719
+    340.4010447948021,
+    284.21285784557034,
+    359.20782283947057,
+    450.30008261280057,
+    421.4542099720378,
+    423.2760482926939
    ],
    "hi80": [
-    434.2968293280537,
-    420.2687887184485,
-    351.3508279993829,
-    444.06081474663586,
-    556.6713627088498,
-    521.0114760554509
+    413.5010930138538,
+    345.2466705517261,
+    436.3465671874927,
+    547.0006017662639,
+    511.9601691698127,
+    514.1732415102338
    ],
-   "change_vs_last_year": -0.007660103778047933
+   "change_vs_last_year": -0.006088930768657352
   },
   "sector": {
    "drones_counter_uas": {
     "growth_per_year": 0.0,
     "model": "mean12",
     "backtest_mape": {
-     "seasonal_naive": 0.7412698412698413,
-     "mean12": 0.5370756172839507,
-     "poisson_trend_season": 0.7062162059979908
+     "seasonal_naive": 0.7007275132275131,
+     "mean12": 0.47735890652557317,
+     "poisson_trend_season": 0.6623406968579637
     },
-    "skill_vs_naive": 0.2754654413514156,
+    "skill_vs_naive": 0.31876671385873834,
     "months": [
-     "2026-11",
      "2026-12",
      "2027-01",
      "2027-02",
      "2027-03",
-     "2027-04"
+     "2027-04",
+     "2027-05"
     ],
     "mean": [
-     4.916666666666667,
-     4.916666666666667,
-     4.916666666666667,
-     4.916666666666667,
-     4.916666666666667,
-     4.916666666666667
+     4.833333333333333,
+     4.833333333333333,
+     4.833333333333333,
+     4.833333333333333,
+     4.833333333333333,
+     4.833333333333333
     ],
     "lo80": [
-     2.253472222222222,
-     2.253472222222222,
-     2.253472222222222,
-     2.253472222222222,
-     2.253472222222222,
-     2.253472222222222
+     2.0944444444444446,
+     2.0944444444444446,
+     2.0944444444444446,
+     2.0944444444444446,
+     2.0944444444444446,
+     2.0944444444444446
     ],
     "hi80": [
-     7.579861111111112,
-     7.579861111111112,
-     7.579861111111112,
-     7.579861111111112,
-     7.579861111111112,
-     7.579861111111112
+     7.572222222222222,
+     7.572222222222222,
+     7.572222222222222,
+     7.572222222222222,
+     7.572222222222222,
+     7.572222222222222
     ],
-    "change_vs_last_year": 0.18000000000000016
+    "change_vs_last_year": -0.06451612903225823
    },
    "radar_air_defence": {
     "growth_per_year": 0.0,
     "model": "mean12",
     "backtest_mape": {
-     "seasonal_naive": 0.5953703703703703,
-     "mean12": 0.3893518518518519,
-     "poisson_trend_season": 0.9389628905345542
+     "seasonal_naive": 0.6759259259259259,
+     "mean12": 0.45293209876543217,
+     "poisson_trend_season": 1.0036112804156874
     },
-    "skill_vs_naive": 0.34603421461897343,
+    "skill_vs_naive": 0.32990867579908667,
     "months": [
-     "2026-11",
      "2026-12",
      "2027-01",
      "2027-02",
      "2027-03",
-     "2027-04"
+     "2027-04",
+     "2027-05"
     ],
     "mean": [
-     2.5,
-     2.5,
-     2.5,
-     2.5,
-     2.5,
-     2.5
+     2.25,
+     2.25,
+     2.25,
+     2.25,
+     2.25,
+     2.25
     ],
     "lo80": [
-     1.6666666666666665,
-     1.6666666666666665,
-     1.6666666666666665,
-     1.6666666666666665,
-     1.6666666666666665,
-     1.6666666666666665
+     1.453125,
+     1.453125,
+     1.453125,
+     1.453125,
+     1.453125,
+     1.453125
     ],
     "hi80": [
-     3.333333333333334,
-     3.333333333333334,
-     3.333333333333334,
-     3.333333333333334,
-     3.333333333333334,
-     3.333333333333334
+     3.0468749999999996,
+     3.0468749999999996,
+     3.0468749999999996,
+     3.0468749999999996,
+     3.0468749999999996,
+     3.0468749999999996
     ],
-    "change_vs_last_year": -0.0625
+    "change_vs_last_year": -0.09999999999999998
    },
    "ammunition_missiles": {
-    "growth_per_year": 0.13661702492185301,
+    "growth_per_year": 0.1203798764119437,
     "model": "poisson_trend_season",
     "backtest_mape": {
-     "seasonal_naive": 0.25608734088862695,
-     "mean12": 0.26338450209162645,
-     "poisson_trend_season": 0.2119308244264895
+     "seasonal_naive": 0.2763610194330466,
+     "mean12": 0.2667906945362977,
+     "poisson_trend_season": 0.22982160897568496
     },
-    "skill_vs_naive": 0.1724275643962473,
+    "skill_vs_naive": 0.16840077718933377,
     "months": [
-     "2026-11",
      "2026-12",
      "2027-01",
      "2027-02",
      "2027-03",
-     "2027-04"
+     "2027-04",
+     "2027-05"
     ],
     "mean": [
-     19.952598297461837,
-     12.698276749151097,
-     18.847806408655405,
-     22.270869785507625,
-     28.26698433873433,
-     31.692537464957212
+     12.43262686732131,
+     18.33463171546777,
+     21.663990682423158,
+     27.496402126914237,
+     30.829203092826358,
+     31.662523107758606
     ],
     "lo80": [
-     10.03032708847958,
-     6.383522955515177,
-     9.474939572316469,
-     11.195740282206513,
-     14.210033926183058,
-     15.932086252538475
+     6.002082016050866,
+     8.851384704512975,
+     10.458694711786292,
+     13.274399889362456,
+     14.883371585694563,
+     15.285672332641836
     ],
     "hi80": [
-     29.874869506444092,
-     19.013030542787018,
-     28.22067324499434,
-     33.345999288808734,
-     42.3239347512856,
-     47.45298867737595
+     18.863171718591754,
+     27.81787872642256,
+     32.86928665306002,
+     41.71840436446601,
+     46.77503459995815,
+     48.039373882875374
     ],
-    "change_vs_last_year": 0.08722823613388209
+    "change_vs_last_year": 0.09553367379008804
    },
    "weapons_firearms": {
-    "growth_per_year": 0.023079376196002643,
+    "growth_per_year": -0.006734901707791119,
     "model": "poisson_trend_season",
     "backtest_mape": {
-     "seasonal_naive": 0.4201388888888889,
-     "mean12": 0.4592399691358025,
-     "poisson_trend_season": 0.39963380475111726
+     "seasonal_naive": 0.4236111111111111,
+     "mean12": 0.437133487654321,
+     "poisson_trend_season": 0.36310868093978454
     },
-    "skill_vs_naive": 0.0488054895180019,
+    "skill_vs_naive": 0.14282540892903317,
     "months": [
-     "2026-11",
      "2026-12",
      "2027-01",
      "2027-02",
      "2027-03",
-     "2027-04"
+     "2027-04",
+     "2027-05"
     ],
     "mean": [
-     6.2070129356348875,
-     4.655590911042116,
-     2.7926379111232165,
-     1.0476116456928732,
-     3.836814710482302,
-     3.8368222240224887
+     4.453644952873589,
+     2.632645811668362,
+     0.9876305533983915,
+     3.6171788661238757,
+     3.6171739455253524,
+     1.9734986174018243
     ],
     "lo80": [
-     2.674649829045144,
-     2.006130092437008,
-     1.2033692516876793,
-     0.4514239519256846,
-     1.6533131017906788,
-     1.6533163394331947
+     2.1332644453085825,
+     1.261018731073078,
+     0.4730680525635132,
+     1.7326031035421647,
+     1.7326007466102606,
+     0.9452918851675811
     ],
     "hi80": [
-     9.739376042224631,
-     7.305051729647222,
-     4.381906570558753,
-     1.6437993394600618,
-     6.020316319173924,
-     6.020328108611782
+     6.774025460438595,
+     4.0042728922636455,
+     1.5021930542332698,
+     5.501754628705586,
+     5.501747144440444,
+     3.0017053496360675
     ],
-    "change_vs_last_year": 0.017113197181721995
+    "change_vs_last_year": -0.13591136265043036
    },
    "land_vehicles": {
-    "growth_per_year": -0.11329506633774367,
+    "growth_per_year": -0.12038604413057663,
     "model": "poisson_trend_season",
     "backtest_mape": {
-     "seasonal_naive": 0.21331628558015367,
-     "mean12": 0.14938450387600813,
-     "poisson_trend_season": 0.14526783966820067
+     "seasonal_naive": 0.23274125924050962,
+     "mean12": 0.1732391505265485,
+     "poisson_trend_season": 0.17201557439236395
     },
-    "skill_vs_naive": 0.31900258213704813,
+    "skill_vs_naive": 0.26091499653438366,
     "months": [
-     "2026-11",
      "2026-12",
      "2027-01",
      "2027-02",
      "2027-03",
-     "2027-04"
+     "2027-04",
+     "2027-05"
     ],
     "mean": [
-     19.586386692546007,
-     21.253193194791674,
-     17.998871888031555,
-     17.475419410168545,
-     20.08333460531933,
-     25.038895391957944
+     20.9933197577031,
+     17.70077818371018,
+     17.185419524049905,
+     19.75024363219791,
+     24.623461385629103,
+     19.75023467618595
     ],
     "lo80": [
-     15.194367124620108,
-     16.487411641629617,
-     13.962834063713986,
-     13.556759720049081,
-     15.579880243860481,
-     19.42421412139053
+     15.598739829432835,
+     13.152271144009157,
+     12.769342396023212,
+     14.675092626716367,
+     18.296056664100387,
+     14.675085972099465
     ],
     "hi80": [
-     23.978406260471907,
-     26.01897474795373,
-     22.034909712349123,
-     21.39407910028801,
-     24.58678896677818,
-     30.653576662525357
+     26.387899685973366,
+     22.249285223411206,
+     21.601496652076598,
+     24.825394637679455,
+     30.950866107157818,
+     24.825383380272438
     ],
-    "change_vs_last_year": -0.12635898429629466
+    "change_vs_last_year": -0.1723899506243024
    },
    "naval": {
     "growth_per_year": 0.0,
     "model": "mean12",
     "backtest_mape": {
-     "seasonal_naive": 0.35301225227074196,
-     "mean12": 0.2615850073367153,
-     "poisson_trend_season": 0.3240548750862044
+     "seasonal_naive": 0.3980159293991349,
+     "mean12": 0.2994076495891791,
+     "poisson_trend_season": 0.39445138770102905
     },
-    "skill_vs_naive": 0.25899170452561726,
+    "skill_vs_naive": 0.24774958117585866,
     "months": [
-     "2026-11",
      "2026-12",
      "2027-01",
      "2027-02",
      "2027-03",
-     "2027-04"
+     "2027-04",
+     "2027-05"
     ],
     "mean": [
-     16.5,
-     16.5,
-     16.5,
-     16.5,
-     16.5,
-     16.5
+     15.833333333333334,
+     15.833333333333334,
+     15.833333333333334,
+     15.833333333333334,
+     15.833333333333334,
+     15.833333333333334
     ],
     "lo80": [
-     10.222826086956522,
-     10.222826086956522,
-     10.222826086956522,
-     10.222826086956522,
-     10.222826086956522,
-     10.222826086956522
+     9.522946859903382,
+     9.522946859903382,
+     9.522946859903382,
+     9.522946859903382,
+     9.522946859903382,
+     9.522946859903382
     ],
     "hi80": [
-     22.77717391304348,
-     22.77717391304348,
-     22.77717391304348,
-     22.77717391304348,
-     22.77717391304348,
-     22.77717391304348
+     22.143719806763286,
+     22.143719806763286,
+     22.143719806763286,
+     22.143719806763286,
+     22.143719806763286,
+     22.143719806763286
     ],
-    "change_vs_last_year": 0.03125
+    "change_vs_last_year": -0.020618556701030966
    },
    "military_aircraft": {
     "growth_per_year": 0.0,
     "model": "mean12",
     "backtest_mape": {
-     "seasonal_naive": 0.6232563732563733,
-     "mean12": 0.23433533416172306,
-     "poisson_trend_season": 0.4534149228531197
+     "seasonal_naive": 0.5972021805355139,
+     "mean12": 0.20370829659024103,
+     "poisson_trend_season": 0.4899001491755631
     },
-    "skill_vs_naive": 0.6240145400561665,
+    "skill_vs_naive": 0.6588955914267176,
     "months": [
-     "2026-11",
      "2026-12",
      "2027-01",
      "2027-02",
      "2027-03",
-     "2027-04"
+     "2027-04",
+     "2027-05"
     ],
     "mean": [
-     7.5,
-     7.5,
-     7.5,
-     7.5,
-     7.5,
-     7.5
+     7.75,
+     7.75,
+     7.75,
+     7.75,
+     7.75,
+     7.75
     ],
     "lo80": [
-     5.2272727272727275,
-     5.2272727272727275,
-     5.2272727272727275,
-     5.2272727272727275,
-     5.2272727272727275,
-     5.2272727272727275
+     5.401515151515152,
+     5.401515151515152,
+     5.401515151515152,
+     5.401515151515152,
+     5.401515151515152,
+     5.401515151515152
     ],
     "hi80": [
-     9.772727272727272,
-     9.772727272727272,
-     9.772727272727272,
-     9.772727272727272,
-     9.772727272727272,
-     9.772727272727272
+     10.098484848484848,
+     10.098484848484848,
+     10.098484848484848,
+     10.098484848484848,
+     10.098484848484848,
+     10.098484848484848
     ],
-    "change_vs_last_year": 0.0714285714285714
+    "change_vs_last_year": -0.010638297872340385
    },
    "space": {
     "growth_per_year": 0.0,
     "model": "mean12",
     "backtest_mape": {
-     "seasonal_naive": 0.9629629629629631,
-     "mean12": 0.4722222222222223,
-     "poisson_trend_season": 0.6418631486342341
+     "seasonal_naive": 0.8796296296296297,
+     "mean12": 0.46662808641975306,
+     "poisson_trend_season": 0.5796111800868177
     },
-    "skill_vs_naive": 0.5096153846153846,
+    "skill_vs_naive": 0.46951754385964917,
     "months": [
-     "2026-11",
      "2026-12",
      "2027-01",
      "2027-02",
      "2027-03",
-     "2027-04"
+     "2027-04",
+     "2027-05"
     ],
     "mean": [
      1.9166666666666667,
@@ -1787,20 +1765,20 @@
      1.9166666666666667
     ],
     "lo80": [
-     0.5590277777777779,
-     0.5590277777777779,
-     0.5590277777777779,
-     0.5590277777777779,
-     0.5590277777777779,
-     0.5590277777777779
+     0.5989583333333334,
+     0.5989583333333334,
+     0.5989583333333334,
+     0.5989583333333334,
+     0.5989583333333334,
+     0.5989583333333334
     ],
     "hi80": [
-     3.2743055555555554,
-     3.2743055555555554,
-     3.2743055555555554,
-     3.2743055555555554,
-     3.2743055555555554,
-     3.2743055555555554
+     3.234375,
+     3.234375,
+     3.234375,
+     3.234375,
+     3.234375,
+     3.234375
     ],
     "change_vs_last_year": 0.045454545454545414
    },
@@ -1808,388 +1786,388 @@
     "growth_per_year": 0.0,
     "model": "mean12",
     "backtest_mape": {
-     "seasonal_naive": 0.5916666666666666,
-     "mean12": 0.3568479938271605,
-     "poisson_trend_season": 0.6074635354495789
+     "seasonal_naive": 0.6587191358024691,
+     "mean12": 0.4286972736625515,
+     "poisson_trend_season": 0.7143043145890413
     },
-    "skill_vs_naive": 0.39687663015127794,
+    "skill_vs_naive": 0.34919565811565334,
     "months": [
-     "2026-11",
      "2026-12",
      "2027-01",
      "2027-02",
      "2027-03",
-     "2027-04"
+     "2027-04",
+     "2027-05"
     ],
     "mean": [
-     5.333333333333333,
-     5.333333333333333,
-     5.333333333333333,
-     5.333333333333333,
-     5.333333333333333,
-     5.333333333333333
+     5.5,
+     5.5,
+     5.5,
+     5.5,
+     5.5,
+     5.5
     ],
     "lo80": [
-     3.2222222222222223,
-     3.2222222222222223,
-     3.2222222222222223,
-     3.2222222222222223,
-     3.2222222222222223,
-     3.2222222222222223
+     3.157407407407408,
+     3.157407407407408,
+     3.157407407407408,
+     3.157407407407408,
+     3.157407407407408,
+     3.157407407407408
     ],
     "hi80": [
-     7.444444444444444,
-     7.444444444444444,
-     7.444444444444444,
-     7.444444444444444,
-     7.444444444444444,
-     7.444444444444444
+     7.842592592592592,
+     7.842592592592592,
+     7.842592592592592,
+     7.842592592592592,
+     7.842592592592592,
+     7.842592592592592
     ],
-    "change_vs_last_year": 0.06666666666666665
+    "change_vs_last_year": -0.10810810810810811
    },
    "surveillance_security": {
     "growth_per_year": 0.0,
     "model": "mean12",
     "backtest_mape": {
-     "seasonal_naive": 0.561574074074074,
-     "mean12": 0.5218074845679013,
-     "poisson_trend_season": 0.6825545268816757
+     "seasonal_naive": 0.515079365079365,
+     "mean12": 0.471343143738977,
+     "poisson_trend_season": 0.6423026064277944
     },
-    "skill_vs_naive": 0.07081272327562504,
+    "skill_vs_naive": 0.08491161616161613,
     "months": [
-     "2026-11",
      "2026-12",
      "2027-01",
      "2027-02",
      "2027-03",
-     "2027-04"
+     "2027-04",
+     "2027-05"
     ],
     "mean": [
-     8.666666666666666,
-     8.666666666666666,
-     8.666666666666666,
-     8.666666666666666,
-     8.666666666666666,
-     8.666666666666666
+     8.75,
+     8.75,
+     8.75,
+     8.75,
+     8.75,
+     8.75
     ],
     "lo80": [
-     4.333333333333333,
-     4.333333333333333,
-     4.333333333333333,
-     4.333333333333333,
-     4.333333333333333,
-     4.333333333333333
+     4.602864583333333,
+     4.602864583333333,
+     4.602864583333333,
+     4.602864583333333,
+     4.602864583333333,
+     4.602864583333333
     ],
     "hi80": [
-     13.0,
-     13.0,
-     13.0,
-     13.0,
-     13.0,
-     13.0
+     12.897135416666668,
+     12.897135416666668,
+     12.897135416666668,
+     12.897135416666668,
+     12.897135416666668,
+     12.897135416666668
     ],
-    "change_vs_last_year": 0.18181818181818166
+    "change_vs_last_year": 0.09375
    },
    "soldier_equipment": {
     "growth_per_year": 0.0,
     "model": "mean12",
     "backtest_mape": {
-     "seasonal_naive": 0.2578729533679996,
-     "mean12": 0.23810158100331874,
-     "poisson_trend_season": 0.27436542438105194
+     "seasonal_naive": 0.25857736368792716,
+     "mean12": 0.23625821423635734,
+     "poisson_trend_season": 0.27538102876297643
     },
-    "skill_vs_naive": 0.07667098121944549,
+    "skill_vs_naive": 0.08631517134077693,
     "months": [
-     "2026-11",
      "2026-12",
      "2027-01",
      "2027-02",
      "2027-03",
-     "2027-04"
+     "2027-04",
+     "2027-05"
     ],
     "mean": [
-     37.083333333333336,
-     37.083333333333336,
-     37.083333333333336,
-     37.083333333333336,
-     37.083333333333336,
-     37.083333333333336
+     35.166666666666664,
+     35.166666666666664,
+     35.166666666666664,
+     35.166666666666664,
+     35.166666666666664,
+     35.166666666666664
     ],
     "lo80": [
-     22.514880952380956,
-     22.514880952380956,
-     22.514880952380956,
-     22.514880952380956,
-     22.514880952380956,
-     22.514880952380956
+     21.24652777777778,
+     21.24652777777778,
+     21.24652777777778,
+     21.24652777777778,
+     21.24652777777778,
+     21.24652777777778
     ],
     "hi80": [
-     51.651785714285715,
-     51.651785714285715,
-     51.651785714285715,
-     51.651785714285715,
-     51.651785714285715,
-     51.651785714285715
+     49.08680555555555,
+     49.08680555555555,
+     49.08680555555555,
+     49.08680555555555,
+     49.08680555555555,
+     49.08680555555555
     ],
-    "change_vs_last_year": 0.06971153846153855
+    "change_vs_last_year": 0.019323671497584405
    },
    "medical_cbrn": {
     "growth_per_year": 0.0,
     "model": "mean12",
     "backtest_mape": {
-     "seasonal_naive": 0.6811838624338624,
-     "mean12": 0.42026607009245903,
-     "poisson_trend_season": 0.5528131366088127
+     "seasonal_naive": 0.607473544973545,
+     "mean12": 0.3434886230025118,
+     "poisson_trend_season": 0.4891054981657093
     },
-    "skill_vs_naive": 0.3830357803973027,
+    "skill_vs_naive": 0.4345620054656528,
     "months": [
-     "2026-11",
      "2026-12",
      "2027-01",
      "2027-02",
      "2027-03",
-     "2027-04"
+     "2027-04",
+     "2027-05"
     ],
     "mean": [
-     8.416666666666666,
-     8.416666666666666,
-     8.416666666666666,
-     8.416666666666666,
-     8.416666666666666,
-     8.416666666666666
+     8.0,
+     8.0,
+     8.0,
+     8.0,
+     8.0,
+     8.0
     ],
     "lo80": [
-     4.442129629629629,
-     4.442129629629629,
-     4.442129629629629,
-     4.442129629629629,
-     4.442129629629629,
-     4.442129629629629
+     4.8888888888888875,
+     4.8888888888888875,
+     4.8888888888888875,
+     4.8888888888888875,
+     4.8888888888888875,
+     4.8888888888888875
     ],
     "hi80": [
-     12.391203703703704,
-     12.391203703703704,
-     12.391203703703704,
-     12.391203703703704,
-     12.391203703703704,
-     12.391203703703704
+     11.111111111111112,
+     11.111111111111112,
+     11.111111111111112,
+     11.111111111111112,
+     11.111111111111112,
+     11.111111111111112
     ],
-    "change_vs_last_year": 0.14772727272727249
+    "change_vs_last_year": 0.26315789473684204
    },
    "cyber_software": {
-    "growth_per_year": 0.09257069959649389,
+    "growth_per_year": 0.1078315274176298,
     "model": "poisson_trend_season",
     "backtest_mape": {
-     "seasonal_naive": 0.18061435754180755,
-     "mean12": 0.1857468039113554,
-     "poisson_trend_season": 0.11703633840680955
+     "seasonal_naive": 0.16174031454496984,
+     "mean12": 0.18570749273329654,
+     "poisson_trend_season": 0.10342762974108292
     },
-    "skill_vs_naive": 0.35200977375390174,
+    "skill_vs_naive": 0.36053277729760946,
     "months": [
-     "2026-11",
      "2026-12",
      "2027-01",
      "2027-02",
      "2027-03",
-     "2027-04"
+     "2027-04",
+     "2027-05"
     ],
     "mean": [
-     29.092643773527485,
-     41.07199844554901,
-     28.1836336264545,
-     31.749088017218757,
-     35.32181782640719,
-     39.288758620899124
+     41.92292671379922,
+     28.950777538713965,
+     32.61416408795331,
+     36.28198517181394,
+     40.35886909677556,
+     40.35884523504691
     ],
     "lo80": [
-     23.728294044520716,
-     33.49879315536397,
-     22.986894939403033,
-     25.894920447327635,
-     28.8088798699906,
-     32.044362295089435
+     35.81430472881839,
+     24.73233741494593,
+     27.861929084668898,
+     30.9953091295533,
+     34.47814715346769,
+     34.47812676864992
     ],
     "hi80": [
-     34.45699350253426,
-     48.645203735734064,
-     33.38037231350597,
-     37.603255587109885,
-     41.834755782823784,
-     46.53315494670881
+     48.03154869878005,
+     33.169217662482,
+     37.366399091237724,
+     41.56866121407459,
+     46.239591040083425,
+     46.23956370144389
     ],
-    "change_vs_last_year": 0.060662903160912274
+    "change_vs_last_year": 0.0703279992432182
    },
    "training_simulation": {
     "growth_per_year": 0.0,
     "model": "mean12",
     "backtest_mape": {
-     "seasonal_naive": 0.6407782032782032,
-     "mean12": 0.6127173848528016,
-     "poisson_trend_season": 0.9706894286757487
+     "seasonal_naive": 0.8317030192030193,
+     "mean12": 0.7596282479094979,
+     "poisson_trend_season": 1.1502198411973592
     },
-    "skill_vs_naive": 0.04379178049728172,
+    "skill_vs_naive": 0.0866592637388609,
     "months": [
-     "2026-11",
      "2026-12",
      "2027-01",
      "2027-02",
      "2027-03",
-     "2027-04"
+     "2027-04",
+     "2027-05"
     ],
     "mean": [
-     12.333333333333334,
-     12.333333333333334,
-     12.333333333333334,
-     12.333333333333334,
-     12.333333333333334,
-     12.333333333333334
+     11.666666666666666,
+     11.666666666666666,
+     11.666666666666666,
+     11.666666666666666,
+     11.666666666666666,
+     11.666666666666666
     ],
     "lo80": [
-     6.073232323232325,
-     6.073232323232325,
-     6.073232323232325,
-     6.073232323232325,
-     6.073232323232325,
-     6.073232323232325
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
     ],
     "hi80": [
-     18.593434343434343,
-     18.593434343434343,
-     18.593434343434343,
-     18.593434343434343,
-     18.593434343434343,
-     18.593434343434343
+     27.222222222222218,
+     27.222222222222218,
+     27.222222222222218,
+     27.222222222222218,
+     27.222222222222218,
+     27.222222222222218
     ],
-    "change_vs_last_year": -0.13953488372093026
+    "change_vs_last_year": -0.15662650602409633
    },
    "maintenance_repair": {
     "growth_per_year": 0.0,
     "model": "mean12",
     "backtest_mape": {
-     "seasonal_naive": 0.20895172589351318,
-     "mean12": 0.13739323060131065,
-     "poisson_trend_season": 0.1745851434495661
+     "seasonal_naive": 0.2139679166215906,
+     "mean12": 0.13078561634140048,
+     "poisson_trend_season": 0.1864150330853468
     },
-    "skill_vs_naive": 0.34246424616119453,
+    "skill_vs_naive": 0.388760621655726,
     "months": [
-     "2026-11",
      "2026-12",
      "2027-01",
      "2027-02",
      "2027-03",
-     "2027-04"
+     "2027-04",
+     "2027-05"
     ],
     "mean": [
-     68.5,
-     68.5,
-     68.5,
-     68.5,
-     68.5,
-     68.5
+     70.0,
+     70.0,
+     70.0,
+     70.0,
+     70.0,
+     70.0
     ],
     "lo80": [
-     52.85129310344828,
-     52.85129310344828,
-     52.85129310344828,
-     52.85129310344828,
-     52.85129310344828,
-     52.85129310344828
+     53.30459770114943,
+     53.30459770114943,
+     53.30459770114943,
+     53.30459770114943,
+     53.30459770114943,
+     53.30459770114943
     ],
     "hi80": [
-     84.14870689655173,
-     84.14870689655173,
-     84.14870689655173,
-     84.14870689655173,
-     84.14870689655173,
-     84.14870689655173
+     86.69540229885057,
+     86.69540229885057,
+     86.69540229885057,
+     86.69540229885057,
+     86.69540229885057,
+     86.69540229885057
     ],
-    "change_vs_last_year": 0.014814814814814836
+    "change_vs_last_year": -0.01869158878504673
    },
    "construction_infra": {
     "growth_per_year": 0.0,
     "model": "seasonal_naive",
     "backtest_mape": {
-     "seasonal_naive": 0.16359124309905396,
-     "mean12": 0.21962363438359558,
-     "poisson_trend_season": 0.21245210468456813
+     "seasonal_naive": 0.19188753862036656,
+     "mean12": 0.229212634230785,
+     "poisson_trend_season": 0.2408826120407116
     },
     "skill_vs_naive": 0.0,
     "months": [
-     "2026-11",
      "2026-12",
      "2027-01",
      "2027-02",
      "2027-03",
-     "2027-04"
+     "2027-04",
+     "2027-05"
     ],
     "mean": [
-     46.0,
      63.0,
      37.0,
      49.0,
      77.0,
-     48.0
+     48.0,
+     49.0
     ],
     "lo80": [
-     35.6734693877551,
-     48.857142857142854,
-     28.693877551020407,
-     38.0,
-     59.714285714285715,
-     37.224489795918366
+     38.71084337349397,
+     22.734939759036145,
+     30.10843373493976,
+     47.31325301204819,
+     29.493975903614455,
+     30.10843373493976
     ],
     "hi80": [
-     56.3265306122449,
-     77.14285714285714,
-     45.30612244897959,
-     60.0,
-     94.28571428571429,
-     58.775510204081634
+     87.28915662650601,
+     51.265060240963855,
+     67.89156626506023,
+     106.6867469879518,
+     66.50602409638554,
+     67.89156626506023
     ],
     "change_vs_last_year": 0.0
    },
    "fuel": {
     "growth_per_year": 0.0,
-    "model": "seasonal_naive",
+    "model": "mean12",
     "backtest_mape": {
-     "seasonal_naive": 0.29082653457653457,
-     "mean12": 0.2972532033295922,
-     "poisson_trend_season": 0.31274070080711547
+     "seasonal_naive": 0.3057471078304412,
+     "mean12": 0.29716758935508936,
+     "poisson_trend_season": 0.32409745240980087
     },
-    "skill_vs_naive": 0.0,
+    "skill_vs_naive": 0.028060832811245384,
     "months": [
-     "2026-11",
      "2026-12",
      "2027-01",
      "2027-02",
      "2027-03",
-     "2027-04"
+     "2027-04",
+     "2027-05"
     ],
     "mean": [
-     1.0,
-     10.0,
-     5.0,
-     8.0,
-     13.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
      9.0
     ],
     "lo80": [
-     0.5,
-     5.0,
-     2.5,
-     4.0,
-     6.5,
-     4.5
+     5.375000000000001,
+     5.375000000000001,
+     5.375000000000001,
+     5.375000000000001,
+     5.375000000000001,
+     5.375000000000001
     ],
     "hi80": [
-     1.5,
-     15.0,
-     7.5,
-     12.0,
-     19.5,
-     13.5
+     12.625,
+     12.625,
+     12.625,
+     12.625,
+     12.625,
+     12.625
     ],
-    "change_vs_last_year": 0.0
+    "change_vs_last_year": 0.05882352941176472
    }
   },
   "country": {
@@ -2197,1270 +2175,1199 @@
     "growth_per_year": 0.0,
     "model": "mean12",
     "backtest_mape": {
-     "seasonal_naive": 0.11260344895465366,
-     "mean12": 0.09769230959860574,
-     "poisson_trend_season": 0.12916484554986452
+     "seasonal_naive": 0.1262582351131032,
+     "mean12": 0.09898767706481497,
+     "poisson_trend_season": 0.12509385096114392
     },
-    "skill_vs_naive": 0.13242169306956808,
+    "skill_vs_naive": 0.21599033143350232,
     "months": [
-     "2026-11",
      "2026-12",
      "2027-01",
      "2027-02",
      "2027-03",
-     "2027-04"
+     "2027-04",
+     "2027-05"
     ],
     "mean": [
-     87.25,
-     87.25,
-     87.25,
-     87.25,
-     87.25,
-     87.25
+     84.91666666666667,
+     84.91666666666667,
+     84.91666666666667,
+     84.91666666666667,
+     84.91666666666667,
+     84.91666666666667
     ],
     "lo80": [
-     73.1489898989899,
-     73.1489898989899,
-     73.1489898989899,
-     73.1489898989899,
-     73.1489898989899,
-     73.1489898989899
+     70.48083333333334,
+     70.48083333333334,
+     70.48083333333334,
+     70.48083333333334,
+     70.48083333333334,
+     70.48083333333334
     ],
     "hi80": [
-     101.35101010101009,
-     101.35101010101009,
-     101.35101010101009,
-     101.35101010101009,
-     101.35101010101009,
-     101.35101010101009
+     99.3525,
+     99.3525,
+     99.3525,
+     99.3525,
+     99.3525,
+     99.3525
     ],
-    "change_vs_last_year": 0.024461839530332652
+    "change_vs_last_year": 0.03346855983772823
    },
    "POL": {
-    "growth_per_year": 0.0,
-    "model": "seasonal_naive",
+    "growth_per_year": -0.057787430772624715,
+    "model": "poisson_trend_season",
     "backtest_mape": {
-     "seasonal_naive": 0.1524734383408305,
-     "mean12": 0.16743935410048114,
-     "poisson_trend_season": 0.16088113397885767
+     "seasonal_naive": 0.15010914020572402,
+     "mean12": 0.1594113194868205,
+     "poisson_trend_season": 0.13862075469711904
     },
-    "skill_vs_naive": 0.0,
+    "skill_vs_naive": 0.07653355080750035,
     "months": [
-     "2026-11",
      "2026-12",
      "2027-01",
      "2027-02",
      "2027-03",
-     "2027-04"
+     "2027-04",
+     "2027-05"
     ],
     "mean": [
-     58.0,
-     61.0,
-     35.0,
-     68.0,
-     80.0,
-     79.0
+     51.651171062717935,
+     53.20571677657327,
+     59.70553903737821,
+     72.7103725978363,
+     68.57230955526121,
+     71.232535378979
     ],
     "lo80": [
-     46.755102040816325,
-     49.173469387755105,
-     28.214285714285715,
-     54.816326530612244,
-     64.48979591836735,
-     63.683673469387756
+     41.171198315659275,
+     42.41032820485734,
+     47.59134280356208,
+     57.957508188846695,
+     54.65905414292222,
+     56.77952271506227
     ],
     "hi80": [
-     69.24489795918366,
-     72.8265306122449,
-     41.785714285714285,
-     81.18367346938774,
-     95.51020408163265,
-     94.31632653061223
+     62.13114380977659,
+     64.00110534828919,
+     71.81973527119433,
+     87.46323700682589,
+     82.4855649676002,
+     85.68554804289572
     ],
-    "change_vs_last_year": 0.0
+    "change_vs_last_year": -0.0596567471103594
    },
    "ESP": {
     "growth_per_year": 0.0,
-    "model": "seasonal_naive",
-    "backtest_mape": {
-     "seasonal_naive": 0.3556488107200671,
-     "mean12": 0.3619588047875827,
-     "poisson_trend_season": 0.3817548714613338
-    },
-    "skill_vs_naive": 0.0,
-    "months": [
-     "2026-11",
-     "2026-12",
-     "2027-01",
-     "2027-02",
-     "2027-03",
-     "2027-04"
-    ],
-    "mean": [
-     36.0,
-     55.0,
-     22.0,
-     16.0,
-     30.0,
-     25.0
-    ],
-    "lo80": [
-     17.28,
-     26.4,
-     10.559999999999999,
-     7.68,
-     14.399999999999999,
-     12.0
-    ],
-    "hi80": [
-     54.72,
-     83.6,
-     33.44,
-     24.32,
-     45.6,
-     38.0
-    ],
-    "change_vs_last_year": 0.0
-   },
-   "FRA": {
-    "growth_per_year": 0.0,
     "model": "mean12",
     "backtest_mape": {
-     "seasonal_naive": 0.3125180019992213,
-     "mean12": 0.2746147405479325,
-     "poisson_trend_season": 0.3191190552871418
+     "seasonal_naive": 0.34067556818533434,
+     "mean12": 0.27277910676097683,
+     "poisson_trend_season": 0.37873161376806275
     },
-    "skill_vs_naive": 0.12128344994149565,
+    "skill_vs_naive": 0.1992994736488426,
     "months": [
-     "2026-11",
      "2026-12",
      "2027-01",
      "2027-02",
      "2027-03",
-     "2027-04"
+     "2027-04",
+     "2027-05"
     ],
     "mean": [
-     25.75,
-     25.75,
-     25.75,
-     25.75,
-     25.75,
-     25.75
+     36.583333333333336,
+     36.583333333333336,
+     36.583333333333336,
+     36.583333333333336,
+     36.583333333333336,
+     36.583333333333336
     ],
     "lo80": [
-     14.533143939393941,
-     14.533143939393941,
-     14.533143939393941,
-     14.533143939393941,
-     14.533143939393941,
-     14.533143939393941
+     23.575925925925933,
+     23.575925925925933,
+     23.575925925925933,
+     23.575925925925933,
+     23.575925925925933,
+     23.575925925925933
     ],
     "hi80": [
-     36.96685606060606,
-     36.96685606060606,
-     36.96685606060606,
-     36.96685606060606,
-     36.96685606060606,
-     36.96685606060606
+     49.59074074074074,
+     49.59074074074074,
+     49.59074074074074,
+     49.59074074074074,
+     49.59074074074074,
+     49.59074074074074
     ],
-    "change_vs_last_year": 0.009803921568627416
+    "change_vs_last_year": 0.07598039215686292
+   },
+   "FRA": {
+    "growth_per_year": -0.05449552829703208,
+    "model": "poisson_trend_season",
+    "backtest_mape": {
+     "seasonal_naive": 0.31725253736366466,
+     "mean12": 0.29252629773616584,
+     "poisson_trend_season": 0.27926122875952236
+    },
+    "skill_vs_naive": 0.1197510000072689,
+    "months": [
+     "2026-12",
+     "2027-01",
+     "2027-02",
+     "2027-03",
+     "2027-04",
+     "2027-05"
+    ],
+    "mean": [
+     18.83928904311124,
+     15.188271304705857,
+     24.111460169323973,
+     33.33973175664654,
+     41.67377232060682,
+     28.279389713592014
+    ],
+    "lo80": [
+     9.893567393002495,
+     7.9762131889610535,
+     12.662280173260013,
+     17.5085632076769,
+     21.88523537332359,
+     14.851093760712256
+    ],
+    "hi80": [
+     27.785010693219984,
+     22.40032942045066,
+     35.56064016538793,
+     49.170900305616186,
+     61.462309267890056,
+     41.70768566647177
+    ],
+    "change_vs_last_year": 0.021720976632825684
    },
    "CZE": {
     "growth_per_year": 0.0,
-    "model": "seasonal_naive",
+    "model": "mean12",
     "backtest_mape": {
-     "seasonal_naive": 0.28440258203546603,
-     "mean12": 0.2962860426814406,
-     "poisson_trend_season": 0.3315201646137241
+     "seasonal_naive": 0.40864675727352096,
+     "mean12": 0.3839457072160198,
+     "poisson_trend_season": 0.4213594506180702
     },
-    "skill_vs_naive": 0.0,
+    "skill_vs_naive": 0.060445971044297164,
     "months": [
-     "2026-11",
      "2026-12",
      "2027-01",
      "2027-02",
      "2027-03",
-     "2027-04"
+     "2027-04",
+     "2027-05"
     ],
     "mean": [
-     20.0,
-     18.0,
-     19.0,
-     16.0,
-     28.0,
-     30.0
+     23.333333333333332,
+     23.333333333333332,
+     23.333333333333332,
+     23.333333333333332,
+     23.333333333333332,
+     23.333333333333332
     ],
     "lo80": [
-     15.0,
-     13.5,
-     14.25,
-     12.0,
-     21.0,
-     22.5
+     13.964646464646462,
+     13.964646464646462,
+     13.964646464646462,
+     13.964646464646462,
+     13.964646464646462,
+     13.964646464646462
     ],
     "hi80": [
-     25.0,
-     22.5,
-     23.75,
-     20.0,
-     35.0,
-     37.5
+     32.7020202020202,
+     32.7020202020202,
+     32.7020202020202,
+     32.7020202020202,
+     32.7020202020202,
+     32.7020202020202
     ],
-    "change_vs_last_year": 0.0
+    "change_vs_last_year": 0.02941176470588225
    },
    "NOR": {
     "growth_per_year": 0.0,
     "model": "mean12",
     "backtest_mape": {
-     "seasonal_naive": 0.4357892310343229,
-     "mean12": 0.381736842257781,
-     "poisson_trend_season": 0.40930681040810085
+     "seasonal_naive": 0.4435936198759547,
+     "mean12": 0.35957985760026967,
+     "poisson_trend_season": 0.41751422592538734
     },
-    "skill_vs_naive": 0.12403332833225678,
+    "skill_vs_naive": 0.18939353162738992,
     "months": [
-     "2026-11",
      "2026-12",
      "2027-01",
      "2027-02",
      "2027-03",
-     "2027-04"
+     "2027-04",
+     "2027-05"
     ],
     "mean": [
-     26.833333333333332,
-     26.833333333333332,
-     26.833333333333332,
-     26.833333333333332,
-     26.833333333333332,
-     26.833333333333332
+     26.0,
+     26.0,
+     26.0,
+     26.0,
+     26.0,
+     26.0
     ],
     "lo80": [
-     11.180555555555557,
-     11.180555555555557,
-     11.180555555555557,
-     11.180555555555557,
-     11.180555555555557,
-     11.180555555555557
+     12.244186046511626,
+     12.244186046511626,
+     12.244186046511626,
+     12.244186046511626,
+     12.244186046511626,
+     12.244186046511626
     ],
     "hi80": [
-     42.48611111111111,
-     42.48611111111111,
-     42.48611111111111,
-     42.48611111111111,
-     42.48611111111111,
-     42.48611111111111
+     39.75581395348837,
+     39.75581395348837,
+     39.75581395348837,
+     39.75581395348837,
+     39.75581395348837,
+     39.75581395348837
     ],
-    "change_vs_last_year": 0.15827338129496393
+    "change_vs_last_year": 0.06849315068493156
    },
    "ROU": {
-    "growth_per_year": -0.09598745828564426,
+    "growth_per_year": -0.08453164041860384,
     "model": "poisson_trend_season",
     "backtest_mape": {
-     "seasonal_naive": 0.36608800150466814,
-     "mean12": 0.4839863534742007,
-     "poisson_trend_season": 0.2734385411276912
+     "seasonal_naive": 0.33514211482961476,
+     "mean12": 0.4070965974611809,
+     "poisson_trend_season": 0.3010524606526534
     },
-    "skill_vs_naive": 0.25307975130617744,
+    "skill_vs_naive": 0.10171701098888286,
     "months": [
-     "2026-11",
      "2026-12",
      "2027-01",
      "2027-02",
      "2027-03",
-     "2027-04"
+     "2027-04",
+     "2027-05"
     ],
     "mean": [
-     9.013374511797899,
-     7.296260614948525,
-     6.5236848372595055,
-     6.244762759495443,
-     14.65979783152147,
-     15.474228337710256
+     7.437725932609302,
+     6.695584564948318,
+     6.408664371811815,
+     15.045783662109894,
+     15.881403639491776,
+     15.324217779170858
     ],
     "lo80": [
-     5.410682215214845,
-     4.379907602330382,
-     3.916134349063672,
-     3.748698864871442,
-     8.80020100150443,
-     9.289099432341416
+     4.121744535476147,
+     3.710474053823117,
+     3.551472263639749,
+     8.337881383793029,
+     8.800954654671159,
+     8.492180468067508
     ],
     "hi80": [
-     12.616066808380953,
-     10.21261362756667,
-     9.13123532545534,
-     8.740826654119445,
-     20.519394661538513,
-     21.659357243079096
+     10.753707329742456,
+     9.680695076073517,
+     9.26585647998388,
+     21.753685940426756,
+     22.961852624312392,
+     22.156255090274207
     ],
-    "change_vs_last_year": -0.013131518454448377
+    "change_vs_last_year": 0.060212380160983736
    },
    "NLD": {
     "growth_per_year": 0.0,
     "model": "mean12",
     "backtest_mape": {
-     "seasonal_naive": 0.594787941527072,
-     "mean12": 0.4175530157074541,
-     "poisson_trend_season": 0.43538090871353613
+     "seasonal_naive": 0.5324422189458421,
+     "mean12": 0.39756742756818236,
+     "poisson_trend_season": 0.41592974655200243
     },
-    "skill_vs_naive": 0.29798002522475653,
+    "skill_vs_naive": 0.25331347999542964,
     "months": [
-     "2026-11",
      "2026-12",
      "2027-01",
      "2027-02",
      "2027-03",
-     "2027-04"
+     "2027-04",
+     "2027-05"
     ],
     "mean": [
-     14.666666666666666,
-     14.666666666666666,
-     14.666666666666666,
-     14.666666666666666,
-     14.666666666666666,
-     14.666666666666666
+     15.583333333333334,
+     15.583333333333334,
+     15.583333333333334,
+     15.583333333333334,
+     15.583333333333334,
+     15.583333333333334
     ],
     "lo80": [
-     4.753086419753084,
-     4.753086419753084,
-     4.753086419753084,
-     4.753086419753084,
-     4.753086419753084,
-     4.753086419753084
+     6.493055555555555,
+     6.493055555555555,
+     6.493055555555555,
+     6.493055555555555,
+     6.493055555555555,
+     6.493055555555555
     ],
     "hi80": [
-     24.580246913580247,
-     24.580246913580247,
-     24.580246913580247,
-     24.580246913580247,
-     24.580246913580247,
-     24.580246913580247
+     24.673611111111114,
+     24.673611111111114,
+     24.673611111111114,
+     24.673611111111114,
+     24.673611111111114,
+     24.673611111111114
     ],
-    "change_vs_last_year": 0.011494252873563315
-   },
-   "BEL": {
-    "growth_per_year": 0.0,
-    "model": "seasonal_naive",
-    "backtest_mape": {
-     "seasonal_naive": 0.41453027648679813,
-     "mean12": 0.5782613873646483,
-     "poisson_trend_season": 0.4242129926757243
-    },
-    "skill_vs_naive": 0.0,
-    "months": [
-     "2026-11",
-     "2026-12",
-     "2027-01",
-     "2027-02",
-     "2027-03",
-     "2027-04"
-    ],
-    "mean": [
-     7.0,
-     2.0,
-     4.0,
-     13.0,
-     10.0,
-     10.0
-    ],
-    "lo80": [
-     2.8636363636363633,
-     0.8181818181818181,
-     1.6363636363636362,
-     5.3181818181818175,
-     4.090909090909091,
-     4.090909090909091
-    ],
-    "hi80": [
-     11.136363636363637,
-     3.1818181818181817,
-     6.363636363636363,
-     20.68181818181818,
-     15.909090909090908,
-     15.909090909090908
-    ],
-    "change_vs_last_year": 0.0
+    "change_vs_last_year": 0.07471264367816088
    },
    "FIN": {
     "growth_per_year": 0.0,
     "model": "mean12",
     "backtest_mape": {
-     "seasonal_naive": 0.4003890399723733,
-     "mean12": 0.29602301954732513,
-     "poisson_trend_season": 0.33886055515406777
+     "seasonal_naive": 0.3587962962962963,
+     "mean12": 0.26871031810267926,
+     "poisson_trend_season": 0.2714158592100767
     },
-    "skill_vs_naive": 0.26066153167491646,
+    "skill_vs_naive": 0.2510783392235003,
     "months": [
-     "2026-11",
      "2026-12",
      "2027-01",
      "2027-02",
      "2027-03",
-     "2027-04"
+     "2027-04",
+     "2027-05"
     ],
     "mean": [
-     15.5,
-     15.5,
-     15.5,
-     15.5,
-     15.5,
-     15.5
+     15.0,
+     15.0,
+     15.0,
+     15.0,
+     15.0,
+     15.0
     ],
     "lo80": [
-     10.139583333333334,
-     10.139583333333334,
-     10.139583333333334,
-     10.139583333333334,
-     10.139583333333334,
-     10.139583333333334
+     9.8125,
+     9.8125,
+     9.8125,
+     9.8125,
+     9.8125,
+     9.8125
     ],
     "hi80": [
-     20.860416666666666,
-     20.860416666666666,
-     20.860416666666666,
-     20.860416666666666,
-     20.860416666666666,
-     20.860416666666666
+     20.1875,
+     20.1875,
+     20.1875,
+     20.1875,
+     20.1875,
+     20.1875
     ],
-    "change_vs_last_year": -0.010638297872340385
+    "change_vs_last_year": -0.032258064516129004
+   },
+   "BEL": {
+    "growth_per_year": 0.0,
+    "model": "seasonal_naive",
+    "backtest_mape": {
+     "seasonal_naive": 0.3288492304796652,
+     "mean12": 0.382112678987679,
+     "poisson_trend_season": 0.33367967582914004
+    },
+    "skill_vs_naive": 0.0,
+    "months": [
+     "2026-12",
+     "2027-01",
+     "2027-02",
+     "2027-03",
+     "2027-04",
+     "2027-05"
+    ],
+    "mean": [
+     2.0,
+     4.0,
+     13.0,
+     10.0,
+     10.0,
+     23.0
+    ],
+    "lo80": [
+     0.8181818181818181,
+     1.6363636363636362,
+     5.3181818181818175,
+     4.090909090909091,
+     4.090909090909091,
+     9.409090909090908
+    ],
+    "hi80": [
+     3.1818181818181817,
+     6.363636363636363,
+     20.68181818181818,
+     15.909090909090908,
+     15.909090909090908,
+     36.590909090909086
+    ],
+    "change_vs_last_year": 0.0
    }
   }
  },
  "flagged": {
-  "n": 19839,
+  "n": 20358,
   "growth": {
    "recent": [
-    "2025-11",
-    "2026-10"
+    "2025-12",
+    "2026-11"
    ],
    "earlier": [
-    "2024-11",
-    "2025-10"
+    "2024-12",
+    "2025-11"
    ],
-   "ted_change": 0.02725549847887887,
+   "ted_change": 0.030439269367210864,
    "total": {
-    "recent": 7176,
-    "earlier": 6887,
-    "change": 0.04196007259528134,
+    "recent": 7137,
+    "earlier": 6958,
+    "change": 0.025723934756053835,
     "ci95": [
-     0.00807448820458001,
-     0.0769846926851645
+     -0.007592093564417146,
+     0.06015841218989104
     ]
    },
    "sector": [
     {
      "sector": "space",
-     "recent": 34,
-     "earlier": 18,
-     "change": 0.8648648648648649,
+     "recent": 33,
+     "earlier": 19,
+     "change": 0.7179487179487178,
      "ci95": [
-      0.0601214867405071,
-      2.2804928564368545
+      -0.017005633419350574,
+      2.002405606624096
      ],
-     "share_change": 0.8387722350339171
+     "share_change": 0.6855356321287582
     },
     {
      "sector": "weapons_firearms",
-     "recent": 58,
-     "earlier": 44,
-     "change": 0.3146067415730338,
+     "recent": 59,
+     "earlier": 39,
+     "change": 0.5063291139240507,
      "ci95": [
-      -0.10981829696872869,
-      0.9413911554285896
+      0.0074340703797397545,
+      1.2522837634426383
      ],
-     "share_change": 0.2832073618819584
-    },
-    {
-     "sector": "drones_counter_uas",
-     "recent": 122,
-     "earlier": 96,
-     "change": 0.26943005181347157,
-     "ci95": [
-      -0.02781365157420701,
-      0.6575553226564934
-     ],
-     "share_change": 0.23711514342355455
+     "share_change": 0.46813165782155264
     },
     {
      "sector": "ammunition_missiles",
-     "recent": 301,
-     "earlier": 240,
-     "change": 0.25363825363825354,
+     "recent": 293,
+     "earlier": 250,
+     "change": 0.1716566866267466,
      "ci95": [
-      0.058227011009233776,
-      0.48513395957104
+      -0.010125797355222121,
+      0.38682207057152307
      ],
-     "share_change": 0.2208906825261967
+     "share_change": 0.1373790138255513
+    },
+    {
+     "sector": "fuel",
+     "recent": 122,
+     "earlier": 107,
+     "change": 0.13953488372093026,
+     "ci95": [
+      -0.12050589224812003,
+      0.47646213859935727
+     ],
+     "share_change": 0.10650569110010255
+    },
+    {
+     "sector": "cyber_software",
+     "recent": 758,
+     "earlier": 669,
+     "change": 0.13293502613890973,
+     "ci95": [
+      0.021094786798236287,
+      0.2570250970304817
+     ],
+     "share_change": 0.09956444145121068
     },
     {
      "sector": "naval",
-     "recent": 230,
-     "earlier": 193,
-     "change": 0.19121447028423777,
+     "recent": 222,
+     "earlier": 199,
+     "change": 0.11528822055137855,
      "ci95": [
-      -0.01599833498019332,
-      0.4420625133657621
+      -0.07872233136509577,
+      0.35015517823605946
      ],
-     "share_change": 0.1600909864432214
+     "share_change": 0.08262361752993796
     },
     {
      "sector": "surveillance_security",
      "recent": 773,
-     "earlier": 685,
-     "change": 0.12837345003646972,
+     "earlier": 706,
+     "change": 0.094833687190375,
      "ci95": [
-      0.018126064160279398,
-      0.25055893132185525
+      -0.011332945930864868,
+      0.21240087618318926
      ],
-     "share_change": 0.09852627214520937
+     "share_change": 0.06255737956369978
     },
     {
-     "sector": "cyber_software",
-     "recent": 741,
-     "earlier": 659,
-     "change": 0.12433661865049284,
-     "ci95": [
-      0.012360093268496852,
-      0.24869879842562304
-     ],
-     "share_change": 0.09459716463815004
-    },
-    {
-     "sector": "fuel",
+     "sector": "drones_counter_uas",
      "recent": 116,
-     "earlier": 108,
-     "change": 0.07373271889400912,
+     "earlier": 106,
+     "change": 0.0938967136150235,
      "ci95": [
-      -0.17333651606213385,
-      0.39464482709650683
+      -0.1588797627393943,
+      0.42263848502197066
      ],
-     "share_change": 0.04557636894085504
+     "share_change": 0.06201273104968075
     },
     {
      "sector": "maintenance_repair",
-     "recent": 1250,
-     "earlier": 1171,
-     "change": 0.06743491250533507,
+     "recent": 1273,
+     "earlier": 1185,
+     "change": 0.07423028258118936,
      "ci95": [
-      -0.014332632929186073,
-      0.1559856098527126
+      -0.007469143439374659,
+      0.16265473500064997
      ],
-     "share_change": 0.039141389668537085
+     "share_change": 0.042527818291734576
     },
     {
      "sector": "c4isr_comms",
-     "recent": 133,
-     "earlier": 127,
-     "change": 0.04705882352941182,
+     "recent": 130,
+     "earlier": 129,
+     "change": 0.007722007722007707,
      "ci95": [
-      -0.178580169462062,
-      0.33467946496108003
+      -0.20975917035701708,
+      0.28505590543336146
      ],
-     "share_change": 0.019458251660768422
+     "share_change": -0.022017145558366646
     },
     {
      "sector": "soldier_equipment",
-     "recent": 627,
-     "earlier": 601,
-     "change": 0.04322527015793853,
+     "recent": 609,
+     "earlier": 613,
+     "change": -0.006519967400163029,
      "ci95": [
-      -0.06716363962459748,
-      0.16667725500979658
+      -0.1118667184707296,
+      0.11132258603692957
      ],
-     "share_change": 0.01558106315908736
+     "share_change": -0.035872618549514845
     },
     {
      "sector": "construction_infra",
-     "recent": 890,
-     "earlier": 908,
-     "change": -0.019812878370941145,
+     "recent": 889,
+     "earlier": 912,
+     "change": -0.025205479452054758,
      "ci95": [
-      -0.10634668850780482,
-      0.07510013229089951
+      -0.11119738564575665,
+      0.06910616816837423
      ],
-     "share_change": -0.04583016308488752
+     "share_change": -0.05401440848329153
     },
     {
      "sector": "land_vehicles",
-     "recent": 424,
-     "earlier": 475,
-     "change": -0.10725552050473186,
+     "recent": 419,
+     "earlier": 467,
+     "change": -0.10267379679144384,
      "ci95": [
-      -0.21677231678498032,
-      0.01757473943943655
+      -0.21348987792924023,
+      0.023755820007415274
      ],
-     "share_change": -0.13105203109728447
-    },
-    {
-     "sector": "training_simulation",
-     "recent": 186,
-     "earlier": 216,
-     "change": -0.1385681293302541,
-     "ci95": [
-      -0.2917596208927048,
-      0.04775848666086624
-     ],
-     "share_change": -0.16173618696983183
+     "share_change": -0.12928757592777584
     },
     {
      "sector": "military_aircraft",
-     "recent": 103,
-     "earlier": 126,
-     "change": -0.18181818181818177,
+     "recent": 106,
+     "earlier": 123,
+     "change": -0.13765182186234814,
      "ci95": [
-      -0.3690003689459024,
-      0.06089045802613824
+      -0.3345436751074128,
+      0.11749539754898364
      ],
-     "share_change": -0.2042288226533887
+     "share_change": -0.16366869595779276
     },
     {
-     "sector": "medical_cbrn",
-     "recent": 144,
-     "earlier": 178,
-     "change": -0.19047619047619047,
+     "sector": "training_simulation",
+     "recent": 181,
+     "earlier": 223,
+     "change": -0.18791946308724827,
      "ci95": [
-      -0.34990856400044723,
-      0.008056346994227859
+      -0.3323545848264664,
+      -0.012237958286445805
      ],
-     "share_change": -0.21247560588104542
+     "share_change": -0.21231729326120385
     },
     {
      "sector": "radar_air_defence",
-     "recent": 45,
-     "earlier": 56,
-     "change": -0.19469026548672563,
+     "recent": 43,
+     "earlier": 55,
+     "change": -0.21621621621621623,
      "ci95": [
-      -0.4549856085243277,
-      0.1899204473223317
+      -0.4729834925746841,
+      0.16565043232441945
      ],
-     "share_change": -0.21774920673452047
+     "share_change": -0.24127679809961666
+    },
+    {
+     "sector": "medical_cbrn",
+     "recent": 142,
+     "earlier": 186,
+     "change": -0.23592493297587136,
+     "ci95": [
+      -0.38563427608221257,
+      -0.04973424571119056
+     ],
+     "share_change": -0.2591112519577403
     }
    ],
    "country": [
     {
-     "country": "MLT",
-     "recent": 30,
-     "earlier": 15,
-     "change": 0.967741935483871,
-     "ci95": [
-      0.06768783709032378,
-      2.6265359500711893
-     ],
-     "share_change": 0.9469353076829712
-    },
-    {
      "country": "AUT",
-     "recent": 71,
+     "recent": 75,
      "earlier": 44,
-     "change": 0.6067415730337078,
+     "change": 0.696629213483146,
      "ci95": [
-      0.10513409347813796,
-      1.3360228389930708
+      0.17142915432581507,
+      1.457298145103032
      ],
-     "share_change": 0.5708228050623974
-    },
-    {
-     "country": "NOR",
-     "recent": 394,
-     "earlier": 251,
-     "change": 0.5685884691848906,
-     "ci95": [
-      0.3391328500961488,
-      0.8373604870369198
-     ],
-     "share_change": 0.5280727315280689
-    },
-    {
-     "country": "LTU",
-     "recent": 124,
-     "earlier": 82,
-     "change": 0.509090909090909,
-     "ci95": [
-      0.14254816096893497,
-      0.9932248369902594
-     ],
-     "share_change": 0.47207303751639307
+     "share_change": 0.6541930273990912
     },
     {
      "country": "HRV",
-     "recent": 82,
-     "earlier": 57,
-     "change": 0.4347826086956521,
+     "recent": 88,
+     "earlier": 54,
+     "change": 0.6238532110091743,
      "ci95": [
-      0.02459855452650439,
-      1.0091782533958753
+      0.15872129019388614,
+      1.2756975928728984
      ],
-     "share_change": 0.40042715114038274
+     "share_change": 0.5814902227380945
+    },
+    {
+     "country": "NOR",
+     "recent": 382,
+     "earlier": 261,
+     "change": 0.462715105162524,
+     "ci95": [
+      0.24985032953573683,
+      0.7118333518104962
+     ],
+     "share_change": 0.420366610703649
+    },
+    {
+     "country": "LTU",
+     "recent": 122,
+     "earlier": 84,
+     "change": 0.4497041420118344,
+     "ci95": [
+      0.0987689032111505,
+      0.9127244074929886
+     ],
+     "share_change": 0.4094774874727498
     },
     {
      "country": "PRT",
-     "recent": 185,
-     "earlier": 129,
-     "change": 0.43243243243243246,
+     "recent": 184,
+     "earlier": 133,
+     "change": 0.3820224719101124,
      "ci95": [
-      0.14445873654232022,
-      0.792867324936027
+      0.10610247441423537,
+      0.7267713950970223
      ],
-     "share_change": 0.3960582632610452
+     "share_change": 0.3425911528644656
     },
     {
      "country": "CHE",
-     "recent": 34,
-     "earlier": 25,
-     "change": 0.3529411764705883,
+     "recent": 36,
+     "earlier": 26,
+     "change": 0.37735849056603765,
      "ci95": [
-      -0.1890753582406699,
-      1.257237889600189
+      -0.16476969588650625,
+      1.2713692285721563
      ],
-     "share_change": 0.3239160092244202
+     "share_change": 0.3437137207180314
     },
     {
      "country": "HUN",
-     "recent": 61,
+     "recent": 63,
      "earlier": 47,
-     "change": 0.2947368421052632,
+     "change": 0.33684210526315783,
      "ci95": [
-      -0.11334234251117259,
-      0.8906321691873875
+      -0.08211795136402045,
+      0.9470331913127892
      ],
-     "share_change": 0.2634367422198005
-    },
-    {
-     "country": "FIN",
-     "recent": 218,
-     "earlier": 178,
-     "change": 0.22408963585434183,
-     "ci95": [
-      0.004461890578297156,
-      0.4917394583714334
-     ],
-     "share_change": 0.1922244299856397
-    },
-    {
-     "country": "EST",
-     "recent": 52,
-     "earlier": 43,
-     "change": 0.2068965517241379,
-     "ci95": [
-      -0.19249089380204343,
-      0.8038177840765268
-     ],
-     "share_change": 0.17721669766877324
+     "share_change": 0.30082924026958335
     },
     {
      "country": "DNK",
-     "recent": 154,
-     "earlier": 136,
-     "change": 0.13186813186813184,
+     "recent": 152,
+     "earlier": 135,
+     "change": 0.1254612546125462,
      "ci95": [
-      -0.10090435931662523,
-      0.42490454849153836
+      -0.10702681607440023,
+      0.41847824597113736
      ],
-     "share_change": 0.10230896096756448
-    },
-    {
-     "country": "BGR",
-     "recent": 64,
-     "earlier": 57,
-     "change": 0.12173913043478257,
-     "ci95": [
-      -0.2138482844060683,
-      0.6005799539570387
-     ],
-     "share_change": 0.09301631308517666
+     "share_change": 0.09266597207359228
     },
     {
      "country": "IRL",
-     "recent": 119,
-     "earlier": 107,
-     "change": 0.1116279069767443,
+     "recent": 122,
+     "earlier": 109,
+     "change": 0.11872146118721472,
      "ci95": [
-      -0.14334355308982083,
-      0.4424879518814415
+      -0.1354785137465483,
+      0.4476652432834314
      ],
-     "share_change": 0.08264159632838108
+     "share_change": 0.08620283438266951
+    },
+    {
+     "country": "FIN",
+     "recent": 213,
+     "earlier": 193,
+     "change": 0.10335917312661502,
+     "ci95": [
+      -0.09170212016926871,
+      0.3403108076719503
+     ],
+     "share_change": 0.07102570312844803
     },
     {
      "country": "ITA",
-     "recent": 177,
-     "earlier": 160,
-     "change": 0.10591900311526481,
+     "recent": 181,
+     "earlier": 164,
+     "change": 0.10334346504559266,
      "ci95": [
-      -0.10668268536194103,
-      0.3691180294059353
+      -0.10653690782080139,
+      0.3625261216885858
      ],
-     "share_change": 0.07689859206214344
+     "share_change": 0.07105636343141164
+    },
+    {
+     "country": "EST",
+     "recent": 47,
+     "earlier": 44,
+     "change": 0.0674157303370786,
+     "ci95": [
+      -0.290833674123791,
+      0.6066419114913344
+     ],
+     "share_change": 0.03662763050343054
     },
     {
      "country": "ROU",
      "recent": 310,
-     "earlier": 287,
-     "change": 0.08000000000000007,
+     "earlier": 292,
+     "change": 0.06153846153846154,
      "ci95": [
-      -0.08007062384473151,
-      0.26792341915944173
+      -0.09515052593806894,
+      0.2453606236481245
      ],
-     "share_change": 0.05148074108313794
-    },
-    {
-     "country": "DEU",
-     "recent": 1340,
-     "earlier": 1263,
-     "change": 0.06094182825484773,
-     "ci95": [
-      -0.01753939423972617,
-      0.14569231207972844
-     ],
-     "share_change": 0.03281603812160783
-    },
-    {
-     "country": "ESP",
-     "recent": 664,
-     "earlier": 653,
-     "change": 0.016832440703901996,
-     "ci95": [
-      -0.08724492274787254,
-      0.1327772786327106
-     ],
-     "share_change": -0.010133963015702241
+     "share_change": 0.030282780535324294
     },
     {
      "country": "SVK",
-     "recent": 82,
-     "earlier": 81,
-     "change": 0.012269938650306678,
+     "recent": 81,
+     "earlier": 77,
+     "change": 0.05161290322580636,
      "ci95": [
-      -0.25465716915082004,
-      0.3747907490136464
+      -0.2294490951369088,
+      0.4351935624908516
      ],
-     "share_change": -0.014514226975286149
+     "share_change": 0.020873411194867852
+    },
+    {
+     "country": "DEU",
+     "recent": 1313,
+     "earlier": 1276,
+     "change": 0.02898550724637672,
+     "ci95": [
+      -0.04730482300304972,
+      0.1113850470626161
+     ],
+     "share_change": -0.0013997954137897617
     },
     {
      "country": "LVA",
-     "recent": 154,
-     "earlier": 154,
-     "change": 0.0,
+     "recent": 160,
+     "earlier": 156,
+     "change": 0.025559105431310014,
      "ci95": [
-      -0.19988595770369322,
-      0.24982183431005112
+      -0.17712315593460715,
+      0.2781639030414691
      ],
-     "share_change": -0.026532346158514408
+     "share_change": -0.004656503171828641
+    },
+    {
+     "country": "ESP",
+     "recent": 660,
+     "earlier": 653,
+     "change": 0.010711553175210442,
+     "ci95": [
+      -0.09288627097348223,
+      0.1261408696990225
+     ],
+     "share_change": -0.019136998148655104
     },
     {
      "country": "POL",
-     "recent": 1039,
-     "earlier": 1049,
-     "change": -0.009528346831824686,
+     "recent": 1027,
+     "earlier": 1063,
+     "change": -0.03385049365303239,
      "ci95": [
-      -0.09093742579650677,
-      0.07917114131473868
+      -0.11323449779506367,
+      0.052640034251992374
      ],
-     "share_change": -0.03581230472706998
-    },
-    {
-     "country": "SWE",
-     "recent": 183,
-     "earlier": 186,
-     "change": -0.01608579088471851,
-     "ci95": [
-      -0.19749273148707724,
-      0.20632822764690095
-     ],
-     "share_change": -0.04223343734950602
+     "share_change": -0.062406089405956156
     },
     {
      "country": "BEL",
-     "recent": 214,
-     "earlier": 224,
-     "change": -0.04454342984409798,
+     "recent": 216,
+     "earlier": 225,
+     "change": -0.039911308203991136,
      "ci95": [
-      -0.20761343524806353,
-      0.15208573449231877
+      -0.20325743901640436,
+      0.15692363035887857
      ],
-     "share_change": -0.06999072356215197
+     "share_change": -0.06835848696883162
     },
     {
      "country": "NLD",
-     "recent": 240,
-     "earlier": 263,
-     "change": -0.0872865275142315,
+     "recent": 245,
+     "earlier": 257,
+     "change": -0.04660194174757282,
      "ci95": [
-      -0.23365748245681373,
-      0.08704119083420725
+      -0.19953037669669382,
+      0.13554322489896808
      ],
-     "share_change": -0.11166449839560244
+     "share_change": -0.07485339375552758
+    },
+    {
+     "country": "BGR",
+     "recent": 59,
+     "earlier": 62,
+     "change": -0.04800000000000004,
+     "ci95": [
+      -0.3324878703989388,
+      0.35773412917852565
+     ],
+     "share_change": -0.07649782814450734
+    },
+    {
+     "country": "SWE",
+     "recent": 176,
+     "earlier": 194,
+     "change": -0.09254498714652959,
+     "ci95": [
+      -0.2598241630697057,
+      0.11253915524729918
+     ],
+     "share_change": -0.11958276259941136
+    },
+    {
+     "country": "GRC",
+     "recent": 82,
+     "earlier": 93,
+     "change": -0.11764705882352944,
+     "ci95": [
+      -0.3437563022016791,
+      0.18636828881522272
+     ],
+     "share_change": -0.14432567127513674
+    },
+    {
+     "country": "FRA",
+     "recent": 568,
+     "earlier": 648,
+     "change": -0.12336160370084814,
+     "ci95": [
+      -0.21672526814976778,
+      -0.018869310324068134
+     ],
+     "share_change": -0.14934995595147948
+    },
+    {
+     "country": "CZE",
+     "recent": 326,
+     "earlier": 381,
+     "change": -0.1441677588466579,
+     "ci95": [
+      -0.2617332521889735,
+      -0.007880515857885184
+     ],
+     "share_change": -0.16963272843350596
     },
     {
      "country": "CYP",
      "recent": 29,
-     "earlier": 33,
-     "change": -0.11940298507462688,
+     "earlier": 35,
+     "change": -0.16901408450704225,
      "ci95": [
-      -0.46314499776564666,
-      0.4444330395881644
+      -0.49005039842024123,
+      0.35412909355840605
      ],
-     "share_change": -0.1445284254120277
-    },
-    {
-     "country": "FRA",
-     "recent": 565,
-     "earlier": 653,
-     "change": -0.13465952563121653,
-     "ci95": [
-      -0.22678740437479616,
-      -0.03155465803642865
-     ],
-     "share_change": -0.15771941130101175
-    },
-    {
-     "country": "CZE",
-     "recent": 330,
-     "earlier": 385,
-     "change": -0.1426718547341116,
-     "ci95": [
-      -0.2598230118199535,
-      -0.006978654561659803
-     ],
-     "share_change": -0.16559915385015522
+     "share_change": -0.19590464649095607
     },
     {
      "country": "SVN",
-     "recent": 144,
-     "earlier": 186,
-     "change": -0.22520107238605902,
+     "recent": 149,
+     "earlier": 188,
+     "change": -0.2068965517241379,
      "ci95": [
-      -0.3764773514446137,
-      -0.03722281841316588
+      -0.36010757321802156,
+      -0.01700183758952667
      ],
-     "share_change": -0.2463476228323982
-    },
-    {
-     "country": "GRC",
-     "recent": 73,
-     "earlier": 97,
-     "change": -0.24615384615384617,
-     "ci95": [
-      -0.4430800139449299,
-      0.02040515316044922
-     ],
-     "share_change": -0.2673903223667169
+     "share_change": -0.23085890158663525
     }
    ],
    "country_sector": [
     {
-     "country": "LTU",
-     "sector": "surveillance_security",
-     "recent": 30,
-     "earlier": 11,
-     "change": 1.652173913043478,
-     "ci95": [
-      0.34600645374001027,
-      4.225848988675815
-     ],
-     "share_change": 1.654911783204052
-    },
-    {
      "country": "ITA",
      "sector": "naval",
-     "recent": 30,
+     "recent": 31,
      "earlier": 11,
-     "change": 1.652173913043478,
+     "change": 1.7391304347826089,
      "ci95": [
-      0.34600645374001027,
-      4.225848988675815
+      0.3942506000521202,
+      4.38126757017131
      ],
-     "share_change": 1.654911783204052
+     "share_change": 1.734932471966498
     },
     {
      "country": "NOR",
      "sector": "cyber_software",
-     "recent": 93,
-     "earlier": 48,
-     "change": 0.9278350515463918,
+     "recent": 97,
+     "earlier": 47,
+     "change": 1.0526315789473686,
      "ci95": [
-      0.3628282249956538,
-      1.7270846888886027
+      0.45108737241639885,
+      1.903544251698536
      ],
-     "share_change": 0.8860935793178784
+     "share_change": 1.0028640683515806
     },
     {
      "country": "DEU",
      "sector": "surveillance_security",
      "recent": 74,
-     "earlier": 42,
-     "change": 0.7529411764705882,
+     "earlier": 45,
+     "change": 0.6373626373626373,
      "ci95": [
-      0.20264701717625333,
-      1.5550329600291661
+      0.13236755332551886,
+      1.3675673135968451
      ],
-     "share_change": 0.71515729486357
+     "share_change": 0.5958674065811678
     },
     {
      "country": "ROU",
      "sector": "cyber_software",
-     "recent": 47,
-     "earlier": 29,
-     "change": 0.6101694915254237,
+     "recent": 48,
+     "earlier": 31,
+     "change": 0.5396825396825398,
      "ci95": [
-      0.017027108031336224,
-      1.5492396131484019
+      -0.016794008899062796,
+      1.4111146031044721
      ],
-     "share_change": 0.5776889562258558
+     "share_change": 0.5026476016631747
+    },
+    {
+     "country": "NOR",
+     "sector": "maintenance_repair",
+     "recent": 49,
+     "earlier": 35,
+     "change": 0.3943661971830985,
+     "ci95": [
+      -0.09392299177351238,
+      1.1457967415511985
+     ],
+     "share_change": 0.35864387317045354
     },
     {
      "country": "ESP",
      "sector": "ammunition_missiles",
-     "recent": 36,
-     "earlier": 23,
-     "change": 0.553191489361702,
+     "recent": 35,
+     "earlier": 25,
+     "change": 0.392156862745098,
      "ci95": [
-      -0.07510203513197355,
-      1.608291827055591
+      -0.1630019970620179,
+      1.3155380582573248
      ],
-     "share_change": 0.523688501664934
+     "share_change": 0.35864387317045376
     },
     {
      "country": "ITA",
      "sector": "maintenance_repair",
-     "recent": 39,
-     "earlier": 26,
-     "change": 0.49056603773584895,
+     "recent": 38,
+     "earlier": 28,
+     "change": 0.3508771929824561,
      "ci95": [
-      -0.08881044853273146,
-      1.4383369072591465
+      -0.16771060949258298,
+      1.19258975463763
      ],
-     "share_change": 0.46020148076222855
-    },
-    {
-     "country": "NLD",
-     "sector": "maintenance_repair",
-     "recent": 54,
-     "earlier": 37,
-     "change": 0.45333333333333337,
-     "ci95": [
-      -0.04112029626603808,
-      1.202755746683105
-     ],
-     "share_change": 0.4207365758767627
-    },
-    {
-     "country": "NOR",
-     "sector": "construction_infra",
-     "recent": 120,
-     "earlier": 84,
-     "change": 0.42603550295857984,
-     "ci95": [
-      0.07981715783004195,
-      0.8832607362758773
-     ],
-     "share_change": 0.39066807691640815
-    },
-    {
-     "country": "SVK",
-     "sector": "maintenance_repair",
-     "recent": 30,
-     "earlier": 21,
-     "change": 0.4186046511627908,
-     "ci95": [
-      -0.18311919517027098,
-      1.463565240365976
-     ],
-     "share_change": 0.39066807691640815
+     "share_change": 0.317052734195848
     },
     {
      "country": "POL",
      "sector": "maintenance_repair",
-     "recent": 208,
-     "earlier": 152,
-     "change": 0.36721311475409846,
+     "recent": 217,
+     "earlier": 163,
+     "change": 0.3302752293577982,
      "ci95": [
-      0.10952342994371778,
-      0.6847518950099369
+      0.08600969794787994,
+      0.6294810158572552
      ],
-     "share_change": 0.33211363157255924
+     "share_change": 0.29196196528478713
     },
     {
      "country": "NLD",
      "sector": "surveillance_security",
-     "recent": 39,
-     "earlier": 29,
-     "change": 0.3389830508474576,
+     "recent": 37,
+     "earlier": 28,
+     "change": 0.3157894736842106,
      "ci95": [
-      -0.16892698437552311,
-      1.1573021584747036
+      -0.19154606522602224,
+      1.1414973254378409
      ],
-     "share_change": 0.30914615516613586
+     "share_change": 0.2823934517170097
+    },
+    {
+     "country": "NOR",
+     "sector": "construction_infra",
+     "recent": 115,
+     "earlier": 88,
+     "change": 0.30508474576271194,
+     "ci95": [
+      -0.01056660010165933,
+      0.7214359185747343
+     ],
+     "share_change": 0.26821465433930336
     },
     {
      "country": "ROU",
      "sector": "surveillance_security",
      "recent": 44,
-     "earlier": 33,
-     "change": 0.32835820895522394,
+     "earlier": 34,
+     "change": 0.28985507246376807,
      "ci95": [
-      -0.151588511435377,
-      1.0798109821497621
+      -0.17310784064465168,
+      1.0120230783873518
      ],
-     "share_change": 0.2979568717886476
+     "share_change": 0.25588929452731035
     },
     {
-     "country": "DEU",
-     "sector": "soldier_equipment",
-     "recent": 120,
-     "earlier": 91,
-     "change": 0.3169398907103824,
-     "ci95": [
-      0.003535490717183176,
-      0.7282205679689746
-     ],
-     "share_change": 0.28369360946129984
-    },
-    {
-     "country": "ESP",
-     "sector": "surveillance_security",
-     "recent": 85,
-     "earlier": 66,
-     "change": 0.2857142857142858,
-     "ci95": [
-      -0.0668161700275891,
-      0.7714207762672742
-     ],
-     "share_change": 0.2537083420685802
-    },
-    {
-     "country": "POL",
-     "sector": "ammunition_missiles",
-     "recent": 40,
-     "earlier": 32,
-     "change": 0.24615384615384617,
-     "ci95": [
-      -0.214566531999554,
-      0.9771240614910259
-     ],
-     "share_change": 0.21683456730185724
-    },
-    {
-     "country": "ROU",
-     "sector": "land_vehicles",
-     "recent": 30,
-     "earlier": 24,
-     "change": 0.24489795918367352,
-     "ci95": [
-      -0.2685253445405976,
-      1.118693952296053
-     ],
-     "share_change": 0.21683456730185724
-    },
-    {
-     "country": "ESP",
-     "sector": "soldier_equipment",
-     "recent": 57,
-     "earlier": 46,
-     "change": 0.23655913978494625,
-     "ci95": [
-      -0.1598907169738849,
-      0.8200947627645179
-     ],
-     "share_change": 0.206253397151406
-    },
-    {
-     "country": "LVA",
+     "country": "NLD",
      "sector": "maintenance_repair",
-     "recent": 31,
-     "earlier": 25,
-     "change": 0.23529411764705888,
-     "ci95": [
-      -0.2671456235744578,
-      1.0822029671654176
-     ],
-     "share_change": 0.20709989076344226
-    },
-    {
-     "country": "POL",
-     "sector": "cyber_software",
-     "recent": 106,
-     "earlier": 86,
-     "change": 0.23121387283237005,
-     "ci95": [
-      -0.07290065483827723,
-      0.6350864754310153
-     ],
-     "share_change": 0.19985548031624978
-    },
-    {
-     "country": "ROU",
-     "sector": "maintenance_repair",
-     "recent": 38,
-     "earlier": 32,
-     "change": 0.18461538461538463,
-     "ci95": [
-      -0.2573054135848607,
-      0.8894894821315613
-     ],
-     "share_change": 0.1559928389367642
-    },
-    {
-     "country": "NOR",
-     "sector": "maintenance_repair",
-     "recent": 46,
+     "recent": 50,
      "earlier": 39,
-     "change": 0.17721518987341778,
+     "change": 0.2784810126582278,
      "ci95": [
-      -0.22968832865161637,
-      0.7990582965501303
+      -0.1568858402609279,
+      0.9386623754883425
      ],
-     "share_change": 0.1481926173514958
-    },
-    {
-     "country": "FIN",
-     "sector": "maintenance_repair",
-     "recent": 35,
-     "earlier": 30,
-     "change": 0.16393442622950816,
-     "ci95": [
-      -0.28258675994963633,
-      0.8883723814005846
-     ],
-     "share_change": 0.13571226281506643
-    },
-    {
-     "country": "NOR",
-     "sector": "surveillance_security",
-     "recent": 36,
-     "earlier": 31,
-     "change": 0.15873015873015883,
-     "ci95": [
-      -0.28059831529185375,
-      0.8663503426399681
-     ],
-     "share_change": 0.1304785657514027
-    },
-    {
-     "country": "FIN",
-     "sector": "cyber_software",
-     "recent": 41,
-     "earlier": 37,
-     "change": 0.10666666666666669,
-     "ci95": [
-      -0.2884064522234161,
-      0.7210823720054707
-     ],
-     "share_change": 0.07870740020272748
-    },
-    {
-     "country": "ROU",
-     "sector": "construction_infra",
-     "recent": 59,
-     "earlier": 55,
-     "change": 0.072072072072072,
-     "ci95": [
-      -0.2563389423441208,
-      0.5455139352594007
-     ],
-     "share_change": 0.04426530139359364
+     "share_change": 0.24417937103521403
     },
     {
      "country": "NLD",
      "sector": "construction_infra",
+     "recent": 32,
+     "earlier": 26,
+     "change": 0.2264150943396226,
+     "ci95": [
+      -0.26574929989699336,
+      1.04847470136979
+     ],
+     "share_change": 0.19441219619380568
+    },
+    {
+     "country": "LVA",
+     "sector": "maintenance_repair",
+     "recent": 32,
+     "earlier": 26,
+     "change": 0.2264150943396226,
+     "ci95": [
+      -0.26574929989699336,
+      1.04847470136979
+     ],
+     "share_change": 0.19441219619380568
+    },
+    {
+     "country": "ESP",
+     "sector": "surveillance_security",
+     "recent": 83,
+     "earlier": 69,
+     "change": 0.2014388489208634,
+     "ci95": [
+      -0.12604680771065957,
+      0.6516391500500442
+     ],
+     "share_change": 0.1673648185626051
+    },
+    {
+     "country": "ESP",
+     "sector": "soldier_equipment",
+     "recent": 54,
+     "earlier": 45,
+     "change": 0.19780219780219777,
+     "ci95": [
+      -0.19193189409274547,
+      0.7755064140898609
+     ],
+     "share_change": 0.1645518912889603
+    },
+    {
+     "country": "FRA",
+     "sector": "cyber_software",
+     "recent": 34,
+     "earlier": 29,
+     "change": 0.1694915254237288,
+     "ci95": [
+      -0.28461411377551116,
+      0.9118498902125822
+     ],
+     "share_change": 0.1377805834432373
+    },
+    {
+     "country": "DEU",
+     "sector": "soldier_equipment",
+     "recent": 113,
+     "earlier": 97,
+     "change": 0.16410256410256419,
+     "ci95": [
+      -0.11191933759882722,
+      0.5259140719111948
+     ],
+     "share_change": 0.13053577075302858
+    },
+    {
+     "country": "FIN",
+     "sector": "cyber_software",
+     "recent": 43,
+     "earlier": 38,
+     "change": 0.1298701298701299,
+     "ci95": [
+      -0.2677226089705066,
+      0.7433373281919711
+     ],
+     "share_change": 0.09815200275055469
+    },
+    {
+     "country": "DEU",
+     "sector": "construction_infra",
+     "recent": 167,
+     "earlier": 152,
+     "change": 0.09836065573770503,
+     "ci95": [
+      -0.11799455769128175,
+      0.3677876260204531
+     ],
+     "share_change": 0.06622897941478278
+    },
+    {
+     "country": "NOR",
+     "sector": "surveillance_security",
+     "recent": 34,
+     "earlier": 31,
+     "change": 0.09523809523809534,
+     "ci95": [
+      -0.32432704194439965,
+      0.7753359387250507
+     ],
+     "share_change": 0.06437538451141522
+    },
+    {
+     "country": "LVA",
+     "sector": "soldier_equipment",
      "recent": 30,
      "earlier": 28,
      "change": 0.07017543859649122,
@@ -3468,355 +3375,427 @@
       -0.35777168170732465,
       0.7832839766702242
      ],
-     "share_change": 0.04300105768730611
-    },
-    {
-     "country": "DEU",
-     "sector": "medical_cbrn",
-     "recent": 36,
-     "earlier": 34,
-     "change": 0.05797101449275366,
-     "ci95": [
-      -0.33571908700757436,
-      0.6849839361854269
-     ],
-     "share_change": 0.03073045700863175
+     "share_change": 0.039778474365143035
     },
     {
      "country": "POL",
-     "sector": "soldier_equipment",
-     "recent": 96,
-     "earlier": 91,
-     "change": 0.05464480874316946,
+     "sector": "cyber_software",
+     "recent": 101,
+     "earlier": 95,
+     "change": 0.06282722513089012,
      "ci95": [
-      -0.2076820475805783,
-      0.40382490288459594
+      -0.1962648760455068,
+      0.405440271070429
      ],
-     "share_change": 0.026954887569039743
+     "share_change": 0.031752114212149074
     },
     {
-     "country": "DEU",
-     "sector": "construction_infra",
-     "recent": 167,
-     "earlier": 160,
-     "change": 0.04361370716510904,
+     "country": "POL",
+     "sector": "ammunition_missiles",
+     "recent": 37,
+     "earlier": 35,
+     "change": 0.05633802816901401,
      "ci95": [
-      -0.1595398085935379,
-      0.29587288121321476
+      -0.33246626315926164,
+      0.6716009516418231
      ],
-     "share_change": 0.016056863697050616
-    },
-    {
-     "country": "FRA",
-     "sector": "construction_infra",
-     "recent": 110,
-     "earlier": 106,
-     "change": 0.03755868544600949,
-     "ci95": [
-      -0.20489541884715934,
-      0.3539451932015887
-     ],
-     "share_change": 0.010202282288334086
+     "share_change": 0.02591476137360771
     },
     {
      "country": "FRA",
      "sector": "surveillance_security",
-     "recent": 107,
+     "recent": 110,
      "earlier": 105,
-     "change": 0.018957345971563955,
+     "change": 0.04739336492891,
      "ci95": [
-      -0.22106363211222735,
-      0.33293824208629785
+      -0.19787364761503257,
+      0.36765592806580916
      ],
-     "share_change": -0.007990105132962166
+     "share_change": 0.01667228604591786
     },
     {
-     "country": "DEU",
-     "sector": "cyber_software",
-     "recent": 64,
-     "earlier": 63,
-     "change": 0.015748031496062964,
+     "country": "FRA",
+     "sector": "maintenance_repair",
+     "recent": 173,
+     "earlier": 166,
+     "change": 0.04204204204204198,
      "ci95": [
-      -0.2816997193330951,
-      0.4363687322107206
+      -0.15756151078559555,
+      0.28893875491815835
      ],
-     "share_change": -0.011080478637221058
+     "share_change": 0.011382917635492706
     },
     {
      "country": "CZE",
      "sector": "construction_infra",
      "recent": 53,
-     "earlier": 53,
+     "earlier": 51,
+     "change": 0.03883495145631066,
+     "ci95": [
+      -0.2914413187073043,
+      0.5230609473281465
+     ],
+     "share_change": 0.00851716075677933
+    },
+    {
+     "country": "ROU",
+     "sector": "maintenance_repair",
+     "recent": 36,
+     "earlier": 35,
+     "change": 0.028169014084507005,
+     "ci95": [
+      -0.35224415149558475,
+      0.6319907013796748
+     ],
+     "share_change": -0.0018126646094624999
+    },
+    {
+     "country": "DEU",
+     "sector": "ammunition_missiles",
+     "recent": 43,
+     "earlier": 42,
+     "change": 0.0235294117647058,
+     "ci95": [
+      -0.3293287404718568,
+      0.5620357095433937
+     ],
+     "share_change": -0.006433902273307535
+    },
+    {
+     "country": "POL",
+     "sector": "soldier_equipment",
+     "recent": 92,
+     "earlier": 90,
+     "change": 0.022099447513812098,
+     "ci95": [
+      -0.23504116083709004,
+      0.36567776869045043
+     ],
+     "share_change": -0.007974314827922657
+    },
+    {
+     "country": "DEU",
+     "sector": "medical_cbrn",
+     "recent": 35,
+     "earlier": 35,
      "change": 0.0,
      "ci95": [
-      -0.3154274866994575,
-      0.4607656319396771
+      -0.3720020708253625,
+      0.5923619386998231
      ],
-     "share_change": -0.026532346158514408
+     "share_change": -0.02954009059253304
+    },
+    {
+     "country": "ROU",
+     "sector": "construction_infra",
+     "recent": 57,
+     "earlier": 57,
+     "change": 0.0,
+     "ci95": [
+      -0.30617942185305325,
+      0.4412948123718037
+     ],
+     "share_change": -0.02954009059253293
+    },
+    {
+     "country": "DEU",
+     "sector": "cyber_software",
+     "recent": 63,
+     "earlier": 64,
+     "change": -0.015503875968992276,
+     "ci95": [
+      -0.30379993829237983,
+      0.39217542706728636
+     ],
+     "share_change": -0.044703526677024596
+    },
+    {
+     "country": "FRA",
+     "sector": "construction_infra",
+     "recent": 109,
+     "earlier": 111,
+     "change": -0.017937219730941756,
+     "ci95": [
+      -0.24557437085629252,
+      0.27838618829064044
+     ],
+     "share_change": -0.04702585472600074
+    },
+    {
+     "country": "ESP",
+     "sector": "maintenance_repair",
+     "recent": 169,
+     "earlier": 173,
+     "change": -0.023054755043227626,
+     "ci95": [
+      -0.2094284954379273,
+      0.20725577147172558
+     ],
+     "share_change": -0.05197847000079803
+    },
+    {
+     "country": "FRA",
+     "sector": "soldier_equipment",
+     "recent": 48,
+     "earlier": 50,
+     "change": -0.03960396039603964,
+     "ci95": [
+      -0.3523888120816929,
+      0.42425049179867313
+     ],
+     "share_change": -0.06835848696883162
     },
     {
      "country": "POL",
      "sector": "surveillance_security",
      "recent": 61,
-     "earlier": 62,
-     "change": -0.016000000000000014,
+     "earlier": 64,
+     "change": -0.046511627906976716,
      "ci95": [
-      -0.3079985456667068,
-      0.3992109321979149
+      -0.3276313031164112,
+      0.35214515477957864
      ],
-     "share_change": -0.04223343734950613
-    },
-    {
-     "country": "ESP",
-     "sector": "cyber_software",
-     "recent": 114,
-     "earlier": 117,
-     "change": -0.025531914893617058,
-     "ci95": [
-      -0.24666528290972167,
-      0.26051279377995784
-     ],
-     "share_change": -0.05149305523137315
-    },
-    {
-     "country": "FRA",
-     "sector": "cyber_software",
-     "recent": 32,
-     "earlier": 33,
-     "change": -0.02985074626865669,
-     "ci95": [
-      -0.401230994735444,
-      0.5718742390475502
-     ],
-     "share_change": -0.05603136597189273
-    },
-    {
-     "country": "DEU",
-     "sector": "maintenance_repair",
-     "recent": 159,
-     "earlier": 167,
-     "change": -0.047761194029850795,
-     "ci95": [
-      -0.2333928712583353,
-      0.18282065167309414
-     ],
-     "share_change": -0.073165527180861
+     "share_change": -0.07503039884600793
     },
     {
      "country": "POL",
      "sector": "land_vehicles",
-     "recent": 99,
-     "earlier": 104,
-     "change": -0.04784688995215314,
+     "recent": 100,
+     "earlier": 105,
+     "change": -0.04739336492891,
      "ci95": [
-      -0.2764363759924582,
-      0.2529589864571986
+      -0.2751228254909631,
+      0.2518802261860318
      ],
-     "share_change": -0.07333367567012428
+     "share_change": -0.07575246723098383
     },
     {
      "country": "ESP",
-     "sector": "maintenance_repair",
-     "recent": 167,
-     "earlier": 176,
-     "change": -0.05099150141643061,
+     "sector": "cyber_software",
+     "recent": 116,
+     "earlier": 122,
+     "change": -0.048979591836734726,
      "ci95": [
-      -0.23184376240743443,
-      0.1724400405917592
+      -0.2620383489104451,
+      0.22559189275983926
      ],
-     "share_change": -0.07631194209359027
-    },
-    {
-     "country": "FRA",
-     "sector": "maintenance_repair",
-     "recent": 165,
-     "earlier": 175,
-     "change": -0.056980056980056926,
-     "ci95": [
-      -0.23741331169948832,
-      0.16614494663575408
-     ],
-     "share_change": -0.08215906923517058
-    },
-    {
-     "country": "CZE",
-     "sector": "maintenance_repair",
-     "recent": 37,
-     "earlier": 40,
-     "change": -0.07407407407407407,
-     "ci95": [
-      -0.40615818306629625,
-      0.4437158109353829
-     ],
-     "share_change": -0.09954242019662585
+     "share_change": -0.07726762712076918
     },
     {
      "country": "DEU",
-     "sector": "ammunition_missiles",
-     "recent": 41,
-     "earlier": 45,
-     "change": -0.08791208791208793,
+     "sector": "maintenance_repair",
+     "recent": 161,
+     "earlier": 171,
+     "change": -0.058309037900874605,
      "ci95": [
-      -0.4011426865744052,
-      0.3891528761971892
+      -0.24042007325400128,
+      0.1674635372449933
      ],
-     "share_change": -0.1130628042777575
+     "share_change": -0.08629213207834985
     },
     {
-     "country": "FRA",
+     "country": "ROU",
      "sector": "soldier_equipment",
-     "recent": 44,
-     "earlier": 51,
-     "change": -0.13592233009708743,
+     "recent": 28,
+     "earlier": 30,
+     "change": -0.06557377049180324,
      "ci95": [
-      -0.4214578029328129,
-      0.29053718710536725
+      -0.43923681641147483,
+      0.5570786455795642
      ],
-     "share_change": -0.16014555354852222
-    },
-    {
-     "country": "NLD",
-     "sector": "soldier_equipment",
-     "recent": 27,
-     "earlier": 32,
-     "change": -0.15384615384615385,
-     "ci95": [
-      -0.4907877222554159,
-      0.40604687407021545
-     ],
-     "share_change": -0.17863666707124648
-    },
-    {
-     "country": "ESP",
-     "sector": "construction_infra",
-     "recent": 84,
-     "earlier": 101,
-     "change": -0.16748768472906406,
-     "ci95": [
-      -0.37621137486245326,
-      0.11107629595674218
-     ],
-     "share_change": -0.19038333739916058
+     "share_change": -0.09423741788636408
     },
     {
      "country": "CZE",
-     "sector": "soldier_equipment",
-     "recent": 34,
-     "earlier": 41,
-     "change": -0.1686746987951807,
+     "sector": "maintenance_repair",
+     "recent": 39,
+     "earlier": 42,
+     "change": -0.07058823529411762,
      "ci95": [
-      -0.4707574574018829,
-      0.3058318271818805
+      -0.39732969382028605,
+      0.43329813915888993
      ],
-     "share_change": -0.19273414071681683
+     "share_change": -0.09885865555020912
     },
     {
      "country": "DEU",
      "sector": "land_vehicles",
      "recent": 101,
-     "earlier": 122,
-     "change": -0.17142857142857137,
+     "earlier": 117,
+     "change": -0.13617021276595742,
      "ci95": [
-      -0.363089980363695,
-      0.07790832469071196
+      -0.3376614012702036,
+      0.1266169641084549
      ],
-     "share_change": -0.19409645050827828
+     "share_change": -0.16225255683628925
     },
     {
-     "country": "DNK",
+     "country": "FIN",
      "sector": "maintenance_repair",
      "recent": 31,
-     "earlier": 39,
-     "change": -0.20253164556962022,
+     "earlier": 36,
+     "change": -0.136986301369863,
      "ci95": [
-      -0.5006825127880702,
-      0.27365011762140323
+      -0.4641949171314258,
+      0.3900440063685555
      ],
-     "share_change": -0.22621801874138325
+     "share_change": -0.1643261891213479
+    },
+    {
+     "country": "CZE",
+     "sector": "soldier_equipment",
+     "recent": 32,
+     "earlier": 38,
+     "change": -0.1558441558441559,
+     "ci95": [
+      -0.47075651415011577,
+      0.34644848406237916
+     ],
+     "share_change": -0.18277060260423827
+    },
+    {
+     "country": "FRA",
+     "sector": "ammunition_missiles",
+     "recent": 25,
+     "earlier": 30,
+     "change": -0.16393442622950816,
+     "ci95": [
+      -0.5058819444475542,
+      0.4146531092911845
+     ],
+     "share_change": -0.1912834088271108
     },
     {
      "country": "POL",
      "sector": "fuel",
-     "recent": 44,
-     "earlier": 56,
-     "change": -0.21238938053097345,
+     "recent": 45,
+     "earlier": 54,
+     "change": -0.1651376146788991,
      "ci95": [
-      -0.4682535911543433,
-      0.16659083649860484
+      -0.4367804069507638,
+      0.23751945249374118
      ],
-     "share_change": -0.23513255769597552
+     "share_change": -0.19128340882711092
     },
     {
-     "country": "SWE",
-     "sector": "surveillance_security",
-     "recent": 31,
-     "earlier": 42,
-     "change": -0.2588235294117647,
+     "country": "DNK",
+     "sector": "maintenance_repair",
+     "recent": 30,
+     "earlier": 37,
+     "change": -0.18666666666666665,
      "ci95": [
-      -0.5324864011636495,
-      0.17503012087981284
+      -0.49566925732867706,
+      0.3116612872085496
      ],
-     "share_change": -0.2814881602598558
+     "share_change": -0.21314061399394568
     },
     {
-     "country": "DEU",
-     "sector": "training_simulation",
-     "recent": 55,
-     "earlier": 78,
-     "change": -0.29299363057324845,
-     "ci95": [
-      -0.49865123947283085,
-      -0.002973487190045754
-     ],
-     "share_change": -0.3135805004963884
-    },
-    {
-     "country": "POL",
+     "country": "ESP",
      "sector": "construction_infra",
-     "recent": 67,
-     "earlier": 96,
-     "change": -0.30051813471502586,
+     "recent": 80,
+     "earlier": 101,
+     "change": -0.2068965517241379,
      "ci95": [
-      -0.48748068864304883,
-      -0.04535327933861122
+      -0.4080452856252492,
+      0.06260337892815837
      ],
-     "share_change": -0.3206006999231298
+     "share_change": -0.23131888363764985
     },
     {
-     "country": "CZE",
-     "sector": "surveillance_security",
-     "recent": 34,
-     "earlier": 55,
-     "change": -0.3783783783783784,
+     "country": "NLD",
+     "sector": "soldier_equipment",
+     "recent": 24,
+     "earlier": 33,
+     "change": -0.26865671641791045,
      "ci95": [
-      -0.5935756655561529,
-      -0.049236456285855934
+      -0.5656499884762167,
+      0.231410116841555
      ],
-     "share_change": -0.39821999580708156
+     "share_change": -0.2942109749763876
     },
     {
      "country": "SVN",
      "sector": "maintenance_repair",
-     "recent": 28,
-     "earlier": 48,
-     "change": -0.41237113402061853,
+     "recent": 32,
+     "earlier": 47,
+     "change": -0.3157894736842105,
      "ci95": [
-      -0.6300037395264532,
-      -0.06672655639744796
+      -0.5620594769689743,
+      0.06896717636738137
      ],
-     "share_change": -0.4321438685924667
+     "share_change": -0.3392613382757671
+    },
+    {
+     "country": "POL",
+     "sector": "construction_infra",
+     "recent": 68,
+     "earlier": 100,
+     "change": -0.31840796019900497,
+     "ci95": [
+      -0.4986334575097583,
+      -0.07339706711856775
+     ],
+     "share_change": -0.34008726160292246
+    },
+    {
+     "country": "SWE",
+     "sector": "surveillance_security",
+     "recent": 29,
+     "earlier": 43,
+     "change": -0.32183908045977017,
+     "ci95": [
+      -0.575077897417549,
+      0.08232127723318805
+     ],
+     "share_change": -0.3455037820275223
+    },
+    {
+     "country": "BEL",
+     "sector": "construction_infra",
+     "recent": 20,
+     "earlier": 30,
+     "change": -0.3278688524590164,
+     "ci95": [
+      -0.6159866042553164,
+      0.17641802213357738
+     ],
+     "share_change": -0.3530267270616886
     },
     {
      "country": "BEL",
      "sector": "maintenance_repair",
-     "recent": 21,
+     "recent": 24,
      "earlier": 38,
-     "change": -0.4415584415584416,
+     "change": -0.36363636363636365,
      "ci95": [
-      -0.6705396414377196,
-      -0.05343096342292164
+      -0.616541616871713,
+      0.056069434138490415
      ],
-     "share_change": -0.4620310334033896
+     "share_change": -0.38707795195317873
+    },
+    {
+     "country": "CZE",
+     "sector": "surveillance_security",
+     "recent": 32,
+     "earlier": 57,
+     "change": -0.4347826086956522,
+     "ci95": [
+      -0.6323694659020987,
+      -0.13100063840775522
+     ],
+     "share_change": -0.4551804017361588
+    },
+    {
+     "country": "DEU",
+     "sector": "training_simulation",
+     "recent": 45,
+     "earlier": 81,
+     "change": -0.44171779141104295,
+     "ci95": [
+      -0.6115583459862166,
+      -0.19761688478469852
+     ],
+     "share_change": -0.4608556058847405
     },
     {
      "country": "CZE",
@@ -3828,31 +3807,10 @@
       -0.6862838099281436,
       -0.21739523229549795
      ],
-     "share_change": -0.5221158790232707
+     "share_change": -0.5235924081090617
     }
    ],
    "drivers": [
-    {
-     "country": "LTU",
-     "sector": "surveillance_security",
-     "buyers": [
-      {
-       "buyer": "Valstyb\u0117s sienos apsaugos tarnyba prie Lietuvos Respublikos vidaus reikal\u0173 ministerijos",
-       "recent": 6,
-       "earlier": 1
-      },
-      {
-       "buyer": "Lietuvos oro uostai (PV)",
-       "recent": 2,
-       "earlier": 0
-      },
-      {
-       "buyer": "Lietuvos sveikatos moksl\u0173 universitetas (PV)",
-       "recent": 2,
-       "earlier": 0
-      }
-     ]
-    },
     {
      "country": "ITA",
      "sector": "naval",
@@ -3863,12 +3821,12 @@
        "earlier": 0
       },
       {
-       "buyer": "DIREZIONE DEGLI ARMAMENTI NAVALI (NAVARM)",
+       "buyer": "Ministero della Difesa Direzione Nazionale degli Armamenti Navali",
        "recent": 2,
        "earlier": 0
       },
       {
-       "buyer": "Ministero della Difesa Direzione Nazionale degli Armamenti Navali",
+       "buyer": "DIREZIONE DEGLI ARMAMENTI NAVALI (NAVARM)",
        "recent": 2,
        "earlier": 0
       }
@@ -3880,16 +3838,16 @@
      "buyers": [
       {
        "buyer": "FORSVARSMATERIELL",
-       "recent": 59,
-       "earlier": 20
+       "recent": 60,
+       "earlier": 16
       },
       {
-       "buyer": "Ringerike Kommune",
+       "buyer": "STATENS GRADERTE PLATTFORMTJENESTER",
        "recent": 2,
        "earlier": 0
       },
       {
-       "buyer": "STATENS GRADERTE PLATTFORMTJENESTER",
+       "buyer": "Ringerike Kommune",
        "recent": 2,
        "earlier": 0
       }
@@ -3900,61 +3858,19 @@
      "sector": "surveillance_security",
      "buyers": [
       {
+       "buyer": "Freistaat Bayern, vertreten durch das Logistikzentrum der Bayerischen Polizei (LZBP)",
+       "recent": 5,
+       "earlier": 0
+      },
+      {
        "buyer": "FraAlliance GmbH",
        "recent": 4,
        "earlier": 0
       },
       {
-       "buyer": "Freistaat Bayern, vertreten durch das Logistikzentrum der Bayerischen Polizei (LZBP)",
-       "recent": 4,
+       "buyer": "Fraport AG",
+       "recent": 3,
        "earlier": 0
-      },
-      {
-       "buyer": "Alfred-Wegener-Institut Helmholtz-Zentrum f\u00fcr Polar- und Meeresforschung",
-       "recent": 2,
-       "earlier": 0
-      }
-     ]
-    },
-    {
-     "country": "ROU",
-     "sector": "cyber_software",
-     "buyers": [
-      {
-       "buyer": "UM 02499 BUCURESTI",
-       "recent": 18,
-       "earlier": 4
-      },
-      {
-       "buyer": "Direc\u021bia General\u0103 de Protec\u021bie Intern\u0103",
-       "recent": 5,
-       "earlier": 0
-      },
-      {
-       "buyer": "Ministerul Ap\u0103r\u0103rii - Unitatea Militar\u0103 02499 Bucure\u0219ti",
-       "recent": 2,
-       "earlier": 0
-      }
-     ]
-    },
-    {
-     "country": "NOR",
-     "sector": "construction_infra",
-     "buyers": [
-      {
-       "buyer": "Forsvarsbygg",
-       "recent": 86,
-       "earlier": 54
-      },
-      {
-       "buyer": "Lillestr\u00f8m Kommune",
-       "recent": 2,
-       "earlier": 0
-      },
-      {
-       "buyer": "STATSBYGG",
-       "recent": 11,
-       "earlier": 9
       }
      ]
     },
@@ -3964,8 +3880,8 @@
      "buyers": [
       {
        "buyer": "Agencja Mienia Wojskowego",
-       "recent": 24,
-       "earlier": 13
+       "recent": 29,
+       "earlier": 14
       },
       {
        "buyer": "1 REGIONALNA BAZA LOGISTYCZNA",
@@ -3974,29 +3890,8 @@
       },
       {
        "buyer": "12 WOJSKOWY ODDZIA\u0141 GOSPODARCZY",
-       "recent": 7,
+       "recent": 8,
        "earlier": 1
-      }
-     ]
-    },
-    {
-     "country": "DEU",
-     "sector": "soldier_equipment",
-     "buyers": [
-      {
-       "buyer": "Bw Bekleidungsmanagement GmbH",
-       "recent": 41,
-       "earlier": 19
-      },
-      {
-       "buyer": "Landesamt f\u00fcr Zentrale Polizeiliche Dienste Nordrhein-Westfalen",
-       "recent": 10,
-       "earlier": 6
-      },
-      {
-       "buyer": "Gemeinde Ihlow",
-       "recent": 2,
-       "earlier": 0
       }
      ]
     }
@@ -4031,9 +3926,9 @@
     "raw_change": 0.3608247422680413,
     "control_change": 0.11022576361221792,
     "net_change": 0.22571893651654906,
-    "placebo_p": 0.47058823529411764,
-    "placebo_n": 16,
-    "min_p": 0.058823529411764705
+    "placebo_p": 0.4444444444444444,
+    "placebo_n": 17,
+    "min_p": 0.05555555555555555
    },
    {
     "id": "baltic_cables",
@@ -4063,9 +3958,9 @@
     "raw_change": 0.10852713178294593,
     "control_change": 0.30508474576271194,
     "net_change": -0.15060908084163893,
-    "placebo_p": 0.7058823529411765,
-    "placebo_n": 16,
-    "min_p": 0.058823529411764705
+    "placebo_p": 0.7222222222222222,
+    "placebo_n": 17,
+    "min_p": 0.05555555555555555
    },
    {
     "id": "rearm_europe",
@@ -4086,9 +3981,9 @@
     "raw_change": 0.05105503910284792,
     "control_change": 0.06980923981863496,
     "net_change": -0.017530415720625525,
-    "placebo_p": 0.7,
-    "placebo_n": 9,
-    "min_p": 0.1
+    "placebo_p": 0.7272727272727273,
+    "placebo_n": 10,
+    "min_p": 0.09090909090909091
    },
    {
     "id": "germany_debt_brake",
@@ -4111,9 +4006,9 @@
     "raw_change": 0.02753737214791485,
     "control_change": 0.05642235123367212,
     "net_change": -0.027342264248788273,
-    "placebo_p": 0.5,
-    "placebo_n": 9,
-    "min_p": 0.1
+    "placebo_p": 0.5454545454545454,
+    "placebo_n": 10,
+    "min_p": 0.09090909090909091
    },
    {
     "id": "safe_adopted",
@@ -4134,9 +4029,9 @@
     "raw_change": 0.19409282700421926,
     "control_change": 0.057449310479991356,
     "net_change": 0.12921992115367065,
-    "placebo_p": 0.7,
-    "placebo_n": 9,
-    "min_p": 0.1
+    "placebo_p": 0.7272727272727273,
+    "placebo_n": 10,
+    "min_p": 0.09090909090909091
    },
    {
     "id": "safe_adopted",
@@ -4157,9 +4052,9 @@
     "raw_change": -0.16666666666666674,
     "control_change": 0.057449310479991356,
     "net_change": -0.21194016103233226,
-    "placebo_p": 1.0,
-    "placebo_n": 9,
-    "min_p": 0.1
+    "placebo_p": 0.9090909090909091,
+    "placebo_n": 10,
+    "min_p": 0.09090909090909091
    },
    {
     "id": "safe_adopted",
@@ -4180,9 +4075,9 @@
     "raw_change": 0.6707317073170731,
     "control_change": 0.057449310479991356,
     "net_change": 0.579963872271763,
-    "placebo_p": 0.2,
-    "placebo_n": 9,
-    "min_p": 0.1
+    "placebo_p": 0.18181818181818182,
+    "placebo_n": 10,
+    "min_p": 0.09090909090909091
    },
    {
     "id": "nato_hague",
@@ -4203,9 +4098,9 @@
     "raw_change": 0.06290608387477858,
     "control_change": 0.05805465442869351,
     "net_change": 0.004585235201015836,
-    "placebo_p": 0.5,
-    "placebo_n": 9,
-    "min_p": 0.1
+    "placebo_p": 0.45454545454545453,
+    "placebo_n": 10,
+    "min_p": 0.09090909090909091
    },
    {
     "id": "poland_drones",
@@ -4233,9 +4128,9 @@
     "raw_change": 3.5555555555555554,
     "control_change": 0.1351351351351351,
     "net_change": 3.0132275132275135,
-    "placebo_p": 0.0625,
-    "placebo_n": 15,
-    "min_p": 0.0625
+    "placebo_p": 0.058823529411764705,
+    "placebo_n": 16,
+    "min_p": 0.058823529411764705
    },
    {
     "id": "poland_drones",
@@ -4263,9 +4158,9 @@
     "raw_change": -0.1428571428571429,
     "control_change": -0.11111111111111105,
     "net_change": -0.03571428571428581,
-    "placebo_p": 0.75,
-    "placebo_n": 15,
-    "min_p": 0.0625
+    "placebo_p": 0.7647058823529411,
+    "placebo_n": 16,
+    "min_p": 0.058823529411764705
    },
    {
     "id": "airport_drones",
@@ -4294,8 +4189,8 @@
     "control_change": 0.9710144927536233,
     "net_change": -0.3382352941176471,
     "placebo_p": 1.0,
-    "placebo_n": 15,
-    "min_p": 0.0625
+    "placebo_n": 16,
+    "min_p": 0.058823529411764705
    },
    {
     "id": "airport_drones",
@@ -4323,9 +4218,9 @@
     "raw_change": 0.2857142857142858,
     "control_change": -0.23076923076923084,
     "net_change": 0.6714285714285717,
-    "placebo_p": 0.4375,
-    "placebo_n": 15,
-    "min_p": 0.0625
+    "placebo_p": 0.4117647058823529,
+    "placebo_n": 16,
+    "min_p": 0.058823529411764705
    },
    {
     "id": "poland_rail_sabotage",
@@ -4348,9 +4243,9 @@
     "raw_change": -0.08823529411764708,
     "control_change": 0.11605723370429266,
     "net_change": -0.1830484330484331,
-    "placebo_p": 0.8125,
-    "placebo_n": 15,
-    "min_p": 0.0625
+    "placebo_p": 0.8235294117647058,
+    "placebo_n": 16,
+    "min_p": 0.058823529411764705
    },
    {
     "id": "poland_rail_sabotage",
@@ -4373,9 +4268,9 @@
     "raw_change": -0.33333333333333326,
     "control_change": 0.05378973105134466,
     "net_change": -0.36736272235112133,
-    "placebo_p": 0.8125,
-    "placebo_n": 15,
-    "min_p": 0.0625
+    "placebo_p": 0.8235294117647058,
+    "placebo_n": 16,
+    "min_p": 0.058823529411764705
    },
    {
     "id": "leipzig_drone",
@@ -4394,759 +4289,71 @@
     "before_months": 12,
     "before_per_month": 0.9166666666666666,
     "status": "too early",
-    "after_months_available": 2,
-    "after_per_month_so_far": 2.5
+    "after_months_available": 3,
+    "after_per_month_so_far": 2.0
    }
   ],
   "forecast": {
    "all": {
-    "growth_per_year": 0.029845239903561582,
+    "growth_per_year": 0.027772131575998893,
     "model": "poisson_trend_season",
     "backtest_mape": {
-     "seasonal_naive": 0.07229619808598103,
-     "mean12": 0.11672867235707364,
-     "poisson_trend_season": 0.04891349962658528
+     "seasonal_naive": 0.06747672178365066,
+     "mean12": 0.10482881932691442,
+     "poisson_trend_season": 0.04764703780916327
     },
-    "skill_vs_naive": 0.3234291578042179,
+    "skill_vs_naive": 0.2938744421826972,
     "months": [
-     "2026-11",
      "2026-12",
      "2027-01",
      "2027-02",
      "2027-03",
-     "2027-04"
+     "2027-04",
+     "2027-05"
     ],
     "mean": [
-     546.0056872588647,
-     537.1235280630592,
-     434.3644196567256,
-     554.523714565485,
-     677.1620496623093,
-     641.112440366213
+     535.5098617184472,
+     432.6336818972236,
+     552.3143379057292,
+     674.464197071873,
+     638.5584774450257,
+     634.3342831244395
     ],
     "lo80": [
-     489.12935748698624,
-     481.1724352022525,
-     389.1175393584739,
-     496.76007877939736,
-     606.6234216876621,
-     574.3290287094868
+     513.9680641564225,
+     415.23025413580666,
+     530.096551627081,
+     647.3327243674642,
+     612.8713735539909,
+     608.8171046548053
     ],
     "hi80": [
-     602.8820170307431,
-     593.074620923866,
-     479.6112999549773,
-     612.2873503515725,
-     747.7006776369565,
-     707.8958520229393
+     557.0516592804719,
+     450.0371096586406,
+     574.5321241843774,
+     701.5956697762819,
+     664.2455813360606,
+     659.8514615940736
     ],
-    "change_vs_last_year": 0.0048286424341010825
+    "change_vs_last_year": 0.007207330572970738
    },
    "sector": {
     "drones_counter_uas": {
      "growth_per_year": 0.0,
      "model": "mean12",
      "backtest_mape": {
-      "seasonal_naive": 0.5605947429476843,
-      "mean12": 0.2988100936221851,
-      "poisson_trend_season": 0.7849262343791819
+      "seasonal_naive": 0.6504003032189308,
+      "mean12": 0.3407534485455238,
+      "poisson_trend_season": 0.917421784271279
      },
-     "skill_vs_naive": 0.46697663975405745,
+     "skill_vs_naive": 0.476086577975006,
      "months": [
-      "2026-11",
       "2026-12",
       "2027-01",
       "2027-02",
       "2027-03",
-      "2027-04"
-     ],
-     "mean": [
-      10.166666666666666,
-      10.166666666666666,
-      10.166666666666666,
-      10.166666666666666,
-      10.166666666666666,
-      10.166666666666666
-     ],
-     "lo80": [
-      5.38235294117647,
-      5.38235294117647,
-      5.38235294117647,
-      5.38235294117647,
-      5.38235294117647,
-      5.38235294117647
-     ],
-     "hi80": [
-      14.950980392156863,
-      14.950980392156863,
-      14.950980392156863,
-      14.950980392156863,
-      14.950980392156863,
-      14.950980392156863
-     ],
-     "change_vs_last_year": -0.12857142857142867
-    },
-    "radar_air_defence": {
-     "growth_per_year": 0.0,
-     "model": "mean12",
-     "backtest_mape": {
-      "seasonal_naive": 1.0264550264550263,
-      "mean12": 0.7391038359788358,
-      "poisson_trend_season": 0.912751355829834
-     },
-     "skill_vs_naive": 0.279945231958763,
-     "months": [
-      "2026-11",
-      "2026-12",
-      "2027-01",
-      "2027-02",
-      "2027-03",
-      "2027-04"
-     ],
-     "mean": [
-      3.75,
-      3.75,
-      3.75,
-      3.75,
-      3.75,
-      3.75
-     ],
-     "lo80": [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0
-     ],
-     "hi80": [
-      8.4375,
-      8.4375,
-      8.4375,
-      8.4375,
-      8.4375,
-      8.4375
-     ],
-     "change_vs_last_year": 0.125
-    },
-    "ammunition_missiles": {
-     "growth_per_year": 0.12193121344007363,
-     "model": "poisson_trend_season",
-     "backtest_mape": {
-      "seasonal_naive": 0.2224204152935595,
-      "mean12": 0.22447422482884283,
-      "poisson_trend_season": 0.1759787317546827
-     },
-     "skill_vs_naive": 0.20880135250885656,
-     "months": [
-      "2026-11",
-      "2026-12",
-      "2027-01",
-      "2027-02",
-      "2027-03",
-      "2027-04"
-     ],
-     "mean": [
-      23.727543161186073,
-      16.016577153081954,
-      19.220670131395007,
-      24.22832339158108,
-      28.822996514026176,
-      35.924046590001396
-     ],
-     "lo80": [
-      16.939865904274786,
-      11.434756113414528,
-      13.722262452723971,
-      17.29738922191351,
-      20.577676019390136,
-      25.647346960431108
-     ],
-     "hi80": [
-      30.51522041809736,
-      20.59839819274938,
-      24.719077810066043,
-      31.159257561248648,
-      37.06831700866222,
-      46.200746219571684
-     ],
-     "change_vs_last_year": 0.08779527162699763
-    },
-    "weapons_firearms": {
-     "growth_per_year": 0.041056122774447035,
-     "model": "poisson_trend_season",
-     "backtest_mape": {
-      "seasonal_naive": 0.5775132275132274,
-      "mean12": 0.4365685626102293,
-      "poisson_trend_season": 0.3599285420317851
-     },
-     "skill_vs_naive": 0.37676138851115537,
-     "months": [
-      "2026-11",
-      "2026-12",
-      "2027-01",
-      "2027-02",
-      "2027-03",
-      "2027-04"
-     ],
-     "mean": [
-      6.9015787020699335,
-      5.309585270889106,
-      3.2540583627036757,
-      1.4452203957189667,
-      4.332661398154089,
-      5.415587371779948
-     ],
-     "lo80": [
-      2.6805191636921095,
-      2.0622013722174883,
-      1.263850805379309,
-      0.5613122929861692,
-      1.6827717843828773,
-      2.103371758747212
-     ],
-     "hi80": [
-      11.122638240447758,
-      8.556969169560723,
-      5.244265920028043,
-      2.329128498451764,
-      6.982551011925301,
-      8.727802984812683
-     ],
-     "change_vs_last_year": -0.04790387495300996
-    },
-    "land_vehicles": {
-     "growth_per_year": -0.06954083431144686,
-     "model": "poisson_trend_season",
-     "backtest_mape": {
-      "seasonal_naive": 0.12968262773621722,
-      "mean12": 0.1559555184478188,
-      "poisson_trend_season": 0.10488736780845537
-     },
-     "skill_vs_naive": 0.19119954893416413,
-     "months": [
-      "2026-11",
-      "2026-12",
-      "2027-01",
-      "2027-02",
-      "2027-03",
-      "2027-04"
-     ],
-     "mean": [
-      34.08409452863792,
-      30.944314521848796,
-      27.37070164160006,
-      26.215594559040717,
-      34.281843954482916,
-      36.87462464458851
-     ],
-     "lo80": [
-      27.936768535714158,
-      25.363271762049504,
-      22.43418717721851,
-      21.487412452946145,
-      28.09885234677918,
-      30.224005295832562
-     ],
-     "hi80": [
-      40.23142052156168,
-      36.52535728164809,
-      32.30721610598161,
-      30.943776665135292,
-      40.46483556218666,
-      43.52524399334446
-     ],
-     "change_vs_last_year": -0.10061055047299095
-    },
-    "naval": {
-     "growth_per_year": 0.0,
-     "model": "mean12",
-     "backtest_mape": {
-      "seasonal_naive": 0.20543819133000418,
-      "mean12": 0.19913225210191585,
-      "poisson_trend_season": 0.23339138460848524
-     },
-     "skill_vs_naive": 0.030695067880337934,
-     "months": [
-      "2026-11",
-      "2026-12",
-      "2027-01",
-      "2027-02",
-      "2027-03",
-      "2027-04"
-     ],
-     "mean": [
-      19.166666666666668,
-      19.166666666666668,
-      19.166666666666668,
-      19.166666666666668,
-      19.166666666666668,
-      19.166666666666668
-     ],
-     "lo80": [
-      13.709490740740744,
-      13.709490740740744,
-      13.709490740740744,
-      13.709490740740744,
-      13.709490740740744,
-      13.709490740740744
-     ],
-     "hi80": [
-      24.62384259259259,
-      24.62384259259259,
-      24.62384259259259,
-      24.62384259259259,
-      24.62384259259259,
-      24.62384259259259
-     ],
-     "change_vs_last_year": -0.008620689655172264
-    },
-    "military_aircraft": {
-     "growth_per_year": 0.0,
-     "model": "mean12",
-     "backtest_mape": {
-      "seasonal_naive": 0.5199535032868366,
-      "mean12": 0.25097143725615945,
-      "poisson_trend_season": 0.37120793007761504
-     },
-     "skill_vs_naive": 0.5173194609332039,
-     "months": [
-      "2026-11",
-      "2026-12",
-      "2027-01",
-      "2027-02",
-      "2027-03",
-      "2027-04"
-     ],
-     "mean": [
-      8.583333333333334,
-      8.583333333333334,
-      8.583333333333334,
-      8.583333333333334,
-      8.583333333333334,
-      8.583333333333334
-     ],
-     "lo80": [
-      5.722222222222221,
-      5.722222222222221,
-      5.722222222222221,
-      5.722222222222221,
-      5.722222222222221,
-      5.722222222222221
-     ],
-     "hi80": [
-      11.444444444444446,
-      11.444444444444446,
-      11.444444444444446,
-      11.444444444444446,
-      11.444444444444446,
-      11.444444444444446
-     ],
-     "change_vs_last_year": 0.051020408163265474
-    },
-    "space": {
-     "growth_per_year": 0.0,
-     "model": "mean12",
-     "backtest_mape": {
-      "seasonal_naive": 0.5967592592592593,
-      "mean12": 0.5614583333333334,
-      "poisson_trend_season": 0.6079888307554465
-     },
-     "skill_vs_naive": 0.05915438324282385,
-     "months": [
-      "2026-11",
-      "2026-12",
-      "2027-01",
-      "2027-02",
-      "2027-03",
-      "2027-04"
-     ],
-     "mean": [
-      2.8333333333333335,
-      2.8333333333333335,
-      2.8333333333333335,
-      2.8333333333333335,
-      2.8333333333333335,
-      2.8333333333333335
-     ],
-     "lo80": [
-      0.9444444444444443,
-      0.9444444444444443,
-      0.9444444444444443,
-      0.9444444444444443,
-      0.9444444444444443,
-      0.9444444444444443
-     ],
-     "hi80": [
-      4.722222222222222,
-      4.722222222222222,
-      4.722222222222222,
-      4.722222222222222,
-      4.722222222222222,
-      4.722222222222222
-     ],
-     "change_vs_last_year": 0.0
-    },
-    "c4isr_comms": {
-     "growth_per_year": 0.0,
-     "model": "mean12",
-     "backtest_mape": {
-      "seasonal_naive": 0.35824684574684573,
-      "mean12": 0.24564523696468143,
-      "poisson_trend_season": 0.3723248927661758
-     },
-     "skill_vs_naive": 0.31431291055032473,
-     "months": [
-      "2026-11",
-      "2026-12",
-      "2027-01",
-      "2027-02",
-      "2027-03",
-      "2027-04"
-     ],
-     "mean": [
-      11.083333333333334,
-      11.083333333333334,
-      11.083333333333334,
-      11.083333333333334,
-      11.083333333333334,
-      11.083333333333334
-     ],
-     "lo80": [
-      7.286265432098766,
-      7.286265432098766,
-      7.286265432098766,
-      7.286265432098766,
-      7.286265432098766,
-      7.286265432098766
-     ],
-     "hi80": [
-      14.880401234567902,
-      14.880401234567902,
-      14.880401234567902,
-      14.880401234567902,
-      14.880401234567902,
-      14.880401234567902
-     ],
-     "change_vs_last_year": 0.0390625
-    },
-    "surveillance_security": {
-     "growth_per_year": 0.0,
-     "model": "mean12",
-     "backtest_mape": {
-      "seasonal_naive": 0.18953086928397866,
-      "mean12": 0.1334231449065474,
-      "poisson_trend_season": 0.20992299104001239
-     },
-     "skill_vs_naive": 0.29603475459907125,
-     "months": [
-      "2026-11",
-      "2026-12",
-      "2027-01",
-      "2027-02",
-      "2027-03",
-      "2027-04"
-     ],
-     "mean": [
-      64.41666666666667,
-      64.41666666666667,
-      64.41666666666667,
-      64.41666666666667,
-      64.41666666666667,
-      64.41666666666667
-     ],
-     "lo80": [
-      48.44031084656085,
-      48.44031084656085,
-      48.44031084656085,
-      48.44031084656085,
-      48.44031084656085,
-      48.44031084656085
-     ],
-     "hi80": [
-      80.3930224867725,
-      80.3930224867725,
-      80.3930224867725,
-      80.3930224867725,
-      80.3930224867725,
-      80.3930224867725
-     ],
-     "change_vs_last_year": 0.09801136363636376
-    },
-    "soldier_equipment": {
-     "growth_per_year": 0.0,
-     "model": "seasonal_naive",
-     "backtest_mape": {
-      "seasonal_naive": 0.17314768317401963,
-      "mean12": 0.1898391268007135,
-      "poisson_trend_season": 0.18279764997770886
-     },
-     "skill_vs_naive": 0.0,
-     "months": [
-      "2026-11",
-      "2026-12",
-      "2027-01",
-      "2027-02",
-      "2027-03",
-      "2027-04"
-     ],
-     "mean": [
-      65.0,
-      43.0,
-      30.0,
-      42.0,
-      51.0,
-      58.0
-     ],
-     "lo80": [
-      48.0,
-      31.753846153846155,
-      22.153846153846153,
-      31.01538461538462,
-      37.66153846153846,
-      42.830769230769235
-     ],
-     "hi80": [
-      82.0,
-      54.246153846153845,
-      37.84615384615385,
-      52.98461538461538,
-      64.33846153846153,
-      73.16923076923077
-     ],
-     "change_vs_last_year": 0.0
-    },
-    "medical_cbrn": {
-     "growth_per_year": 0.0,
-     "model": "mean12",
-     "backtest_mape": {
-      "seasonal_naive": 0.7103821738690159,
-      "mean12": 0.5094042120769093,
-      "poisson_trend_season": 0.6061693412378177
-     },
-     "skill_vs_naive": 0.2829152661552625,
-     "months": [
-      "2026-11",
-      "2026-12",
-      "2027-01",
-      "2027-02",
-      "2027-03",
-      "2027-04"
-     ],
-     "mean": [
-      12.0,
-      12.0,
-      12.0,
-      12.0,
-      12.0,
-      12.0
-     ],
-     "lo80": [
-      3.3333333333333335,
-      3.3333333333333335,
-      3.3333333333333335,
-      3.3333333333333335,
-      3.3333333333333335,
-      3.3333333333333335
-     ],
-     "hi80": [
-      20.666666666666668,
-      20.666666666666668,
-      20.666666666666668,
-      20.666666666666668,
-      20.666666666666668,
-      20.666666666666668
-     ],
-     "change_vs_last_year": 0.1428571428571428
-    },
-    "cyber_software": {
-     "growth_per_year": 0.0,
-     "model": "mean12",
-     "backtest_mape": {
-      "seasonal_naive": 0.15792705459639153,
-      "mean12": 0.12971109656434632,
-      "poisson_trend_season": 0.14122345456739419
-     },
-     "skill_vs_naive": 0.17866449864562928,
-     "months": [
-      "2026-11",
-      "2026-12",
-      "2027-01",
-      "2027-02",
-      "2027-03",
-      "2027-04"
-     ],
-     "mean": [
-      61.75,
-      61.75,
-      61.75,
-      61.75,
-      61.75,
-      61.75
-     ],
-     "lo80": [
-      51.14328231292517,
-      51.14328231292517,
-      51.14328231292517,
-      51.14328231292517,
-      51.14328231292517,
-      51.14328231292517
-     ],
-     "hi80": [
-      72.35671768707483,
-      72.35671768707483,
-      72.35671768707483,
-      72.35671768707483,
-      72.35671768707483,
-      72.35671768707483
-     ],
-     "change_vs_last_year": 0.1227272727272728
-    },
-    "training_simulation": {
-     "growth_per_year": 0.0,
-     "model": "seasonal_naive",
-     "backtest_mape": {
-      "seasonal_naive": 0.3309266804364843,
-      "mean12": 0.3563245324785357,
-      "poisson_trend_season": 0.6722329600074963
-     },
-     "skill_vs_naive": 0.0,
-     "months": [
-      "2026-11",
-      "2026-12",
-      "2027-01",
-      "2027-02",
-      "2027-03",
-      "2027-04"
-     ],
-     "mean": [
-      23.0,
-      16.0,
-      17.0,
-      16.0,
-      15.0,
-      12.0
-     ],
-     "lo80": [
-      6.900000000000001,
-      4.800000000000001,
-      5.1000000000000005,
-      4.800000000000001,
-      4.500000000000001,
-      3.6000000000000005
-     ],
-     "hi80": [
-      39.1,
-      27.2,
-      28.9,
-      27.2,
-      25.5,
-      20.4
-     ],
-     "change_vs_last_year": 0.0
-    },
-    "maintenance_repair": {
-     "growth_per_year": 0.0,
-     "model": "mean12",
-     "backtest_mape": {
-      "seasonal_naive": 0.1660404406031889,
-      "mean12": 0.11263536993658649,
-      "poisson_trend_season": 0.14002767138717054
-     },
-     "skill_vs_naive": 0.321638936108537,
-     "months": [
-      "2026-11",
-      "2026-12",
-      "2027-01",
-      "2027-02",
-      "2027-03",
-      "2027-04"
-     ],
-     "mean": [
-      104.16666666666667,
-      104.16666666666667,
-      104.16666666666667,
-      104.16666666666667,
-      104.16666666666667,
-      104.16666666666667
-     ],
-     "lo80": [
-      84.21136653895275,
-      84.21136653895275,
-      84.21136653895275,
-      84.21136653895275,
-      84.21136653895275,
-      84.21136653895275
-     ],
-     "hi80": [
-      124.1219667943806,
-      124.1219667943806,
-      124.1219667943806,
-      124.1219667943806,
-      124.1219667943806,
-      124.1219667943806
-     ],
-     "change_vs_last_year": 0.0347682119205297
-    },
-    "construction_infra": {
-     "growth_per_year": 0.0,
-     "model": "seasonal_naive",
-     "backtest_mape": {
-      "seasonal_naive": 0.13958541188853893,
-      "mean12": 0.20154426266861214,
-      "poisson_trend_season": 0.21649531859800775
-     },
-     "skill_vs_naive": 0.0,
-     "months": [
-      "2026-11",
-      "2026-12",
-      "2027-01",
-      "2027-02",
-      "2027-03",
-      "2027-04"
-     ],
-     "mean": [
-      70.0,
-      90.0,
-      57.0,
-      66.0,
-      113.0,
-      66.0
-     ],
-     "lo80": [
-      56.21212121212121,
-      72.27272727272727,
-      45.77272727272727,
-      53.0,
-      90.74242424242424,
-      53.0
-     ],
-     "hi80": [
-      83.7878787878788,
-      107.72727272727273,
-      68.22727272727273,
-      79.0,
-      135.25757575757575,
-      79.0
-     ],
-     "change_vs_last_year": 0.0
-    },
-    "fuel": {
-     "growth_per_year": 0.0,
-     "model": "mean12",
-     "backtest_mape": {
-      "seasonal_naive": 0.42219747844747846,
-      "mean12": 0.38356670335837,
-      "poisson_trend_season": 0.38779386155310036
-     },
-     "skill_vs_naive": 0.09149930319613253,
-     "months": [
-      "2026-11",
-      "2026-12",
-      "2027-01",
-      "2027-02",
-      "2027-03",
-      "2027-04"
+      "2027-04",
+      "2027-05"
      ],
      "mean": [
       9.666666666666666,
@@ -5157,409 +4364,1097 @@
       9.666666666666666
      ],
      "lo80": [
-      3.8935185185185173,
-      3.8935185185185173,
-      3.8935185185185173,
-      3.8935185185185173,
-      3.8935185185185173,
-      3.8935185185185173
+      4.948412698412699,
+      4.948412698412699,
+      4.948412698412699,
+      4.948412698412699,
+      4.948412698412699,
+      4.948412698412699
      ],
      "hi80": [
-      15.439814814814815,
-      15.439814814814815,
-      15.439814814814815,
-      15.439814814814815,
-      15.439814814814815,
-      15.439814814814815
+      14.384920634920634,
+      14.384920634920634,
+      14.384920634920634,
+      14.384920634920634,
+      14.384920634920634,
+      14.384920634920634
      ],
-     "change_vs_last_year": 0.09433962264150919
+     "change_vs_last_year": -0.12121212121212133
+    },
+    "radar_air_defence": {
+     "growth_per_year": 0.0,
+     "model": "mean12",
+     "backtest_mape": {
+      "seasonal_naive": 0.9074074074074076,
+      "mean12": 0.6680555555555555,
+      "poisson_trend_season": 0.8000086611084447
+     },
+     "skill_vs_naive": 0.26377551020408174,
+     "months": [
+      "2026-12",
+      "2027-01",
+      "2027-02",
+      "2027-03",
+      "2027-04",
+      "2027-05"
+     ],
+     "mean": [
+      3.5833333333333335,
+      3.5833333333333335,
+      3.5833333333333335,
+      3.5833333333333335,
+      3.5833333333333335,
+      3.5833333333333335
+     ],
+     "lo80": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "hi80": [
+      7.9131944444444455,
+      7.9131944444444455,
+      7.9131944444444455,
+      7.9131944444444455,
+      7.9131944444444455,
+      7.9131944444444455
+     ],
+     "change_vs_last_year": 0.13157894736842102
+    },
+    "ammunition_missiles": {
+     "growth_per_year": 0.1080865835880187,
+     "model": "poisson_trend_season",
+     "backtest_mape": {
+      "seasonal_naive": 0.22532215082460105,
+      "mean12": 0.21394337822756737,
+      "poisson_trend_season": 0.1726481861870039
+     },
+     "skill_vs_naive": 0.23377179937626502,
+     "months": [
+      "2026-12",
+      "2027-01",
+      "2027-02",
+      "2027-03",
+      "2027-04",
+      "2027-05"
+     ],
+     "mean": [
+      15.725671406683823,
+      18.762432314984746,
+      23.655020306608147,
+      28.141450891929153,
+      35.07468768905424,
+      33.85205956797011
+     ],
+     "lo80": [
+      11.227069025826443,
+      13.395111550098893,
+      16.88808947621396,
+      20.091098400816666,
+      25.040961976157504,
+      24.168087937692356
+     ],
+     "hi80": [
+      20.2242737875412,
+      24.1297530798706,
+      30.421951137002335,
+      36.19180338304164,
+      45.10841340195097,
+      43.53603119824786
+     ],
+     "change_vs_last_year": 0.09303748012133961
+    },
+    "weapons_firearms": {
+     "growth_per_year": 0.021185605532178187,
+     "model": "poisson_trend_season",
+     "backtest_mape": {
+      "seasonal_naive": 0.5704365079365079,
+      "mean12": 0.3618882275132275,
+      "poisson_trend_season": 0.3135681559842209
+     },
+     "skill_vs_naive": 0.4503013891615745,
+     "months": [
+      "2026-12",
+      "2027-01",
+      "2027-02",
+      "2027-03",
+      "2027-04",
+      "2027-05"
+     ],
+     "mean": [
+      5.159233148497253,
+      3.1320230783755614,
+      1.39100270332521,
+      4.170301435020196,
+      5.21243998354562,
+      4.517433788295326
+     ],
+     "lo80": [
+      2.505807716149213,
+      1.5212042896795386,
+      0.6756014327811457,
+      2.0254896830133644,
+      2.531649947732585,
+      2.1940897257571623
+     ],
+     "hi80": [
+      7.812658580845293,
+      4.742841867071584,
+      2.106403973869274,
+      6.315113187027028,
+      7.893230019358654,
+      6.84077785083349
+     ],
+     "change_vs_last_year": -0.15777020939074404
+    },
+    "land_vehicles": {
+     "growth_per_year": -0.07528191417980845,
+     "model": "poisson_trend_season",
+     "backtest_mape": {
+      "seasonal_naive": 0.15211612143030157,
+      "mean12": 0.155035342211231,
+      "poisson_trend_season": 0.13695004654093282
+     },
+     "skill_vs_naive": 0.09970064150181301,
+     "months": [
+      "2026-12",
+      "2027-01",
+      "2027-02",
+      "2027-03",
+      "2027-04",
+      "2027-05"
+     ],
+     "mean": [
+      30.654799547888462,
+      27.025554569367774,
+      25.885401162715024,
+      33.849936320227485,
+      36.4096793752417,
+      28.445000506451702
+     ],
+     "lo80": [
+      24.54383376491271,
+      21.638070662276743,
+      20.725204289242132,
+      27.102027162130682,
+      29.151491159604,
+      22.774553223959924
+     ],
+     "hi80": [
+      36.76576533086421,
+      32.4130384764588,
+      31.045598036187915,
+      40.59784547832429,
+      43.6678675908794,
+      34.11544778894348
+     ],
+     "change_vs_last_year": -0.13204585008622793
+    },
+    "naval": {
+     "growth_per_year": 0.0,
+     "model": "mean12",
+     "backtest_mape": {
+      "seasonal_naive": 0.24209340651226613,
+      "mean12": 0.2281155363772932,
+      "poisson_trend_season": 0.30179719802528837
+     },
+     "skill_vs_naive": 0.05773750857714788,
+     "months": [
+      "2026-12",
+      "2027-01",
+      "2027-02",
+      "2027-03",
+      "2027-04",
+      "2027-05"
+     ],
+     "mean": [
+      18.5,
+      18.5,
+      18.5,
+      18.5,
+      18.5,
+      18.5
+     ],
+     "lo80": [
+      12.975694444444443,
+      12.975694444444443,
+      12.975694444444443,
+      12.975694444444443,
+      12.975694444444443,
+      12.975694444444443
+     ],
+     "hi80": [
+      24.024305555555557,
+      24.024305555555557,
+      24.024305555555557,
+      24.024305555555557,
+      24.024305555555557,
+      24.024305555555557
+     ],
+     "change_vs_last_year": -0.05128205128205132
+    },
+    "military_aircraft": {
+     "growth_per_year": 0.0,
+     "model": "mean12",
+     "backtest_mape": {
+      "seasonal_naive": 0.5101521164021166,
+      "mean12": 0.22696174710063596,
+      "poisson_trend_season": 0.4190430106500221
+     },
+     "skill_vs_naive": 0.5551096627780365,
+     "months": [
+      "2026-12",
+      "2027-01",
+      "2027-02",
+      "2027-03",
+      "2027-04",
+      "2027-05"
+     ],
+     "mean": [
+      8.833333333333334,
+      8.833333333333334,
+      8.833333333333334,
+      8.833333333333334,
+      8.833333333333334,
+      8.833333333333334
+     ],
+     "lo80": [
+      5.888888888888888,
+      5.888888888888888,
+      5.888888888888888,
+      5.888888888888888,
+      5.888888888888888,
+      5.888888888888888
+     ],
+     "hi80": [
+      11.77777777777778,
+      11.77777777777778,
+      11.77777777777778,
+      11.77777777777778,
+      11.77777777777778,
+      11.77777777777778
+     ],
+     "change_vs_last_year": 2.220446049250313e-16
+    },
+    "space": {
+     "growth_per_year": 0.0,
+     "model": "seasonal_naive",
+     "backtest_mape": {
+      "seasonal_naive": 0.5972222222222222,
+      "mean12": 0.6213348765432098,
+      "poisson_trend_season": 0.6264641559556332
+     },
+     "skill_vs_naive": 0.0,
+     "months": [
+      "2026-12",
+      "2027-01",
+      "2027-02",
+      "2027-03",
+      "2027-04",
+      "2027-05"
+     ],
+     "mean": [
+      3.0,
+      3.0,
+      1.0,
+      4.0,
+      4.0,
+      2.0
+     ],
+     "lo80": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "hi80": [
+      6.0,
+      6.0,
+      2.0,
+      8.0,
+      8.0,
+      4.0
+     ],
+     "change_vs_last_year": 0.0
+    },
+    "c4isr_comms": {
+     "growth_per_year": 0.0,
+     "model": "mean12",
+     "backtest_mape": {
+      "seasonal_naive": 0.38033170533170535,
+      "mean12": 0.24749511034233254,
+      "poisson_trend_season": 0.43281064652949913
+     },
+     "skill_vs_naive": 0.3492651102371802,
+     "months": [
+      "2026-12",
+      "2027-01",
+      "2027-02",
+      "2027-03",
+      "2027-04",
+      "2027-05"
+     ],
+     "mean": [
+      10.833333333333334,
+      10.833333333333334,
+      10.833333333333334,
+      10.833333333333334,
+      10.833333333333334,
+      10.833333333333334
+     ],
+     "lo80": [
+      7.422839506172839,
+      7.422839506172839,
+      7.422839506172839,
+      7.422839506172839,
+      7.422839506172839,
+      7.422839506172839
+     ],
+     "hi80": [
+      14.24382716049383,
+      14.24382716049383,
+      14.24382716049383,
+      14.24382716049383,
+      14.24382716049383,
+      14.24382716049383
+     ],
+     "change_vs_last_year": -0.09722222222222221
+    },
+    "surveillance_security": {
+     "growth_per_year": 0.0,
+     "model": "mean12",
+     "backtest_mape": {
+      "seasonal_naive": 0.18329756463928643,
+      "mean12": 0.12473724413306367,
+      "poisson_trend_season": 0.2170546090840503
+     },
+     "skill_vs_naive": 0.31948226165178106,
+     "months": [
+      "2026-12",
+      "2027-01",
+      "2027-02",
+      "2027-03",
+      "2027-04",
+      "2027-05"
+     ],
+     "mean": [
+      64.41666666666667,
+      64.41666666666667,
+      64.41666666666667,
+      64.41666666666667,
+      64.41666666666667,
+      64.41666666666667
+     ],
+     "lo80": [
+      49.62178184281843,
+      49.62178184281843,
+      49.62178184281843,
+      49.62178184281843,
+      49.62178184281843,
+      49.62178184281843
+     ],
+     "hi80": [
+      79.21155149051492,
+      79.21155149051492,
+      79.21155149051492,
+      79.21155149051492,
+      79.21155149051492,
+      79.21155149051492
+     ],
+     "change_vs_last_year": 0.027925531914893664
+    },
+    "soldier_equipment": {
+     "growth_per_year": 0.0,
+     "model": "mean12",
+     "backtest_mape": {
+      "seasonal_naive": 0.17458112333010406,
+      "mean12": 0.173110458334304,
+      "poisson_trend_season": 0.18152456623412444
+     },
+     "skill_vs_naive": 0.008423963414528335,
+     "months": [
+      "2026-12",
+      "2027-01",
+      "2027-02",
+      "2027-03",
+      "2027-04",
+      "2027-05"
+     ],
+     "mean": [
+      50.75,
+      50.75,
+      50.75,
+      50.75,
+      50.75,
+      50.75
+     ],
+     "lo80": [
+      36.869658119658126,
+      36.869658119658126,
+      36.869658119658126,
+      36.869658119658126,
+      36.869658119658126,
+      36.869658119658126
+     ],
+     "hi80": [
+      64.63034188034187,
+      64.63034188034187,
+      64.63034188034187,
+      64.63034188034187,
+      64.63034188034187,
+      64.63034188034187
+     ],
+     "change_vs_last_year": 0.05363321799307963
+    },
+    "medical_cbrn": {
+     "growth_per_year": 0.0,
+     "model": "mean12",
+     "backtest_mape": {
+      "seasonal_naive": 0.620279549884813,
+      "mean12": 0.4406803058255909,
+      "poisson_trend_season": 0.5369838329888799
+     },
+     "skill_vs_naive": 0.289545647752814,
+     "months": [
+      "2026-12",
+      "2027-01",
+      "2027-02",
+      "2027-03",
+      "2027-04",
+      "2027-05"
+     ],
+     "mean": [
+      11.833333333333334,
+      11.833333333333334,
+      11.833333333333334,
+      11.833333333333334,
+      11.833333333333334,
+      11.833333333333334
+     ],
+     "lo80": [
+      3.6626984126984117,
+      3.6626984126984117,
+      3.6626984126984117,
+      3.6626984126984117,
+      3.6626984126984117,
+      3.6626984126984117
+     ],
+     "hi80": [
+      20.003968253968257,
+      20.003968253968257,
+      20.003968253968257,
+      20.003968253968257,
+      20.003968253968257,
+      20.003968253968257
+     ],
+     "change_vs_last_year": 0.22413793103448265
+    },
+    "cyber_software": {
+     "growth_per_year": 0.0,
+     "model": "mean12",
+     "backtest_mape": {
+      "seasonal_naive": 0.15463891390289974,
+      "mean12": 0.11818048362972565,
+      "poisson_trend_season": 0.14521773935063276
+     },
+     "skill_vs_naive": 0.2357649142315299,
+     "months": [
+      "2026-12",
+      "2027-01",
+      "2027-02",
+      "2027-03",
+      "2027-04",
+      "2027-05"
+     ],
+     "mean": [
+      63.166666666666664,
+      63.166666666666664,
+      63.166666666666664,
+      63.166666666666664,
+      63.166666666666664,
+      63.166666666666664
+     ],
+     "lo80": [
+      52.424036281179134,
+      52.424036281179134,
+      52.424036281179134,
+      52.424036281179134,
+      52.424036281179134,
+      52.424036281179134
+     ],
+     "hi80": [
+      73.90929705215419,
+      73.90929705215419,
+      73.90929705215419,
+      73.90929705215419,
+      73.90929705215419,
+      73.90929705215419
+     ],
+     "change_vs_last_year": 0.10174418604651159
+    },
+    "training_simulation": {
+     "growth_per_year": 0.0,
+     "model": "mean12",
+     "backtest_mape": {
+      "seasonal_naive": 0.3977745475294495,
+      "mean12": 0.3880247876367158,
+      "poisson_trend_season": 0.7057909002735501
+     },
+     "skill_vs_naive": 0.02451076860821999,
+     "months": [
+      "2026-12",
+      "2027-01",
+      "2027-02",
+      "2027-03",
+      "2027-04",
+      "2027-05"
+     ],
+     "mean": [
+      15.083333333333334,
+      15.083333333333334,
+      15.083333333333334,
+      15.083333333333334,
+      15.083333333333334,
+      15.083333333333334
+     ],
+     "lo80": [
+      4.456439393939394,
+      4.456439393939394,
+      4.456439393939394,
+      4.456439393939394,
+      4.456439393939394,
+      4.456439393939394
+     ],
+     "hi80": [
+      25.710227272727273,
+      25.710227272727273,
+      25.710227272727273,
+      25.710227272727273,
+      25.710227272727273,
+      25.710227272727273
+     ],
+     "change_vs_last_year": -0.05729166666666663
+    },
+    "maintenance_repair": {
+     "growth_per_year": 0.0,
+     "model": "mean12",
+     "backtest_mape": {
+      "seasonal_naive": 0.16548186550301527,
+      "mean12": 0.10349490560852863,
+      "poisson_trend_season": 0.15287407395956232
+     },
+     "skill_vs_naive": 0.3745846090510574,
+     "months": [
+      "2026-12",
+      "2027-01",
+      "2027-02",
+      "2027-03",
+      "2027-04",
+      "2027-05"
+     ],
+     "mean": [
+      106.08333333333333,
+      106.08333333333333,
+      106.08333333333333,
+      106.08333333333333,
+      106.08333333333333,
+      106.08333333333333
+     ],
+     "lo80": [
+      88.70761494252874,
+      88.70761494252874,
+      88.70761494252874,
+      88.70761494252874,
+      88.70761494252874,
+      88.70761494252874
+     ],
+     "hi80": [
+      123.45905172413792,
+      123.45905172413792,
+      123.45905172413792,
+      123.45905172413792,
+      123.45905172413792,
+      123.45905172413792
+     ],
+     "change_vs_last_year": 0.01031746031746028
+    },
+    "construction_infra": {
+     "growth_per_year": 0.0,
+     "model": "seasonal_naive",
+     "backtest_mape": {
+      "seasonal_naive": 0.15196076300576983,
+      "mean12": 0.20074156078046368,
+      "poisson_trend_season": 0.23532210747938467
+     },
+     "skill_vs_naive": 0.0,
+     "months": [
+      "2026-12",
+      "2027-01",
+      "2027-02",
+      "2027-03",
+      "2027-04",
+      "2027-05"
+     ],
+     "mean": [
+      90.0,
+      57.0,
+      66.0,
+      113.0,
+      66.0,
+      67.0
+     ],
+     "lo80": [
+      68.15533980582524,
+      43.16504854368932,
+      49.980582524271846,
+      85.57281553398059,
+      49.980582524271846,
+      50.737864077669904
+     ],
+     "hi80": [
+      111.84466019417475,
+      70.83495145631068,
+      82.01941747572815,
+      140.4271844660194,
+      82.01941747572815,
+      83.26213592233009
+     ],
+     "change_vs_last_year": 0.0
+    },
+    "fuel": {
+     "growth_per_year": 0.0,
+     "model": "mean12",
+     "backtest_mape": {
+      "seasonal_naive": 0.43776917526917525,
+      "mean12": 0.3784143646990869,
+      "poisson_trend_season": 0.4198493837307107
+     },
+     "skill_vs_naive": 0.13558471889573376,
+     "months": [
+      "2026-12",
+      "2027-01",
+      "2027-02",
+      "2027-03",
+      "2027-04",
+      "2027-05"
+     ],
+     "mean": [
+      10.166666666666666,
+      10.166666666666666,
+      10.166666666666666,
+      10.166666666666666,
+      10.166666666666666,
+      10.166666666666666
+     ],
+     "lo80": [
+      4.0949074074074066,
+      4.0949074074074066,
+      4.0949074074074066,
+      4.0949074074074066,
+      4.0949074074074066,
+      4.0949074074074066
+     ],
+     "hi80": [
+      16.238425925925927,
+      16.238425925925927,
+      16.238425925925927,
+      16.238425925925927,
+      16.238425925925927,
+      16.238425925925927
+     ],
+     "change_vs_last_year": 0.08928571428571419
     }
    },
    "country": {
     "DEU": {
+     "growth_per_year": 0.01972279085151274,
+     "model": "poisson_trend_season",
+     "backtest_mape": {
+      "seasonal_naive": 0.10360879403612885,
+      "mean12": 0.09354916582430794,
+      "poisson_trend_season": 0.09045246606940745
+     },
+     "skill_vs_naive": 0.12698080398594092,
+     "months": [
+      "2026-12",
+      "2027-01",
+      "2027-02",
+      "2027-03",
+      "2027-04",
+      "2027-05"
+     ],
+     "mean": [
+      94.21573219094424,
+      92.88299475617256,
+      108.12892430585603,
+      120.60500954968086,
+      102.93044035507532,
+      111.94114933007546
+     ],
+     "lo80": [
+      82.57303467204427,
+      81.40499010187524,
+      94.76690578239213,
+      105.70126032651301,
+      90.2108238465226,
+      98.10803556806886
+     ],
+     "hi80": [
+      105.8584297098442,
+      104.36099941046989,
+      121.49094282931993,
+      135.50875877284872,
+      115.65005686362804,
+      125.77426309208207
+     ],
+     "change_vs_last_year": -0.006764959861725206
+    },
+    "POL": {
+     "growth_per_year": -0.009505644812441871,
+     "model": "poisson_trend_season",
+     "backtest_mape": {
+      "seasonal_naive": 0.11992593765267053,
+      "mean12": 0.11605829878474837,
+      "poisson_trend_season": 0.10152720287187367
+     },
+     "skill_vs_naive": 0.15341747699386987,
+     "months": [
+      "2026-12",
+      "2027-01",
+      "2027-02",
+      "2027-03",
+      "2027-04",
+      "2027-05"
+     ],
+     "mean": [
+      67.03168461002117,
+      66.06070924927482,
+      76.19460225923797,
+      90.90999076616457,
+      86.98580404714511,
+      88.29389723821714
+     ],
+     "lo80": [
+      52.0130966362092,
+      51.2596703190325,
+      59.123043580420266,
+      70.5414187697514,
+      67.4964542246656,
+      68.51146642303463
+     ],
+     "hi80": [
+      82.05027258383315,
+      80.86174817951714,
+      93.26616093805568,
+      111.27856276257774,
+      106.47515386962462,
+      108.07632805339965
+     ],
+     "change_vs_last_year": -0.03161570637462152
+    },
+    "ESP": {
      "growth_per_year": 0.0,
      "model": "mean12",
      "backtest_mape": {
-      "seasonal_naive": 0.10315771271101896,
-      "mean12": 0.09476027084545001,
-      "poisson_trend_season": 0.09644168538637156
+      "seasonal_naive": 0.1960898946487459,
+      "mean12": 0.16264191598448294,
+      "poisson_trend_season": 0.1892864109124634
      },
-     "skill_vs_naive": 0.08140391682678294,
+     "skill_vs_naive": 0.1705747189276532,
      "months": [
-      "2026-11",
       "2026-12",
       "2027-01",
       "2027-02",
       "2027-03",
-      "2027-04"
+      "2027-04",
+      "2027-05"
      ],
      "mean": [
-      111.66666666666667,
-      111.66666666666667,
-      111.66666666666667,
-      111.66666666666667,
-      111.66666666666667,
-      111.66666666666667
+      55.0,
+      55.0,
+      55.0,
+      55.0,
+      55.0,
+      55.0
      ],
      "lo80": [
-      87.99223856209152,
-      87.99223856209152,
-      87.99223856209152,
-      87.99223856209152,
-      87.99223856209152,
-      87.99223856209152
+      41.49774774774775,
+      41.49774774774775,
+      41.49774774774775,
+      41.49774774774775,
+      41.49774774774775,
+      41.49774774774775
      ],
      "hi80": [
-      135.3410947712418,
-      135.3410947712418,
-      135.3410947712418,
-      135.3410947712418,
-      135.3410947712418,
-      135.3410947712418
+      68.50225225225225,
+      68.50225225225225,
+      68.50225225225225,
+      68.50225225225225,
+      68.50225225225225,
+      68.50225225225225
      ],
-     "change_vs_last_year": 0.04037267080745344
-    },
-    "POL": {
-     "growth_per_year": -0.007377503955518394,
-     "model": "poisson_trend_season",
-     "backtest_mape": {
-      "seasonal_naive": 0.11438185537654233,
-      "mean12": 0.11271830711360141,
-      "poisson_trend_season": 0.10917721818283582
-     },
-     "skill_vs_naive": 0.045502297340543785,
-     "months": [
-      "2026-11",
-      "2026-12",
-      "2027-01",
-      "2027-02",
-      "2027-03",
-      "2027-04"
-     ],
-     "mean": [
-      67.24815617846518,
-      67.24849045374921,
-      66.34577606990308,
-      76.52372616858683,
-      91.30239601125044,
-      87.3613605180474
-     ],
-     "lo80": [
-      52.09995661781837,
-      52.10021559484891,
-      51.40084504092843,
-      59.286128277430784,
-      70.73578134492114,
-      67.68249646852608
-     ],
-     "hi80": [
-      82.39635573911198,
-      82.3967653126495,
-      81.29070709887772,
-      93.76132405974288,
-      111.86901067757972,
-      107.04022456756871
-     ],
-     "change_vs_last_year": -0.03993704126315345
-    },
-    "ESP": {
-     "growth_per_year": 0.017441765093723083,
-     "model": "poisson_trend_season",
-     "backtest_mape": {
-      "seasonal_naive": 0.1968306114488381,
-      "mean12": 0.20518608796880955,
-      "poisson_trend_season": 0.17998790786005547
-     },
-     "skill_vs_naive": 0.08556953344201002,
-     "months": [
-      "2026-11",
-      "2026-12",
-      "2027-01",
-      "2027-02",
-      "2027-03",
-      "2027-04"
-     ],
-     "mean": [
-      52.33790873617015,
-      70.29548413495003,
-      32.78461446606319,
-      34.84716184823365,
-      49.33857323395536,
-      51.753535753763764
-     ],
-     "lo80": [
-      34.386209337986664,
-      46.184406128344506,
-      21.53961905084953,
-      22.894720692574385,
-      32.415634262587496,
-      34.00227401864131
-     ],
-     "hi80": [
-      70.28960813435363,
-      94.40656214155555,
-      44.02960988127685,
-      46.799603003892905,
-      66.26151220532321,
-      69.50479748888623
-     ],
-     "change_vs_last_year": 0.0012277600451413573
+     "change_vs_last_year": 0.05095541401273884
     },
     "FRA": {
      "growth_per_year": 0.0,
-     "model": "seasonal_naive",
+     "model": "mean12",
      "backtest_mape": {
-      "seasonal_naive": 0.2051660193792812,
-      "mean12": 0.2077780949015845,
-      "poisson_trend_season": 0.25888887094948926
+      "seasonal_naive": 0.2115116777929389,
+      "mean12": 0.2082533508581138,
+      "poisson_trend_season": 0.2369092647127799
      },
-     "skill_vs_naive": 0.0,
+     "skill_vs_naive": 0.015404950539018691,
      "months": [
-      "2026-11",
       "2026-12",
       "2027-01",
       "2027-02",
       "2027-03",
-      "2027-04"
+      "2027-04",
+      "2027-05"
      ],
      "mean": [
-      43.0,
-      46.0,
-      39.0,
-      35.0,
-      56.0,
-      60.0
+      47.333333333333336,
+      47.333333333333336,
+      47.333333333333336,
+      47.333333333333336,
+      47.333333333333336,
+      47.333333333333336
      ],
      "lo80": [
-      29.94642857142857,
-      32.035714285714285,
-      27.160714285714285,
-      24.375,
-      39.0,
-      41.785714285714285
+      35.307588075880766,
+      35.307588075880766,
+      35.307588075880766,
+      35.307588075880766,
+      35.307588075880766,
+      35.307588075880766
      ],
      "hi80": [
-      56.05357142857143,
-      59.964285714285715,
-      50.839285714285715,
-      45.625,
-      73.0,
-      78.21428571428572
+      59.359078590785906,
+      59.359078590785906,
+      59.359078590785906,
+      59.359078590785906,
+      59.359078590785906,
+      59.359078590785906
      ],
      "change_vs_last_year": 0.0
     },
     "CZE": {
      "growth_per_year": 0.0,
-     "model": "seasonal_naive",
+     "model": "mean12",
      "backtest_mape": {
-      "seasonal_naive": 0.24273338536010527,
-      "mean12": 0.2500502311031348,
-      "poisson_trend_season": 0.377159347379189
+      "seasonal_naive": 0.309585166730866,
+      "mean12": 0.2838543309042299,
+      "poisson_trend_season": 0.40204673469276053
      },
-     "skill_vs_naive": 0.0,
+     "skill_vs_naive": 0.08311391691774717,
      "months": [
-      "2026-11",
       "2026-12",
       "2027-01",
       "2027-02",
       "2027-03",
-      "2027-04"
+      "2027-04",
+      "2027-05"
      ],
      "mean": [
-      24.0,
-      20.0,
-      24.0,
-      20.0,
-      32.0,
-      35.0
+      27.166666666666668,
+      27.166666666666668,
+      27.166666666666668,
+      27.166666666666668,
+      27.166666666666668,
+      27.166666666666668
      ],
      "lo80": [
-      16.799999999999997,
-      14.0,
-      16.799999999999997,
-      14.0,
-      22.4,
-      24.5
+      18.603260869565215,
+      18.603260869565215,
+      18.603260869565215,
+      18.603260869565215,
+      18.603260869565215,
+      18.603260869565215
      ],
      "hi80": [
-      31.200000000000003,
-      26.0,
-      31.200000000000003,
-      26.0,
-      41.6,
-      45.5
+      35.73007246376812,
+      35.73007246376812,
+      35.73007246376812,
+      35.73007246376812,
+      35.73007246376812,
+      35.73007246376812
      ],
-     "change_vs_last_year": 0.0
+     "change_vs_last_year": 0.03821656050955413
     },
     "ROU": {
-     "growth_per_year": -0.04972973516383827,
+     "growth_per_year": -0.04344869485399028,
      "model": "poisson_trend_season",
      "backtest_mape": {
-      "seasonal_naive": 0.2960266354306729,
-      "mean12": 0.37375639432018015,
-      "poisson_trend_season": 0.19564772743072747
+      "seasonal_naive": 0.2742585092785518,
+      "mean12": 0.31963677286580877,
+      "poisson_trend_season": 0.21462298013725886
      },
-     "skill_vs_naive": 0.3390874197989302,
+     "skill_vs_naive": 0.21744276703817367,
      "months": [
-      "2026-11",
       "2026-12",
       "2027-01",
       "2027-02",
       "2027-03",
-      "2027-04"
+      "2027-04",
+      "2027-05"
      ],
      "mean": [
-      16.205028757847384,
-      18.056513843486343,
-      10.23462785118927,
-      16.239420286178515,
-      26.16415892416499,
-      23.757685216626037
+      18.238048440003666,
+      10.373537235027726,
+      16.45840336118742,
+      26.516273677231684,
+      24.077582031782967,
+      22.249465826955426
      ],
      "lo80": [
-      11.985312484644155,
-      13.354679219108919,
-      7.569576999432608,
-      12.01074861438095,
-      19.351130151629793,
-      17.571291324934258
+      12.116992684335184,
+      6.891969565768097,
+      10.934632276001645,
+      17.61687908768277,
+      15.996661391449614,
+      14.782097741567924
      ],
      "hi80": [
-      20.424745031050612,
-      22.75834846786377,
-      12.89967870294593,
-      20.468091957976082,
-      32.977187696700184,
-      29.944079108317815
+      24.35910419567215,
+      13.855104904287355,
+      21.98217444637319,
+      35.4156682667806,
+      32.15850267211632,
+      29.716833912342928
      ],
-     "change_vs_last_year": 0.005976680722659555
+     "change_vs_last_year": 0.0719391870198991
     },
     "NOR": {
      "growth_per_year": 0.0,
      "model": "mean12",
      "backtest_mape": {
-      "seasonal_naive": 0.4036254176622043,
-      "mean12": 0.34403445791169557,
-      "poisson_trend_season": 0.37562814798420185
+      "seasonal_naive": 0.4136287023292494,
+      "mean12": 0.32545362651855525,
+      "poisson_trend_season": 0.3749031651115312
      },
-     "skill_vs_naive": 0.1476392643844363,
+     "skill_vs_naive": 0.21317446133248896,
      "months": [
-      "2026-11",
       "2026-12",
       "2027-01",
       "2027-02",
       "2027-03",
-      "2027-04"
+      "2027-04",
+      "2027-05"
      ],
      "mean": [
-      32.833333333333336,
-      32.833333333333336,
-      32.833333333333336,
-      32.833333333333336,
-      32.833333333333336,
-      32.833333333333336
+      31.833333333333332,
+      31.833333333333332,
+      31.833333333333332,
+      31.833333333333332,
+      31.833333333333332,
+      31.833333333333332
      ],
      "lo80": [
-      15.310579196217496,
-      15.310579196217496,
-      15.310579196217496,
-      15.310579196217496,
-      15.310579196217496,
-      15.310579196217496
+      15.916666666666666,
+      15.916666666666666,
+      15.916666666666666,
+      15.916666666666666,
+      15.916666666666666,
+      15.916666666666666
      ],
      "hi80": [
-      50.356087470449175,
-      50.356087470449175,
-      50.356087470449175,
-      50.356087470449175,
-      50.356087470449175,
-      50.356087470449175
+      47.75,
+      47.75,
+      47.75,
+      47.75,
+      47.75,
+      47.75
      ],
-     "change_vs_last_year": 0.13872832369942212
+     "change_vs_last_year": 0.04371584699453557
     },
     "NLD": {
      "growth_per_year": 0.0,
      "model": "mean12",
      "backtest_mape": {
-      "seasonal_naive": 0.3928141548914496,
-      "mean12": 0.3063736490517892,
-      "poisson_trend_season": 0.32501723968169627
+      "seasonal_naive": 0.33862808554837537,
+      "mean12": 0.29179710296860056,
+      "poisson_trend_season": 0.30000526296795216
      },
-     "skill_vs_naive": 0.22005445772071885,
+     "skill_vs_naive": 0.13829621516460033,
      "months": [
-      "2026-11",
       "2026-12",
       "2027-01",
       "2027-02",
       "2027-03",
-      "2027-04"
+      "2027-04",
+      "2027-05"
      ],
      "mean": [
-      20.0,
-      20.0,
-      20.0,
-      20.0,
-      20.0,
-      20.0
+      20.416666666666668,
+      20.416666666666668,
+      20.416666666666668,
+      20.416666666666668,
+      20.416666666666668,
+      20.416666666666668
      ],
      "lo80": [
-      13.444444444444443,
-      13.444444444444443,
-      13.444444444444443,
-      13.444444444444443,
-      13.444444444444443,
-      13.444444444444443
+      13.724537037037036,
+      13.724537037037036,
+      13.724537037037036,
+      13.724537037037036,
+      13.724537037037036,
+      13.724537037037036
      ],
      "hi80": [
-      26.555555555555557,
-      26.555555555555557,
-      26.555555555555557,
-      26.555555555555557,
-      26.555555555555557,
-      26.555555555555557
+      27.1087962962963,
+      27.1087962962963,
+      27.1087962962963,
+      27.1087962962963,
+      27.1087962962963,
+      27.1087962962963
      ],
-     "change_vs_last_year": 0.0
+     "change_vs_last_year": 0.047008547008547064
     },
     "BEL": {
      "growth_per_year": 0.0,
      "model": "seasonal_naive",
      "backtest_mape": {
-      "seasonal_naive": 0.3684942512598354,
-      "mean12": 0.5034210545350397,
-      "poisson_trend_season": 0.4150086643927641
+      "seasonal_naive": 0.2922454537463087,
+      "mean12": 0.3366844011763273,
+      "poisson_trend_season": 0.32365150245429253
      },
      "skill_vs_naive": 0.0,
      "months": [
-      "2026-11",
       "2026-12",
       "2027-01",
       "2027-02",
       "2027-03",
-      "2027-04"
+      "2027-04",
+      "2027-05"
      ],
      "mean": [
-      12.0,
       5.0,
       4.0,
       23.0,
       17.0,
-      14.0
+      14.0,
+      27.0
      ],
      "lo80": [
-      7.03448275862069,
       2.931034482758621,
       2.344827586206897,
       13.482758620689657,
       9.965517241379311,
-      8.206896551724139
+      8.206896551724139,
+      15.827586206896553
      ],
      "hi80": [
-      16.96551724137931,
       7.068965517241379,
       5.655172413793103,
       32.51724137931034,
       24.03448275862069,
-      19.79310344827586
+      19.79310344827586,
+      38.172413793103445
      ],
      "change_vs_last_year": 0.0
     },
@@ -5567,44 +5462,44 @@
      "growth_per_year": 0.0,
      "model": "mean12",
      "backtest_mape": {
-      "seasonal_naive": 0.35952107678461614,
-      "mean12": 0.2610530559257676,
-      "poisson_trend_season": 0.35151038979960164
+      "seasonal_naive": 0.3316581494613532,
+      "mean12": 0.2315312208661751,
+      "poisson_trend_season": 0.3079577574905772
      },
-     "skill_vs_naive": 0.2738866431406448,
+     "skill_vs_naive": 0.30189798971559867,
      "months": [
-      "2026-11",
       "2026-12",
       "2027-01",
       "2027-02",
       "2027-03",
-      "2027-04"
+      "2027-04",
+      "2027-05"
      ],
      "mean": [
-      18.166666666666668,
-      18.166666666666668,
-      18.166666666666668,
-      18.166666666666668,
-      18.166666666666668,
-      18.166666666666668
+      17.75,
+      17.75,
+      17.75,
+      17.75,
+      17.75,
+      17.75
      ],
      "lo80": [
-      12.809829059829063,
-      12.809829059829063,
-      12.809829059829063,
-      12.809829059829063,
-      12.809829059829063,
-      12.809829059829063
+      12.516025641025644,
+      12.516025641025644,
+      12.516025641025644,
+      12.516025641025644,
+      12.516025641025644,
+      12.516025641025644
      ],
      "hi80": [
-      23.523504273504273,
-      23.523504273504273,
-      23.523504273504273,
-      23.523504273504273,
-      23.523504273504273,
-      23.523504273504273
+      22.983974358974358,
+      22.983974358974358,
+      22.983974358974358,
+      22.983974358974358,
+      22.983974358974358,
+      22.983974358974358
      ],
-     "change_vs_last_year": 0.028301886792452935
+     "change_vs_last_year": 0.054455445544554504
     }
    }
   }

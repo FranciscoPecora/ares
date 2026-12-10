@@ -1,8 +1,10 @@
 """Static site (week 6). Publishes derived records only: ids, dates, countries, language,
-TED's own title field, classifier score, why each notice is included, award values, and the
+TED's own title field, an English translation of the buyer's title (src/titles.py),
+classifier score, why each notice is included, award values, and the
 TED link. No supplier names, no notice body text.
 
-Scope: the classifier-positive set (data/positives.parquet, written by classify share).
+Scope: the classifier-positive set: data/positives.parquet (frozen estimate population, written
+by classify share) and data/positives_new.parquet (later notices, written by src.refresh).
 """
 
 import json
@@ -29,20 +31,25 @@ def records() -> tuple[list[dict], str]:
 
     cfg = load()
     full = f"{DATA}/ted/full/day/*.parquet"
-    pos = DATA / "positives.parquet"
+    pos = [str(f) for f in sorted(DATA.glob("positives*.parquet"))]  # frozen + post-freeze
     cap = float(cfg["analytics"]["value_cap_eur"])
     df = duckdb.sql(
         f"""select n.publication_number as id, n.publication_date::varchar as d,
                    n.buyer_countries[1] as c, n.language as l, n.form_type as f,
-                   n.title_en as t, n.outside_35 as o, p.score, n.cpv, n.legal_basis,
+                   n.title_en as t, n.title as ot, n.outside_35 as o, p.score, n.cpv,
+                   n.legal_basis,
                    n.main_activities, n.buyer_names, n.buyer_countries,
                    coalesce(n.procedure_id, n.publication_number) as proc,
                    if(n.form_type = 'result' and n.total_value_cur = ['EUR']
                       and n.total_value <= {cap}, round(n.total_value), null) as v
-            from read_parquet('{full}') n join read_parquet('{pos}') p using (publication_number)
+            from read_parquet('{full}') n
+            join read_parquet({pos}) p using (publication_number)
             where n.schema_era = 'eforms'
             order by n.publication_date desc, n.publication_number"""
     ).pl()
+    from src.titles import cached
+
+    english = cached()  # buyer's own title -> English (src/titles.py), a reading aid
     kept = buyers.reviewed()
     codes = "^(" + "|".join(cfg["defence_codes"]) + ")"
     reviewed = [
@@ -80,6 +87,11 @@ def records() -> tuple[list[dict], str]:
         }
         if r["v"] is not None:
             rec["v"] = r["v"]
+        en = english.get(r["ot"]) if r["l"] != "eng" else None
+        if en and r["t"] and r["ot"] and r["t"].endswith(r["ot"]):
+            # TED's title is "Country – CPV label – buyer's title": only the translated
+            # buyer's title is stored; the page puts TED's English prefix back in front
+            rec["e"] = en
         out.append(rec)
     return out, "notices the classifier flags as defence-relevant"
 

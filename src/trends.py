@@ -71,7 +71,7 @@ def notices(cfg: dict) -> pl.DataFrame:
     """One row per flagged new-procurement notice: id, month, country, cpv, title, buyer,
     sectors, and `core` (bought by a defence or security buyer)."""
     forms = ", ".join(f"'{f}'" for f in cfg["forms"])
-    pos = DATA / "positives.parquet"
+    pos = [str(f) for f in sorted(DATA.glob("positives*.parquet"))]  # frozen + post-freeze
     df = (
         duckdb.sql(
             f"""select n.publication_number id, strftime(n.publication_date, '%Y-%m') as "month",
@@ -79,7 +79,7 @@ def notices(cfg: dict) -> pl.DataFrame:
                    coalesce(n.title_en, '') title, n.buyer_names[1] buyer, n.procedure_id,
                    n.buyer_names, n.buyer_countries, n.routes, n.main_activities
             from read_parquet('{FULL}', union_by_name=true) n
-            join read_parquet('{pos}') p using (publication_number)
+            join read_parquet({pos}) p using (publication_number)
             where n.form_type in ({forms})
             -- one row per procedure: re-published calls of the same procedure count once
             qualify row_number() over (partition by coalesce(n.procedure_id, n.publication_number)

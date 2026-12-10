@@ -209,6 +209,54 @@ def estimate(
     }
 
 
+def ppi(pop: pl.DataFrame, te: pl.DataFrame, pred_te: np.ndarray, n: int = 4000) -> dict:
+    """Prediction-powered inference (Angelopoulos et al., 2023) for the share (added
+    2026-12-10). Per stratum, the relevant rate (and the relevant-and-outside rate) is the
+    classifier's mean prediction over the whole stratum plus the mean error on the hand-labelled
+    test notices of that stratum, so classifier bias is corrected by the labels while the
+    predictions supply the population detail. The classifier was fit on train labels only.
+    Interval: stratified bootstrap over the test labels (the population term is exact)."""
+    gold = te["label"].is_in(list(POSITIVE)).to_numpy().astype(float)
+    f_te = pred_te.astype(float)
+    st = te["stratum"].to_numpy()
+    lab = te.join(
+        pop.select("publication_number", "outside_35", "outside_all"),
+        on="publication_number",
+        how="left",
+    )
+    out_te = {k: lab[k].fill_null(True).to_numpy() for k in ("outside_35", "outside_all")}
+    sizes = dict(pop.group_by("stratum").len().iter_rows())
+    res = {}
+    for key in ("outside_35", "outside_all"):
+        mean_f = {}
+        for s in sizes:
+            x = pop.filter(pl.col("stratum") == s)
+            f = x["pred"].cast(float).to_numpy()
+            o = x[key].to_numpy()
+            mean_f[s] = (f.mean(), (f * o).mean())
+        idx = {s: np.where(st == s)[0] for s in sizes}
+
+        def share(pick, mean_f=mean_f, key=key):
+            num = den = 0.0
+            for s, i in pick.items():
+                e = gold[i] - f_te[i]
+                rel = mean_f[s][0] + e.mean()
+                rel_out = mean_f[s][1] + (e * out_te[key][i]).mean()
+                num += sizes[s] * rel_out
+                den += sizes[s] * rel
+            return num / den
+
+        rng = np.random.default_rng(0)
+        boots = [
+            share({s: i[rng.integers(0, len(i), len(i))] for s, i in idx.items()}) for _ in range(n)
+        ]
+        res[key] = {
+            "share": float(share(idx)),
+            "ci95": [float(np.quantile(boots, 0.025)), float(np.quantile(boots, 0.975))],
+        }
+    return res
+
+
 def by_value(pos: pl.DataFrame, h: dict, cfg: dict) -> dict:
     """Share by awarded value instead of count (added 2026-11-29). Result notices with a EUR
     total at or under the A17 cap, one per procedure, weighted by each stratum's count
@@ -290,7 +338,11 @@ def label_only(sizes: dict, pop: pl.DataFrame, cfg: dict, n: int = 2000) -> dict
 
 def share_cmd(system: str = "logreg_bge_m3") -> None:
     cfg = load()
-    full = mark_seed(corpus("full"), cfg["routes"], reviewed())
+    # The estimate's population is frozen at the SPEC freeze; later notices feed only the site.
+    last = dt.date.fromisoformat(str(cfg["estimate"]["last_day"]))
+    full = mark_seed(
+        corpus("full").filter(pl.col("publication_date") <= last), cfg["routes"], reviewed()
+    )
     exp = set(pl.read_parquet(DATA / "expansion.parquet")["publication_number"])
     pop = full.filter(pl.col("seed") | pl.col("publication_number").is_in(exp)).with_columns(
         stratum=pl.when(~pl.col("seed"))
@@ -346,6 +398,7 @@ def share_cmd(system: str = "logreg_bge_m3") -> None:
         "expansion_share_of_hidden": hidden.get("expansion", 0) / sum(hidden.values()),
         "label_only": label_only(sizes, pop, cfg),
         "by_value": by_value(pos, h, cfg),
+        "ppi": ppi(pop, te, pred_te),
         "n_pos": n_pos,
         "recall_by_stratum": {
             s: float(pred_te[(st == s) & gold].mean()) if ((st == s) & gold).any() else None

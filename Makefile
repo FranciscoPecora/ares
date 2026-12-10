@@ -1,4 +1,4 @@
-.PHONY: writeup agreement-pages trends results results-doc classify-dev classify-test share spain analytics suppliers-cities suppliers-pairs suppliers-link suppliers-score search-pool search-score tags freshness site buyers buyers-accept embed practice gold all lint test schema data data-daily data-full report checks
+.PHONY: confirm-sample confirm-score refresh writeup agreement-pages trends results results-doc classify-dev classify-test share spain analytics suppliers-cities suppliers-pairs suppliers-link suppliers-score search-pool search-score tags freshness site buyers buyers-accept embed practice gold all lint test schema data data-daily data-full report checks
 UV ?= uv
 
 # End to end: pool, report. `data` takes a while on first run and resumes.
@@ -100,6 +100,16 @@ agreement-pages:
 	$(UV) run python -m src.gold agreement
 writeup:
 	$(UV) run python -m src.writeup
+confirm-sample:
+	$(UV) run python -m src.refresh
+	$(UV) run python -m src.gold confirm
+confirm-score:
+	$(UV) run python -m src.confirm
+refresh:
+	$(UV) run python -m src.ingest --scope full
+	$(UV) run python -m src.embed
+	$(UV) run python -m src.refresh
+	$(UV) run python -m src.titles
 trends:
 	$(UV) run python -m src.trends
 results-doc:

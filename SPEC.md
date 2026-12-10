@@ -244,3 +244,15 @@ embeddings, SetFit, LLM rubric. Ship the cheapest that hits target.
   the largest event link was Polish agricultural schools buying crop drones coded CPV 35613000;
   all flagged notices are still reported alongside. (2) Notices are counted once per procedure,
   because corrections republish the same call.
+- A25 (added 2026-11-29 to 2026-12-10, after all results; disclosed). **Checks and site work
+  after an outside review.** None changes a frozen number. Added: the SPEC section 3 items
+  that had not been reported (defence_core alone, main-code and per-procedure sensitivity,
+  per-stratum recall, stratum sizes); a label-only estimate and prediction-powered inference
+  beside H; the share by value; the rule "in the seed" as baseline B2; Wilson intervals for H2;
+  agreement tooling (blind re-label, second labeller, Cohen's kappa); a confirmation round on
+  post-freeze notices, planned in docs/CONFIRMATION.md before any draw. The estimate's population
+  is pinned to notices up to 24 November 2026 (config estimate.last_day); later notices are
+  flagged the same way for the site only (src/refresh.py). Explorer titles are machine-translated
+  by the bulk model as a reading aid, never used as data for any estimate. The daily job is
+  scheduled three times a day and logs one run per Brussels day, because GitHub delays or drops
+  scheduled runs.

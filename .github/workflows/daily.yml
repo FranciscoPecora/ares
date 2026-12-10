@@ -3,7 +3,11 @@ name: daily
 # never in the repository; only eval/daily_runs.csv (counts) is committed.
 on:
   schedule:
-    - cron: "30 11 * * *"   # 12:30 Brussels in winter, after TED's daily publication
+    # 12:30 Brussels in winter, after TED's daily publication, with two later attempts:
+    # GitHub delays or drops scheduled runs, and only the first success of a day is logged.
+    - cron: "30 11 * * *"
+    - cron: "30 15 * * *"
+    - cron: "30 19 * * *"
   workflow_dispatch:
 permissions:
   contents: write

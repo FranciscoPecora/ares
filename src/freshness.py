@@ -35,9 +35,15 @@ def measure(first_run: dt.date, cfg: dict) -> dict:
 def main() -> None:
     cfg = load()
     runs = list(csv.DictReader(LOG.open())) if LOG.exists() else []
-    first = dt.date.fromisoformat(runs[0]["run_date"]) if runs else dt.datetime.now(dt.UTC).date()
+    # The run date is the Brussels calendar day. The workflow is scheduled several times a day
+    # because GitHub delays or drops scheduled runs; only the first success of a day is logged.
+    today = dt.datetime.now(ZoneInfo(cfg["freshness"]["tz"])).date()
+    if any(r["run_date"] == today.isoformat() for r in runs):
+        print(f"{today} already logged; nothing to add")
+        return
+    first = dt.date.fromisoformat(runs[0]["run_date"]) if runs else today
     m = measure(first, cfg)
-    row = {"run_date": dt.datetime.now(dt.UTC).date().isoformat(), "status": "ok", **m}
+    row = {"run_date": today.isoformat(), "status": "ok", **m}
     new = not LOG.exists()
     with LOG.open("a", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(row))

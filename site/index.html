@@ -193,7 +193,7 @@
     </div>
     <p class="hint" id="hint">Green squares: notices with no CPV 35 code. Gold: with one.</p>
     <div class="figures">
-      <div><b>2,529,743</b>notices</div>
+      <div><b>2,490,139</b>notices</div>
       <div><b>24</b>languages</div>
       <div><b>64%</b>outside CPV 35</div>
     </div>
@@ -263,7 +263,7 @@
         quantification by classify, count and correct (Forman, 2008) and of prediction-powered inference
         (Angelopoulos et al., 2023); Ares uses the former and reports the latter and a label-only estimate beside it.</p>
       <table class="log">
-        <tr><td class="k">I</td><td>Collect</td><td>2,529,743 notices from the TED API, one window per day, each window checked against the server's own count.</td></tr>
+        <tr><td class="k">I</td><td>Collect</td><td>2,490,139 notices from the TED API, one window per day, each window checked against the server's own count.</td></tr>
         <tr><td class="k">II</td><td>Seed</td><td>87,300 notices carry a defence code, fall under the defence directive, or come from one of 231 defence buyers reviewed by hand.</td></tr>
         <tr><td class="k">III</td><td>Expand</td><td>Every eForms notice embedded with bge-m3; the 20,000 closest to 256 seed centroids, with no defence code, form the expansion.</td></tr>
         <tr><td class="k">IV</td><td>Label</td><td>600 notices, 150 · 150 · 300 across the three strata, labelled by hand to a written guideline, blind to every model. The newest 202 are the test set.</td></tr>
@@ -276,8 +276,8 @@
     <div class="side"><b>05</b><h2>Build</h2></div>
     <div>
       <table class="log">
-        <tr><td>Ingestion</td><td>2,529,743 TED notices and 439,872 Spanish platform tenders, resumable, gap-checked.</td><td class="tool">httpx · Parquet · DuckDB</td></tr>
-        <tr><td>Embeddings</td><td>2,500,820 notices on a laptop GPU. Identical texts are embedded once.</td><td class="tool">bge-m3 · PyTorch MPS</td></tr>
+        <tr><td>Ingestion</td><td>2,529,743 TED notices to date (2,490,139 in the estimate) and 439,872 Spanish platform tenders, resumable, gap-checked.</td><td class="tool">httpx · Parquet · DuckDB</td></tr>
+        <tr><td>Embeddings</td><td>2,500,820 notices to date (2,461,216 in the estimate) on a laptop GPU. Identical texts are embedded once.</td><td class="tool">bge-m3 · PyTorch MPS</td></tr>
         <tr><td>Classification</td><td>Logistic regression against code, keyword and LLM baselines; test split scored once.</td><td class="tool">scikit-learn · Claude</td></tr>
         <tr><td>Estimation</td><td>Stratified, precision-corrected share with a stratified bootstrap.</td><td class="tool">NumPy</td></tr>
         <tr><td>Search</td><td>BM25 and dense retrieval fused by reciprocal rank; 40 frozen queries in English, Spanish, Portuguese.</td><td class="tool">SciPy · bge-m3</td></tr>

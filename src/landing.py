@@ -37,14 +37,30 @@ def seed_count() -> int:
     return n
 
 
-def facts() -> dict:
-    n, langs, n_eforms = duckdb.sql(
-        f"""select count(distinct publication_number),
-                   count(distinct language) filter (schema_era = 'eforms'),
+def population(files: str, last_day) -> dict:
+    """Notice counts for the estimate's frozen population (published up to `last_day`) and for
+    everything fetched so far. The two differ once `make refresh` adds later notices, which
+    feed the explorer and the trends but never the estimate."""
+    frozen = f"publication_date <= date '{last_day}'"
+    n, langs, n_eforms, n_all, n_eforms_all = duckdb.sql(
+        f"""select count(distinct publication_number) filter ({frozen}),
+                   count(distinct language) filter (schema_era = 'eforms' and {frozen}),
+                   count(distinct publication_number) filter (schema_era = 'eforms' and {frozen}),
+                   count(distinct publication_number),
                    count(distinct publication_number) filter (schema_era = 'eforms')
-            from read_parquet('{DATA}/ted/full/day/*.parquet', union_by_name=true)"""
+            from read_parquet('{files}', union_by_name=true)"""
     ).fetchall()[0]
-    f = {"n": n, "langs": langs, "n_eforms": n_eforms}
+    return {
+        "n": n,
+        "langs": langs,
+        "n_eforms": n_eforms,
+        "n_all": n_all,
+        "n_eforms_all": n_eforms_all,
+    }
+
+
+def facts() -> dict:
+    f = population(f"{DATA}/ted/full/day/*.parquet", load()["estimate"]["last_day"])
     f["n_seed"] = seed_count()
     f["spain"] = read(DATA / "spain/summary.json")
     f["h"] = read(EVAL / "hidden_demand.json")
@@ -283,12 +299,21 @@ def render(f: dict, cfg: dict) -> str:
         for r_ in csv.DictReader((EVAL / "results.csv").open()):
             clf[r_["system"]] = r_
     lg = clf.get("logreg_bge_m3")
+    # The headline counts are the estimate's population. Where later notices have been fetched
+    # for the explorer, the build table says how many there are to date.
+    n_all, vec_all = f.get("n_all", f["n"]), f.get("n_eforms_all", f["n_eforms"])
+    ingested = f"{f['n']:,} TED notices"
+    embedded = f"{f['n_eforms']:,} notices"
+    if n_all != f["n"]:
+        ingested = f"{n_all:,} TED notices to date ({f['n']:,} in the estimate)"
+        embedded = f"{vec_all:,} notices to date ({f['n_eforms']:,} in the estimate)"
     vals = {
         "HEADLINE": headline,
         "H1_ROW": h1,
         "H2_ROW": h2,
         "N_SEED": f"{f['n_seed']:,}",
-        "N_VEC": f"{f['n_eforms']:,}",
+        "INGESTED": ingested,
+        "EMBEDDED": embedded,
         "N_PLACSP": f"{sp.get('folders', 0):,}",
         "AMENDMENTS": amendments(),
         "N_NOTICES": f"{f['n']:,}",

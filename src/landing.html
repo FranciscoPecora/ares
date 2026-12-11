@@ -276,8 +276,8 @@
     <div class="side"><b>05</b><h2>Build</h2></div>
     <div>
       <table class="log">
-        <tr><td>Ingestion</td><td>{{N_NOTICES}} TED notices and {{N_PLACSP}} Spanish platform tenders, resumable, gap-checked.</td><td class="tool">httpx · Parquet · DuckDB</td></tr>
-        <tr><td>Embeddings</td><td>{{N_VEC}} notices on a laptop GPU. Identical texts are embedded once.</td><td class="tool">bge-m3 · PyTorch MPS</td></tr>
+        <tr><td>Ingestion</td><td>{{INGESTED}} and {{N_PLACSP}} Spanish platform tenders, resumable, gap-checked.</td><td class="tool">httpx · Parquet · DuckDB</td></tr>
+        <tr><td>Embeddings</td><td>{{EMBEDDED}} on a laptop GPU. Identical texts are embedded once.</td><td class="tool">bge-m3 · PyTorch MPS</td></tr>
         <tr><td>Classification</td><td>Logistic regression against code, keyword and LLM baselines; test split scored once.</td><td class="tool">scikit-learn · Claude</td></tr>
         <tr><td>Estimation</td><td>Stratified, precision-corrected share with a stratified bootstrap.</td><td class="tool">NumPy</td></tr>
         <tr><td>Search</td><td>BM25 and dense retrieval fused by reciprocal rank; 40 frozen queries in English, Spanish, Portuguese.</td><td class="tool">SciPy · bge-m3</td></tr>

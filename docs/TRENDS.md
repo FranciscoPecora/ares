@@ -62,8 +62,8 @@ Fastest-rising country and sector pairs (at least 30 notices in one of the two y
 
 | Country | Sector | Before | Last 12 m | Change | Biggest added buyers |
 |---|---|---:|---:|---:|---|
-| ITA | naval | 11 | 30 | +165% | AGENZIA INDUSTRIE DIFESA (0→11); DIREZIONE DEGLI ARMAMENTI NAVALI (NAVARM) (0→2); Ministero della Difesa Direzione Nazionale degli Armamenti Navali (0→2) |
-| NOR | cyber_software | 37 | 80 | +115% | FORSVARSMATERIELL (16→60); STATENS GRADERTE PLATTFORMTJENESTER (0→2); Norwegian Defense Material Agency (0→1) |
+| ITA | naval | 11 | 30 | +165% | AGENZIA INDUSTRIE DIFESA (0→11); MARINARSEN TA (0→2); DIREZIONE DEGLI ARMAMENTI NAVALI (NAVARM) (0→2) |
+| NOR | cyber_software | 37 | 80 | +115% | FORSVARSMATERIELL (16→60); STATENS GRADERTE PLATTFORMTJENESTER (0→2); Norwegian Defence Materiel Agency (1→2) |
 | ROU | cyber_software | 17 | 34 | +97% | UM 02499 BUCURESTI (4→19); Direcția Generală de Protecție Internă (0→5); Ministerul Apărării - Unitatea Militară 02499 București (0→2) |
 | POL | maintenance_repair | 151 | 195 | +29% | Agencja Mienia Wojskowego (14→29); 1 REGIONALNA BAZA LOGISTYCZNA (7→15); 12 WOJSKOWY ODDZIAŁ GOSPODARCZY (1→8) |
 

@@ -1,6 +1,6 @@
 """A23 (exploratory, after H2 was seen): translate the query before the keyword search.
 
-  python -m src.search_xl translate   the language model translates each non-English query (en, de, pl)
+  python -m src.search_xl translate   an LLM translates each non-English query (en, de, pl)
   python -m src.search_xl pool        new unjudged ES/PT-query x DE/PL-notice pairs -> page
   python -m src.search_xl score       H2 for the frozen and the translated systems
 

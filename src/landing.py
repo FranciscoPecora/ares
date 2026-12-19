@@ -195,7 +195,8 @@ def how_built(author: str | None) -> str:
             "Chose the question and the two hypotheses, and set the targets. Reviewed 231 "
             "candidate defence buyers by hand. Labelled all 600 gold notices for relevance and "
             "capability, blind to every model. Graded the 80 cross-language search pairs that "
-            "decide H2 and its follow-up, audited 60 of the model's search grades and its supplier "
+            "decide H2 and its follow-up, audited 60 of the language model's search grades and its "
+            "supplier "
             "pair labels. Made the judgement calls recorded as amendments (the broad definition "
             "of defence, what to do after the audit failed), and reviewed every result.",
         ),

@@ -19,9 +19,9 @@ th{color:var(--muted);font-weight:normal;width:18%}td.big{font-size:19px;font-we
 <script>
 const R=__ROWS__,NAME="pairs-audit",KEY="tenderscope-pairs-audit";
 const LABELS=[
- ["right","The language model is right","r","The model's answer is correct."],
- ["wrong_same","Wrong: they are the SAME company","s","The language model said different or can't tell, but these are the same company."],
- ["wrong_different","Wrong: they are DIFFERENT companies","d","The language model said same or can't tell, but these are different companies."],
+ ["right","The model is right","r","The model's answer is correct."],
+ ["wrong_same","Wrong: they are the SAME company","s","The model said different or can't tell, but these are the same company."],
+ ["wrong_different","Wrong: they are DIFFERENT companies","d","The model said same or can't tell, but these are different companies."],
  ["unsure","Unsure","0","You can't tell either, even after a quick web search."]];
 const SAY={same:"Same company",different:"Different companies",cannot_tell:"Can't tell"};
 const TIPS=[
@@ -39,8 +39,8 @@ function download(){const blob=new Blob([JSON.stringify({version:1,kind:NAME,sav
 const a=el("a",{href:URL.createObjectURL(blob),download:"ares-pairs-audit-answers.json"});document.body.append(a);a.click();a.remove()}
 const tips=()=>el("details",{},el("summary",{},"Tips (open if unsure)"),el("ul",{},...TIPS.map(t=>el("li",{},t))));
 function start(){const n=done();$("app").replaceChildren(el("h1",{},"Ares Project labelling: supplier pairs"),
- el("div",{class:"card"},el("p",{},"The language model has decided, for 300 pairs of company records, whether both records are the same company. You check "+R.length+" of them: 60 picked at random, plus every pair the language model called the same or couldn't decide."),
-  el("p",{},"For each pair, say whether the model's answer is right. If at least 57 of the random 60 are right, the model's labels are used (with your corrections); otherwise you label all 300 yourself."),
+ el("div",{class:"card"},el("p",{},"A language model has decided, for 300 pairs of company records, whether both records are the same company. You check "+R.length+" of them: 60 picked at random, plus every pair the model called the same or couldn't decide."),
+  el("p",{},"For each pair, say whether The model's answer is right. If at least 57 of the random 60 are right, The model's labels are used (with your corrections); otherwise you label all 300 yourself."),
   el("p",{class:"m"},"About "+Math.ceil(R.length*0.12)+" to "+Math.ceil(R.length*0.25)+" minutes. Your work is kept if you close the page. Keys: r right, s wrong-same, d wrong-different, 0 unsure, ← back, → next.")),
  el("h2",{},"Your answers"),el("div",{class:"opts"},...LABELS.map(([,t,k,w])=>el("div",{class:"opt card"},el("div",{class:"k"},k),el("div",{},el("b",{},t),el("span",{},w))))),
  tips(),el("div",{class:"nav"},el("button",{class:"main",onclick:()=>{S.started=true;save();show()}},n?`Continue (${n} of ${R.length} done)`:"Start")))}

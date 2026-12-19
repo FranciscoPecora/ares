@@ -921,12 +921,12 @@
       "earlier": 0
      },
      {
-      "buyer": "DIREZIONE DEGLI ARMAMENTI NAVALI (NAVARM)",
+      "buyer": "MARINARSEN TA",
       "recent": 2,
       "earlier": 0
      },
      {
-      "buyer": "Ministero della Difesa Direzione Nazionale degli Armamenti Navali",
+      "buyer": "DIREZIONE DEGLI ARMAMENTI NAVALI (NAVARM)",
       "recent": 2,
       "earlier": 0
      }
@@ -947,9 +947,9 @@
       "earlier": 0
      },
      {
-      "buyer": "Norwegian Defense Material Agency",
-      "recent": 1,
-      "earlier": 0
+      "buyer": "Norwegian Defence Materiel Agency",
+      "recent": 2,
+      "earlier": 1
      }
     ]
    },
@@ -3474,18 +3474,6 @@
      "share_change": -0.007974314827922657
     },
     {
-     "country": "DEU",
-     "sector": "medical_cbrn",
-     "recent": 35,
-     "earlier": 35,
-     "change": 0.0,
-     "ci95": [
-      -0.3720020708253625,
-      0.5923619386998231
-     ],
-     "share_change": -0.02954009059253304
-    },
-    {
      "country": "ROU",
      "sector": "construction_infra",
      "recent": 57,
@@ -3496,6 +3484,18 @@
       0.4412948123718037
      ],
      "share_change": -0.02954009059253293
+    },
+    {
+     "country": "DEU",
+     "sector": "medical_cbrn",
+     "recent": 35,
+     "earlier": 35,
+     "change": 0.0,
+     "ci95": [
+      -0.3720020708253625,
+      0.5923619386998231
+     ],
+     "share_change": -0.02954009059253304
     },
     {
      "country": "DEU",
@@ -3821,12 +3821,12 @@
        "earlier": 0
       },
       {
-       "buyer": "Ministero della Difesa Direzione Nazionale degli Armamenti Navali",
+       "buyer": "DIREZIONE DEGLI ARMAMENTI NAVALI (NAVARM)",
        "recent": 2,
        "earlier": 0
       },
       {
-       "buyer": "DIREZIONE DEGLI ARMAMENTI NAVALI (NAVARM)",
+       "buyer": "MARINARSEN TA",
        "recent": 2,
        "earlier": 0
       }
@@ -3842,12 +3842,12 @@
        "earlier": 16
       },
       {
-       "buyer": "STATENS GRADERTE PLATTFORMTJENESTER",
+       "buyer": "Ringerike Kommune",
        "recent": 2,
        "earlier": 0
       },
       {
-       "buyer": "Ringerike Kommune",
+       "buyer": "STATENS GRADERTE PLATTFORMTJENESTER",
        "recent": 2,
        "earlier": 0
       }

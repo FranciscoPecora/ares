@@ -1,10 +1,10 @@
-"""A21: The language model labels the 300 supplier pairs; the human audits a random 60.
+"""A21: a language model labels the 300 supplier pairs; the human audits a random 60.
 
-  python -m src.pairs_llm label    the language model labels every pair (cached per pair)
+  python -m src.pairs_llm label    the model labels every pair (cached per pair)
   python -m src.pairs_llm audit    draw the 60 (20 per band) and build the audit page
   python -m src.pairs_llm apply    check the audit rule and write gold/supplier_labels.json
 
-the language model sees only the two records and the rules on the human label page, never a system's
+The model sees only the two records and the rules on the human label page, never a system's
 output. Records with names stay local (gold/ and data/ are git-ignored for these files).
 """
 

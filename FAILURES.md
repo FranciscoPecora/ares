@@ -66,7 +66,7 @@ no words with a German or Polish notice, so BM25 contributes noise and pushes de
 out of the top 10. In es01 ("sistemas antidrones"), dense ranked a relevant notice in the top
 10 and the hybrid dropped it.
 
-Exploratory follow-up (A23, designed after the result, not confirmatory): The language model translated
+Exploratory follow-up (A23, designed after the result, not confirmatory): a language model translated
 each query into English, German and Polish, and BM25 searched all four versions. The 44 new
 pairs it surfaced were graded by hand. On the original 10 queries the hybrid rose from 30% to
 40%, BM25 on English titles from 0% to 30%; dense stayed at 50%. German compounds
@@ -77,7 +77,7 @@ cross-encoder re-ranker, and write new queries to confirm on unseen data.
 
 ## Search quality metrics not reported (A22)
 
-There was no time to grade all 1,572 pooled pairs by hand. The language model graded them
+There was no time to grade all 1,572 pooled pairs by hand. a language model graded them
 and a random 60 were audited; the rule fixed in advance needed 57 correct. The audit found 53,
 so nDCG@10 and recall@10 are not reported. Six of the seven corrections lowered the model's grade:
 it is lenient, mostly calling partial matches relevant. On the 36 H2 pairs it agreed with the
@@ -85,8 +85,8 @@ human grades 29 times out of 36. H2 itself uses only human grades.
 
 ## Capability tags: micro-F1 0.63 against 0.80
 
-On the 51 test notices labelled defence-relevant, the model's tags reach 0.63;
-keywords 0.24. Both assign about one tag per notice (1.1 human, 1.0 the language model), so the errors are
+On the 51 test notices labelled defence-relevant, the language model's tags reach 0.63;
+keywords 0.24. Both assign about one tag per notice (1.1 human, 1.0 model), so the errors are
 disagreements over which class, not over-tagging. The 12 classes overlap (maintenance of a radio
 is both mro_logistics and c4isr_electronics), so a notice can fairly carry either.
 During labelling, the space class was found late and two satellite tenders were first tagged
@@ -126,7 +126,7 @@ in RESULTS.md.
 
 Splink at the fixed 0.5 threshold scores pairwise F1 **0.81** (95% CI 0.65 to 0.93) on the 299
 decidable pairs; the target is 0.90. Precision 0.94, recall 0.71. The exact-name baseline scores
-0.44 (precision 1.00, recall 0.29). Labels: language model (llm.pairs_model), human-audited (60 of 60 random and
+0.44 (precision 1.00, recall 0.29). Labels: language model, human-audited (60 of 60 random and
 16 of 16 same/cannot_tell pairs confirmed, about 10 minutes for 76 pairs). The threshold was not
 tuned on these labels, and will not be: there is no separate tuning set.
 

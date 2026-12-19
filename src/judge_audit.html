@@ -23,7 +23,7 @@ const GRADES=[
  [2,"Relevant","2","The notice buys what the query asks for, as described under \"what counts\"."],
  [1,"Partly relevant","1","Related but not a full match: a part of the need, a close neighbour (same kind of item, different type), or the need is one minor lot among many."],
  [0,"Not relevant","0","Unrelated to the need, even if it shares words with the query."]];
-const OPTS=[["right","The language model is right","r","The model's grade is correct."],[2,"Wrong: should be 2, relevant","2",""],[1,"Wrong: should be 1, partly relevant","1",""],[0,"Wrong: should be 0, not relevant","0",""],["unsure","Unsure","u","You can't tell either."]];
+const OPTS=[["right","The model is right","r","The model's grade is correct."],[2,"Wrong: should be 2, relevant","2",""],[1,"Wrong: should be 1, partly relevant","1",""],[0,"Wrong: should be 0, not relevant","0",""],["unsure","Unsure","u","You can't tell either."]];
 const GN={2:"2 · Relevant",1:"1 · Partly relevant",0:"0 · Not relevant"};
 const TIPS=["Judge against \"what counts\", not the exact query words.","The language of the notice doesn't matter: judge only what is bought.","Notices for the same query come one after another; the query box at the top changes colour when a new query starts.","Unsure between two grades? Pick the lower one."];
 const $=i=>document.getElementById(i),el=(t,a={},...k)=>{const e=document.createElement(t);for(const[x,v]of Object.entries(a))x.startsWith("on")?e[x]=v:e.setAttribute(x,v);e.append(...k.filter(x=>x!=null));return e};
@@ -35,8 +35,8 @@ function download(){const blob=new Blob([JSON.stringify({version:1,kind:NAME,sav
 const a=el("a",{href:URL.createObjectURL(blob),download:"ares-retrieval-audit-answers.json"});document.body.append(a);a.click();a.remove()}
 const tips=()=>el("details",{},el("summary",{},"Tips"),el("ul",{},...TIPS.map(t=>el("li",{},t))));
 function start(){const n=done();$("app").replaceChildren(el("h1",{},"Ares audit: search grades"),
- el("div",{class:"card"},el("p",{},"The language model graded how well each search result answers its question. You check "+R.length+" picked at random: for each, say whether the model's grade is right, or give the correct one."),
-  el("p",{},"If at least 57 of the "+R.length+" are right, the model's grades are used for the secondary search scores (with your corrections). H2 uses only your own grades."),
+ el("div",{class:"card"},el("p",{},"A language model graded how well each search result answers its question. You check "+R.length+" picked at random: for each, say whether The model's grade is right, or give the correct one."),
+  el("p",{},"If at least 57 of the "+R.length+" are right, The model's grades are used for the secondary search scores (with your corrections). H2 uses only your own grades."),
   el("p",{class:"m"},"About "+Math.ceil(R.length*0.3)+" to "+Math.ceil(R.length*0.5)+" minutes. Your work is kept if you close the page. Keys: r right, 2 · 1 · 0 correct grade, u unsure, ← back, → next.")),
  el("h2",{},"What the grades mean"),el("div",{class:"opts"},...GRADES.map(([,t,k,w])=>el("div",{class:"opt card"},el("div",{class:"k"},k),el("div",{},el("b",{},t),el("span",{},w))))),
  tips(),el("div",{class:"nav"},el("button",{class:"main",onclick:()=>{S.started=true;save();show()}},n?`Continue (${n} of ${R.length} done)`:"Start")))}

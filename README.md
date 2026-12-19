@@ -58,7 +58,8 @@ threshold and never reach TED.
 3. **Embed** all 2.46M eForms notices with bge-m3 on a laptop GPU (`src/embed.py`); the 20,000
    nearest to 256 seed centroids form the expansion stratum (`src/gold.py`).
 4. **Label** 600 notices by hand to [a written guideline](docs/labelling_guideline.md), blind to
-   every model. The language model provides an English translation as a reading aid only (A20).
+   every model. A large language model provides an English translation as a reading aid only
+   (A20).
 5. **Classify** with logistic regression on the embeddings, against CPV, keyword and LLM-rubric
    baselines (`src/classify.py`); the newest 202 labels are the test set, scored once.
 6. **Estimate** the share per stratum, weighted by test precision, with a bootstrap interval.
@@ -96,7 +97,8 @@ make spain           # PLACSP, own table
 **Francisco Pecora** chose the question and the two hypotheses and set the targets; reviewed
 231 candidate defence buyers by hand; labelled all 600 gold notices for relevance and
 capability, blind to every model; graded the 80 cross-language search pairs that decide H2 and
-its follow-up; audited 60 of the model's search grades and its supplier pair labels; made the
+its follow-up; audited 60 of the language model's search grades and its supplier pair labels;
+made the
 judgement calls recorded as amendments in SPEC.md; and reviewed every result.
 
 A large language model is a component inside the pipeline, always cached and never used as a

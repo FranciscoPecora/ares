@@ -1,10 +1,10 @@
-"""A22: The language model grades the retrieval pool; the human grades the 36 H2 pairs and audits 60.
+"""A22: a language model grades the retrieval pool; the human grades the 36 H2 pairs and audits 60.
 
-  python -m src.judge_llm label    the language model grades every pool pair (cached per pair)
+  python -m src.judge_llm label    the model grades every pool pair (cached per pair)
   python -m src.judge_llm audit    draw a random 60 non-H2 pairs and build the audit page
   python -m src.judge_llm apply    check the audit rule and write gold/retrieval_labels.json
 
-the language model sees the query, "what counts" and the notice (English reading aid where cached), the
+The model sees the query, "what counts" and the notice (English reading aid where cached), the
 same things the human judging page shows, never which system retrieved it or at what rank.
 H2 rests only on the human grades: the 36 pairs of a Spanish or Portuguese query with a
 German or Polish notice. The model's grades on those 36 are kept only as a blind agreement check.
